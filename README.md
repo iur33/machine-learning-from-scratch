@@ -172,7 +172,9 @@
 | [最新 GitHub 版源码与图文](https://github.com/iur33/machine-learning-from-scratch/archive/refs/heads/main.zip) | 从根目录的 README.md 进入，适合在支持 GitHub 数学语法的阅读器中打开 |
 | [v0.9.0-rc 首发下载页](https://github.com/iur33/machine-learning-from-scratch/releases/tag/v0.9.0-rc) | 保留首发时的书名、各版文件和校验清单 |
 
-在线版和本地 HTML 各自保存进度。换浏览器、移动文件或升级前，先在“学习进度”里导出备份，再到新位置导入。备份包含代码草稿，请留在自己的设备上。
+在互动版或离线 HTML 中，选中一句话或一段代码，点 **写批注**，就能把疑问记在原文旁。点高亮文字可以修改或删除。顶部的 **我的批注** 可以搜索笔记、跳回原文。
+
+在线版、离线 HTML 和 Mac 应用各自保存记录。换浏览器、移动文件或升级前，先在“学习进度”里导出备份，再到新位置导入。备份包含代码草稿和私人批注，请留在自己的设备上。
 
 <details>
 <summary>预览互动版的自注意力示例</summary>

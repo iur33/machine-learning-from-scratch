@@ -1,7 +1,7 @@
 // Run in the bundled WKWebView with a temporary data store and no visible window.
 const q=(s,root=document)=>root.querySelector(s)
-const wait=async (condition,label)=>{
-  for(let i=0;i<200;i++){
+const wait=async (condition,label,tries=200)=>{
+  for(let i=0;i<tries;i++){
     const value=condition()
     if(value)return value
     await new Promise(resolve=>setTimeout(resolve,75))
@@ -25,6 +25,25 @@ const box=first.closest('.listing')
 check(location.hash==='#axes/broadcast/tensor','Opening location: '+location.hash)
 check(!q('[data-expected]',box),'Native PyTorch must show real output only')
 const code=q('pre code',box).textContent
+await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,250))])
+box.scrollIntoView({block:'center'})
+const fragment=document.createRange()
+fragment.selectNodeContents(q('pre code',box))
+getSelection().removeAllRanges()
+getSelection().addRange(fragment)
+check(getSelection()?.toString().trim()===code.trim(),'Selected text')
+const annotate=await wait(()=>q('[data-annotate]'),'selection button',24)
+annotate.click()
+fill(await wait(()=>q('[data-note-input]'),'annotation editor'),'为什么按列相加？')
+await wait(()=>q('[data-note-save]:not(:disabled)'),'save annotation')
+q('[data-note-save]').click()
+await wait(()=>!q('[data-note-input]'),'annotation saved')
+q('[data-notes]').click()
+await wait(()=>q('[data-note-item]')?.textContent.includes('为什么按列相加？'),'saved note in library')
+check(q('[data-note-jump]').textContent===code.trim(),'Quoted code')
+q('.annotations .pop-head button').click()
+await wait(()=>!q('.annotations[open]'),'notes closed')
+check(q('pre code',box).textContent===code,'Code changed while annotating')
 const compact=text=>text.replace(/\s+/g,'')
 const result=await execute(box)
 check(compact(result)==='tensor([[6,1],[6,-3]])',result)

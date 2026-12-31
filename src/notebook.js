@@ -1,4 +1,4 @@
-import {topics} from './chapters'
+import {topics,chapters} from './chapters'
 import {reactive, watch, ref} from 'vue'
 import {exerciseZip} from '../.generated/package.js'
 import {exercises} from './exercises'
@@ -6,7 +6,7 @@ const storageKey='dl-handbook:v1'
 const oldKey='dl-handbook:sample-1'
 export const ids=Object.values(exercises).flat().map(t=>t.id)
 const lessonIds=topics.map(c=>c.id)
-export const book=reactive({last:topics[0].id,theme:'light',started:false,verified:{},done:{},checks:{},drafts:{},inputs:{},quiz:{},scale:1})
+export const book=reactive({last:topics[0].id,theme:'light',started:false,verified:{},done:{},checks:{},drafts:{},inputs:{},quiz:{},annotations:[],scale:1})
 export const unavailable=ref(false)
 export const note=ref('')
 let clearId
@@ -17,6 +17,25 @@ export function tell(t){
 }
 const owner=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)
 const draftIds=[...ids,'scratch']
+export const maxQuote=4000, maxBody=4000
+// Accept plain records only. Neither DOM fragments nor user-provided selectors
+// belong in the notebook, including when it came from another browser.
+function readAnnotations(records){
+  if(!Array.isArray(records))throw Error()
+  const seen=new Set()
+  return records.map(item=>{
+    const {id,chapter,section,start,quote,before,after,body}=item
+    if(typeof id!=='string'||!/^[-a-z0-9]{1,64}$/.test(id)||seen.has(id)||
+      typeof chapter!=='string'||!Object.hasOwn(chapters,chapter)||
+      typeof section!=='string'||!/^[-\w]{0,80}$/.test(section)||
+      !Number.isSafeInteger(start)||start<0||
+      typeof quote!=='string'||!quote.trim()||quote.length>maxQuote||
+      typeof body!=='string'||!body.trim()||body.length>maxBody||
+      typeof before!=='string'||before.length>48||typeof after!=='string'||after.length>48)throw Error()
+    seen.add(id)
+    return {id,chapter,section,start,quote,before,after,body}
+  })
+}
 function readFile(raw){
   if(typeof raw!=='string'||raw.length>18000000)throw Error()
   const p=JSON.parse(raw)
@@ -36,6 +55,8 @@ function readFile(raw){
       if(owner(v,k))data[key][k]=v[k]
     }
   }
+  // Importing an older backup must leave newer annotations intact.
+  if(owner(p,'annotations'))data.annotations=readAnnotations(p.annotations)
   return data
 }
 export function importVerification(raw){
@@ -57,8 +78,24 @@ export function activate(){
     if(s)restore(s)
     localStorage.setItem(storageKey,backup())
   }catch{unavailable.value=true}
+  // A chapter left open in another tab must not undo a later note on navigation.
+  let synced
+  window.addEventListener('storage',e=>{
+    if(e.key!==storageKey||!e.newValue)return
+    try{
+      const incoming=readFile(localStorage.getItem(storageKey)).annotations
+      if(incoming&&JSON.stringify(incoming)!==JSON.stringify(book.annotations)){
+        book.annotations=incoming
+        // Never write this tab's older IDE/progress state back on a storage event.
+        synced=backup()
+      }
+    }catch{/* Ignore malformed data from other tabs. */}
+  })
   watch(book,()=>{
-    try{localStorage.setItem(storageKey,backup());unavailable.value=false}
+    const value=backup(),remote=synced
+    synced=undefined
+    if(value===remote)return
+    try{localStorage.setItem(storageKey,value);unavailable.value=false}
     catch{unavailable.value=true}
   })
 }

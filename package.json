@@ -24,7 +24,7 @@
     "test": "node scripts/sources.mjs --check && node checks/static.mjs && node checks/evidence.mjs && node checks/judge.mjs && node checks/github.mjs && node scripts/torch-notebooks.mjs",
     "test:github": "node checks/github.mjs",
     "test:site": "python3 -B checks/site.py",
-    "test:browser": "node checks/browser.mjs",
+    "test:browser": "node checks/browser.mjs && node checks/annotations.mjs",
     "test:atlas": "node checks/atlas.mjs",
     "test:figures": "node checks/figures.mjs",
     "export:markdown": "node scripts/markdown.mjs"

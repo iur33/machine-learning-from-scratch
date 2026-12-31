@@ -8,11 +8,18 @@ import {version} from '../package.json'
 const repo='https://github.com/iur33/machine-learning-from-scratch'
 import Figure from './components/Figure.vue'
 import Workspace from './components/Workspace.vue'
+import Annotations from './components/Annotations.vue'
 import InlinePython from './components/InlinePython.vue'
 import {nativeTorch} from './torch'
 
 const props=defineProps({initial:{type:String,default:'guide'}})
 const chapter=ref(props.initial), selected=ref(''), taskId=ref(''), modal=ref('')
+const annotations=ref(null)
+let pendingNote
+function locateNote(n){
+  pendingNote=n
+  go(url(n.chapter,n.section))
+}
 const panel=ref(null), searchBox=ref(null), inputFile=ref(null), moduleReport=ref(null), nav=ref(null)
 const term=ref(''), chosen=ref(0), reading=ref(0), scrolled=ref(false)
 const course=computed(()=>getChapter(chapter.value))
@@ -77,6 +84,7 @@ function choose(index){
   nextTick(()=>panel.value?.querySelector('.result.chosen')?.scrollIntoView({block:'nearest'}))
 }
 function keys(e){
+  if(annotations.value?.open||e.isComposing)return
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
     e.preventDefault()
     if(modal.value==='search')close()
@@ -152,6 +160,9 @@ function markWideTables(){
 }
 async function follow(){
   const visit=++routeId
+  annotations.value?.reset()
+  const landing=pendingNote
+  pendingNote=null
   if(modal.value)close()
   const [id,key,sub]=location.hash.slice(1).split('/')
   chapter.value=Object.hasOwn(chapters,id)?id:(!id&&location.protocol==='file:'&&book.started?book.last:props.initial)
@@ -176,6 +187,7 @@ async function follow(){
     sub==='example'&&target?.querySelector('[data-runtime="python"]')
   if(target)(example||target).scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
+  if(landing&&landing.chapter===chapter.value)annotations.value?.reveal(landing.id)
   update()
 }
 function windowScroll(){window.scrollTo(0,0)}
@@ -190,10 +202,11 @@ async function importBackup(e){
   try{
     if(file.size>33000000)throw Error()
     const txt=await file.text()
-    if(!confirm('导入会替换本机全部章节的进度与代码草稿。继续吗？'))return
+    const message=Object.hasOwn(JSON.parse(txt),'annotations')?'导入会替换本机的进度、代码草稿和批注。继续吗？':'这是旧版备份。导入会替换进度和代码草稿，已有批注会保留。继续吗？'
+    if(!confirm(message))return
     restore(txt)
     if(ide.value){const save=taskId.value;taskId.value='';await nextTick();taskId.value=save}
-    tell('进度和草稿已恢复')
+    tell('学习记录已恢复')
   }catch{tell('备份格式不正确，原内容未改动。')}
 }
 async function mergeReport(e){
@@ -241,13 +254,16 @@ onUnmounted(()=>{
         <button class="lookup" aria-label="搜索章节和练习" @click="show('search')">
           <Icon name="search"/><span>搜索章节</span><kbd>{{isMac?'⌘':'Ctrl'}} K</kbd>
         </button>
+        <button v-if="!ide" class="iconbtn notes-button" data-notes title="我的批注 · 选中文字写批注" aria-label="我的批注" @click="annotations.list()">
+          <Icon name="notes" :size="19"/><span>批注</span><i v-if="book.annotations.length"></i>
+        </button>
         <button class="iconbtn progress-button" title="学习进度" aria-label="学习进度" @click="show('progress')"><Icon name="progress" :size="19"/></button>
         <button class="iconbtn" :aria-label="book.theme==='dark'?'切换浅色模式':'切换深色模式'" :title="book.theme==='dark'?'浅色模式':'深色模式'" @click="book.theme=book.theme==='dark'?'light':'dark'"><Icon :name="book.theme==='dark'?'sun':'moon'" :size="20"/></button>
       </div>
     </div>
     <div v-if="!ide" class="scrollbar" :style="{transform:'scaleX('+reading+')'}"></div>
   </header>
-  <div v-if="unavailable" class="storage-alert">浏览器限制了本地保存，关闭前请 <button @click="show('progress')">导出进度与草稿</button>。</div>
+  <div v-if="unavailable" class="storage-alert">浏览器限制了本地保存，关闭前请 <button @click="show('progress')">导出进度、草稿与批注</button>。</div>
   <template v-if="!ide">
     <div class="page">
       <aside class="rail" ref="nav">
@@ -344,6 +360,7 @@ onUnmounted(()=>{
     </div>
   </template>
   <Workspace v-else :topic="chapter" :id="taskId" :key="taskId" @navigate="go"/>
+  <Annotations ref="annotations" :chapter="ide?'':chapter" :blocked="!!modal||ide" @jump="locateNote"/>
   <dialog ref="panel" :class="['pop',modal]" @cancel.prevent="close" @click.self="close" aria-label="手册工具">
     <div class="pop-body" v-if="modal">
       <div class="pop-head">
@@ -383,7 +400,7 @@ onUnmounted(()=>{
             </div>
           </template>
         </div>
-        <p>网页记录曾通过的题。<a class="text-link" href="#setup/record">模块自测</a>只合并练习包的通过记录，独立完成由你确认。换设备前先导出备份。</p>
+        <p>网页记录曾通过的题。<a class="text-link" href="#setup/record">模块自测</a>只合并练习包的通过记录，独立完成由你确认。备份包含进度、代码草稿和批注，换设备前请先导出。</p>
         <div class="chapter-actions">
           <button class="btn primary" @click="download(backup(),'学习记录.json','application/json')"><Icon name="download"/>导出备份</button>
           <button class="btn" @click="inputFile.click()"><Icon name="upload"/>导入备份</button>
@@ -395,6 +412,6 @@ onUnmounted(()=>{
       <div v-if="note" class="notice" role="status">{{note}}</div>
     </div>
   </dialog>
-  <div v-if="note&&!modal" class="toast" role="status">{{note}}</div>
+  <div v-if="note&&!modal&&!annotations?.open" class="toast" role="status">{{note}}</div>
 </div>
 </template>
