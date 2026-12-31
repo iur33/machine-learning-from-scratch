@@ -10,6 +10,9 @@ const result=await build({
   esbuild:{minifyIdentifiers:false,minifySyntax:true,minifyWhitespace:true},
   define:{'process.env.NODE_ENV':'"production"',__VUE_OPTIONS_API__:false,__VUE_PROD_DEVTOOLS__:false},
   build:{
+    // The editor and its add-ons import the same CommonJS entry. When
+    // inferred automatically, its wrapper depends on plugin traversal order.
+    commonjsOptions:{strictRequires:'**/codemirror/lib/codemirror.js'},
     target:'es2020',cssCodeSplit:false,assetsInlineLimit:1e7,write:false,
     lib:{entry:'src/main.js',name:'Handbook',formats:['iife']},
     rollupOptions:{output:{inlineDynamicImports:true}}

@@ -6,7 +6,52 @@ assert(base?.startsWith('http://127.0.0.1:'))
 const chapters=JSON.parse(readFileSync('.generated/chapters.json','utf8'))
 const browser=process.env.BOOK_BROWSER==='chrome'?await chromium.launch({channel:'chrome',headless:true}):await webkit.launch()
 const errors=[]
+// A direct chapter can paint before its JS chunk has attached handlers.
+// Hold the scripts, use the visible control twice, then expect one ZIP.
+async function earlyDownload(browser,base,cancel=false){
+  const page=await browser.newPage({locale:'zh-CN',viewport:{width:1280,height:850},acceptDownloads:true})
+  const downloads=[]
+  const gate=Promise.withResolvers()
+  page.on('download',download=>downloads.push(download))
+  page.on('pageerror',error=>errors.push(error.message.slice(0,140)))
+  await page.route('**/*.js',async route=>{
+    await gate.promise
+    await route.continue()
+  })
+  try{
+    await page.goto(base+'lora.html',{waitUntil:'commit'})
+    const button=page.locator(cancel?'.chapter-actions button':'.tools button').first()
+    await button.waitFor()
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),undefined)
+    await button.click()
+    if(cancel)await page.locator('article h1').first().click()
+    else await button.click()
+    assert.equal(downloads.length,0)
+    const ready=page.waitForEvent('download',{timeout:12000})
+    gate.resolve()
+    if(cancel){
+      // Clicking elsewhere during load must discard the old download.
+      await page.waitForFunction(()=>document.documentElement.dataset.theme)
+      await page.waitForLoadState('load')
+      assert.equal(downloads.length,0)
+      await button.click()
+    }
+    const first=await ready
+    assert.equal(first.suggestedFilename(),'pytorch-labs.zip')
+    assert.deepEqual(readFileSync(await first.path()),readFileSync('dist/pytorch-labs.zip'))
+    await page.waitForLoadState('load')
+    assert.equal(downloads.length,1)
+    assert.deepEqual(errors,[])
+    console.log(cancel?'Early download: cancellation and post-load click OK.':'Early download: one matching ZIP after two clicks before hydration.')
+  }finally{
+    gate.resolve()
+    await page.close()
+  }
+}
+
 try{
+  await earlyDownload(browser,base)
+  await earlyDownload(browser,base,true)
   for(const js of [false,true]){
     const page=await browser.newPage({javaScriptEnabled:js,locale:'zh-CN'})
     page.setDefaultTimeout(14000)
