@@ -28,6 +28,7 @@
 - 标题前单独放一行 `<a name="forward"></a>`，空一行再写 `## 从输入算起`。章内、跨章跳转均指向已有的具名位置。指向其他节时写相对文件路径，例如 `[矩阵的秩](lora.md#rank)`。另见 [GitHub 相对链接说明](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links)。
 - 按 [GitHub 数学表达式说明](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)书写 LaTeX。行内写 `` $`x_i^2`$ ``，独立公式使用标为 `math` 的围栏代码块。含对齐符的多行算式放进独立公式。同步工具会保护行内比较符和矩阵换行符，避免 Markdown 提前解释它们。
 - `<!-- book:… -->` 到 `<!-- /book -->` 之间是自动生成的内容。页首、页尾取自目录，代码来自 `labs/solutions/`，自检来自 `docs/checks/`，网页题来自 `src/tasks/`。改来源后运行 `pnpm run book:sync`，不要直接修改生成区。插入新的引用时，可单独写一行 `<!-- code:lora -->` 或 `<!-- widget:questions -->`，再运行同一条命令。
+- 要让一小段 Python 在正文里直接运行，先用“自由运行”核对输入和输出。代码应独立可跑，读者能用 `print()` 看到结果。在 Python 围栏的上一行单独写 `<!-- run-python -->`。若要预填一行标准输入，例如 `3 7`，写 `<!-- run-python:3 7 -->`。每个小标题（`##`）下只标一段，方便从 GitHub 直接定位。运行 `pnpm run book:sync` 会在标记下生成“在互动版运行本例”的链接。依赖 PyTorch、外部数据或上文变量的片段保留普通代码块。
 - 图片使用页面初始状态。图注在 `scripts/figure-notes.json`，应指明输入、读图方法和能验证的结论。用同一组数核对正文、图示和图注。只修文字时无需重拍插图。
 
 `pnpm run test:github` 只读检查 GitHub 版的目录、站内链接、数学排版、图文、代码和答案。它不需要 GitHub 账号。若要修改互动版，请在源码上操作，`.generated/`、`docs/.generated/` 和 `dist/` 会在构建时重建。

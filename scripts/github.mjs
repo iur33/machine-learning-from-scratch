@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,copyFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {catalog,guidePages,index} from '../src/catalog.js'
-import {readChapter,chapterText,pageRoot,repository,relative,toGitHubLinks,toGitHubMath} from './chapters.mjs'
+import {readChapter,chapterText,pageRoot,repository,relative,toGitHubLinks,toGitHubMath,withExampleLinks} from './chapters.mjs'
 import {code,anchor,details,questions,workshop} from './reading.mjs'
 
 const read=f=>readFileSync(f,'utf8').replace(/\r\n/g,'\n')
@@ -71,7 +71,7 @@ function illustration(c,num,section){
 }
 export function githubChapter(c,plain=readChapter(c.file)){
   let fig=0,section=''
-  const text=toGitHubMath(toGitHubLinks(c.file,plain.trim()))
+  const text=toGitHubMath(toGitHubLinks(c.file,withExampleLinks(c.id,plain.trim())))
     .replace(/^# (.+)$/m,(_,title)=>'# '+(c.no==='00'?'':c.no+'　')+title+'\n\n'+region('header',toolbar(c)+'\n\n'+outline(c,plain)))
     .replace(/^## (.+?) \{#([\w-]+)\}$|^<!-- (code|widget):([\w-]+) -->$/gm,(_,h,key,type,name)=>{
       if(h){section=key;return anchor(key)+'## '+h}

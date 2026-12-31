@@ -8,6 +8,7 @@ import {version} from '../package.json'
 const repo='https://github.com/iur33/machine-learning-from-scratch'
 import Figure from './components/Figure.vue'
 import Workspace from './components/Workspace.vue'
+import InlinePython from './components/InlinePython.vue'
 
 const props=defineProps({initial:{type:String,default:'guide'}})
 const chapter=ref(props.initial), selected=ref(''), taskId=ref(''), modal=ref('')
@@ -170,7 +171,8 @@ async function follow(){
     if(box.top<98||box.bottom>innerHeight-80)nav.value.scrollTop+=box.top-innerHeight*.45
   }
   const target=current.sections.some(v=>v.id===key)&&!ide.value?document.getElementById(current.id+'-'+key):null
-  if(target)target.scrollIntoView({block:'start'})
+  const example=sub==='example'&&target?.querySelector('.listing.example')
+  if(target)(example||target).scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
   update()
 }
@@ -292,6 +294,7 @@ onUnmounted(()=>{
             </div>
             <template v-for="(part,j) in course.intro" :key="j">
               <div class="lead" v-if="part.html" v-html="part.html"></div>
+              <InlinePython v-else-if="part.example" :example="part.example" @resize="schedule"/>
               <Figure v-else :name="part.widget" :topic="chapter" :caption="part.caption"/>
             </template>
           </div>
@@ -299,6 +302,7 @@ onUnmounted(()=>{
             <h2><span>{{String(i+1).padStart(2,'0')}}</span><a :href="url(chapter,s.id)">{{s.title}}</a></h2>
             <template v-for="(part,j) in s.parts" :key="j">
               <div class="prose" v-if="part.html" v-html="part.html"></div>
+              <InlinePython v-else-if="part.example" :example="part.example" @resize="schedule"/>
               <div class="chapter-actions" v-else-if="part.widget==='actions'">
                 <a v-if="taskOf(chapter).length" :href="url(chapter,'ide')" class="btn primary"><Icon name="code"/>进入编程练习<Icon name="arrow" :size="16"/></a>
                 <button class="btn" @click="labs"><Icon name="download"/>下载 PyTorch 练习包</button>

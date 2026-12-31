@@ -1,0 +1,43 @@
+/* The runnable examples use the reader's normal listing colours and type. */
+.listing.example{container-type:inline-size;scroll-margin-top:calc(var(--header) + 24px)}
+.example .code-header{padding:8px 16px;gap:8px 16px}
+.example .code-header button{min-height:32px}
+.example [data-run],.example [data-stop],.example [data-reset]{display:inline-flex;align-items:center;gap:5px}
+.example .code-header :is([data-run],[data-stop]){padding:5px 12px;border-radius:7px;background:#92e4c4;color:#0c372e;font:600 13px var(--sans)}
+.example .code-header [data-run]:hover{background:#b0f1d7}
+.example .code-header [data-stop]{background:#ffc6ac;color:#492116}
+.example .code-header [data-stop]:hover{background:#ffdbc9}
+.example [data-code],.example [data-stdin]{display:block;background:#101d29;color:#e2edf6;resize:vertical;tab-size:4;caret-color:#96f0cf;font:13.5px/1.83 var(--mono);border:none;border-radius:0}
+.example [data-code]{width:100%;padding:18px 20px 23px;min-height:98px;max-height:65vh}
+.example [data-code]:focus,.example [data-stdin]:focus{outline:2px solid #7bcbb0;outline-offset:-2px}
+.example .example-options,.example-stdin,.example-result>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.example .example-options,.example-stdin,.example-result{color:#c2d6e5;border-top:1px solid #34414e;font:13px/1.6 var(--sans);padding:9px 18px}
+.example .example-options{font-size:12px}
+.example [data-reset]{color:#a9e9d4;min-height:28px}
+.example-stdin{padding-block:12px;gap:12px}
+.example [data-stdin]{flex:1;min-width:0;min-height:35px;padding:5px 10px;border-radius:6px;box-shadow:inset 0 0 0 1px #466077}
+.example [data-stdin]::placeholder{color:#abbbcd}
+.example-result{background:#101c27;color:#97e7c7;padding-top:8px}
+.example-result.failed{color:#ffbda4}
+.example-result button{display:grid;place-items:center;width:28px;height:28px;color:#c2d6e5}
+.example-result button:hover,.example [data-reset]:hover{color:#fff}
+.example .example-result pre{padding:3px 0 7px;max-height:18em;white-space:pre-wrap;overflow-wrap:anywhere;color:#e6eef7;line-height:1.65}
+.example .example-result.failed pre{color:#ffd6c6}
+@container (max-width:420px){
+  .example .code-header{padding-inline:12px;gap:6px 10px}
+  .example .code-header :is([data-run],[data-stop]){padding-inline:9px}
+  .example [data-code]{padding-inline:14px;font-size:13px}
+  .example .example-options,.example-stdin,.example-result{padding-inline:14px}
+}
+@container (max-width:345px){
+  .example .code-header>span{display:none}
+  .example .code-header [data-run],.example .code-header [data-stop]{margin-left:auto}
+}
+@media(pointer:coarse){
+  .example .code-header button,.example [data-reset],.example-result button{min-height:40px;min-width:38px}
+  .example [data-code],.example [data-stdin]{font-size:16px}
+}
+@media print{
+  .example .example-options,.example-result button{display:none}
+  .example .example-result pre{max-height:none;color:#111}
+}

@@ -8,7 +8,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {posix,dirname} from 'node:path'
 import {webkit} from 'playwright-core'
 import {zipSync,unzipSync,strToU8} from 'fflate'
-import {readChapter} from './chapters.mjs'
+import {readChapter,withExampleLinks} from './chapters.mjs'
 import {anchor,code,details,questions,workshop} from './reading.mjs'
 import {catalog,guidePages,index} from '../src/catalog.js'
 import {exercises} from '../src/exercises.js'
@@ -78,7 +78,7 @@ try{
   const compact=await openReader(352,1900,2)
   mkdirSync('dist/compact-figures',{recursive:true})
   for(const {id,file,no} of pages){
-    let body=readChapter(file).trim()
+    let body=withExampleLinks(id,readChapter(file).trim())
     const info=records[id],i=catalog.findIndex(t=>t.id===id)
     const top='[目录](../README.md)'+(i>0?'　·　上一节 '+linkFor(catalog[i-1].id):'')+(i>=0&&i+1<catalog.length?'　·　下一节 '+linkFor(catalog[i+1].id):'')
     const intro=info.pre.length?'建议先读　'+info.pre.map(k=>linkFor(k)).join('　')+'\n\n':''

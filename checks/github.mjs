@@ -93,7 +93,10 @@ for(const file of files){
       const [id,key,task,...extra]=url.slice(pageRoot.length+1).split('/')
       assert(Object.hasOwn(index,id)&&!extra.length,context)
       if(key==='ide')assert(exercises[id]?.some(t=>!task||task===t.id),context)
-      else assert(!task&&(!key||sections.get(id).has(key)),context)
+      else if(task==='example'){
+        const section=readChapter(index[id].file).split(/^## /m).find(t=>t.split('\n')[0].endsWith('{#'+key+'}'))
+        assert(section&&/^<!-- run-python(?::.*?)? -->\n```python\n/m.test(section),context)
+      }else assert(!task&&(!key||sections.get(id).has(key)),context)
       interactive++
       continue
     }

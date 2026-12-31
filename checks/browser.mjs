@@ -87,6 +87,65 @@ async function viewports(){
  }
  console.log('Layout:',widths.length,'widths, 3 pages × 2 text sizes, 2 workspaces.',JSON.stringify(metrics.slice(0,12)))
 }
+async function inlineExamples(){
+ await page.setViewportSize({width:390,height:844})
+ async function open(id,part){
+   await follow(id+'/'+part+'/example')
+   const box=loc('#'+id+'-'+part+' .listing.example')
+   await box.waitFor()
+   await page.waitForFunction(sel=>{
+     const y=document.querySelector(sel)?.getBoundingClientRect().top
+     return y>=document.querySelector('header').getBoundingClientRect().bottom-1&&y<150
+   },'#'+id+'-'+part+' .listing.example')
+   assert.equal(await box.locator('[data-output]').count(),0)
+   return box
+ }
+ async function runBox(box,expected){
+   await box.locator('[data-run]').click()
+   const out=box.locator('[data-output]')
+   await out.waitFor()
+   assert.equal(await out.textContent(),expected)
+   assert(!page.url().includes('/ide'))
+ }
+ const rows=await open('axes','layout')
+ assert.equal(await loc('article [data-run]').count(),3)
+ assert.equal(await loc('#axes-code [data-run]').count(),0)
+ const first='[1, 2, -1]\n[[1, 2, -1]]'
+ await runBox(rows,first)
+ await rows.locator('[data-edit]').click()
+ const area=rows.locator('[data-code]')
+ const sample=await area.inputValue()
+ await area.fill(sample.replace('X[0]','X[1]').replace('X[0:1]','X[1:2]'))
+ assert((await rows.innerText()).includes('上次输出'))
+ await runBox(rows,'[3, 0, 1]\n[[3, 0, 1]]')
+ await area.fill('print("甲房 <i>月租</i>")')
+ await runBox(rows,'甲房 <i>月租</i>')
+ assert.equal(await rows.locator('[data-output] i').count(),0)
+ await area.fill('X = [2]\nprint(X[1])')
+ await rows.locator('[data-run]').click()
+ await rows.locator('.failed [data-output]').waitFor()
+ assert.match(await rows.locator('[data-output]').textContent(),/第 2 行.*下标越界/)
+ await area.fill('while True:\n    pass')
+ await rows.locator('[data-run]').click()
+ await rows.locator('[data-stop]').click()
+ assert((await rows.innerText()).includes('已停止'))
+ await rows.locator('[data-reset]').click()
+ await runBox(rows,first)
+ await runBox(await open('axes','broadcast'),'6 1\n6 -3')
+ await runBox(await open('axes','matrix'),'3 1 4100')
+ assert.equal(await rows.locator('[data-output]').textContent(),first)
+ const sum=await open('setup','judge')
+ await runBox(sum,'10')
+ await sum.locator('[data-stdin]').fill('4 8')
+ await sum.locator('[data-stdin]').press('Control+Enter')
+ await page.waitForFunction(()=>document.querySelector('#setup-judge [data-output]')?.textContent==='12')
+ await follow('axes/ide/axes')
+ await visible('.CodeMirror')
+ await btn('自由运行').click()
+ assert.equal(await getEditor(),'print(7)','Inline examples overwrote a saved IDE draft')
+ await follow('guide')
+ console.log('Inline Python: 4 examples, output, editing, input, error line, stop, reset and independent IDE draft OK.')
+}
 async function workflow(){
  await visible('.pn-links a')
  assert.equal(await text('.book-title-en'),'Machine Learning from Scratch')
@@ -284,7 +343,7 @@ async function workflow(){
 try{
  await page.goto(base,{waitUntil:'load'})
  if(!offline)await page.waitForTimeout(500)
- if(!process.env.ONLY_LAYOUT)await workflow()
+ if(!process.env.ONLY_LAYOUT){await workflow();await inlineExamples()}
  if(!process.env.ONLY_WORKFLOW)await viewports()
  if(issues.length)console.log('Layout issues:',issues.length,JSON.stringify(issues.slice(0,8)))
  assert.equal(issues.length,0)

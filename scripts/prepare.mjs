@@ -65,13 +65,15 @@ const copyButton=(label='复制')=>'<button type="button" data-copy>'+label+'</b
 function listing(code,language,name){
   const lang=language||'python'
   const wrap=lang==='bash'
+  const environment=lang==='python'&&/^(?:import torch\b|from torch\b)/m.test(code)?' · 需 PyTorch':''
   const control='<button type="button" data-wrap aria-pressed="'+wrap+'">'+(wrap?'取消换行':'自动换行')+'</button>'
-  return '<div class="listing'+(wrap?' wrapping':'')+'"><div class="code-header"><span>'+escape(name||lang)+'</span>'+control+copyButton('复制代码')+'</div><pre tabindex="0"><code class="hljs">'+hljs.highlight(code.trimEnd(),{language:lang}).value+'</code></pre></div>'
+  return '<div class="listing'+(wrap?' wrapping':'')+'"><div class="code-header"><span>'+escape((name||lang)+environment)+'</span>'+control+copyButton('复制代码')+'</div><pre tabindex="0"><code class="hljs">'+hljs.highlight(code.trimEnd(),{language:lang}).value+'</code></pre></div>'
 }
 md.renderer.rules.fence=(tokens,i)=>listing(tokens[i].content,tokens[i].info.trim())
 function parts(body){
   const result=[]
-  const exp=/^\$\$\n([\s\S]*?)\n\$\$\s*$|^<!-- (widget|code):([\w-]+) -->$/gm
+  // Only self-contained examples explicitly marked in the manuscript can run.
+  const exp=/^\$\$\n([\s\S]*?)\n\$\$\s*$|^<!-- (widget|code):([\w-]+) -->$|^<!-- run-python(?::(.*?))? -->\n```python\n([\s\S]*?)^```[ \t]*$/gm
   let pos=0
   function html(value){
     const last=result.at(-1)
@@ -87,6 +89,10 @@ function parts(body){
       html('<div class="equation"><div class="formula" tabindex="0">'+display(tex)+'</div>'+
         '<details class="tex"><summary title="展开 LaTeX 公式源码">TeX</summary><div>'+copyButton('复制公式')+
         '<pre><code>'+escape(tex)+'</code></pre></div></details></div>')
+    }else if(m[5]!==undefined){
+      const code=m[5].trimEnd()
+      assert(code&&!/^(?:import|from)\s+(torch|numpy|labs)\b/m.test(code),'Inline example needs a standalone Python program')
+      result.push({example:{code,input:m[4]??'',highlighted:hljs.highlight(code,{language:'python'}).value}})
     }else if(m[2]==='widget'){
       assert(widgets.has(m[3]),m[3])
       result.push({widget:m[3]})
@@ -96,6 +102,7 @@ function parts(body){
     }
   }
   html(md.render(body.slice(pos).trim()))
+  assert(!result.some(p=>p.html?.includes('&lt;!-- run-python')),'Place the run-python marker immediately before a Python block')
   return result
 }
 export function prepare(){

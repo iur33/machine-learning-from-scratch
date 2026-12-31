@@ -66,6 +66,17 @@ export function toGitHubMath(text){
       return '```math\n'+body+'\n```'
     })
 }
+// Static readers keep the exact source, with a link to the corresponding live block.
+export function withExampleLinks(id,body){
+  let section
+  return body.replace(/^## .+? \{#([\w-]+)\}$|^<!-- run-python(?::.*?)? -->$/gm,(line,key)=>{
+    if(key){section=key;return line}
+    assert(section,id+' needs a separate section for each runnable example')
+    const url=pageRoot+'#'+id+'/'+section+'/example'
+    section=null
+    return line+'\n[在互动版运行本例]('+url+')\n'
+  })
+}
 export function chapterText(file,source){
   const c=byFile.get(file)
   assert(c,'Unknown chapter '+file)
@@ -75,6 +86,7 @@ export function chapterText(file,source){
     .replace(/^<!-- book:(code|widget):([\w-]+) -->\n[\s\S]*?^<!-- \/book -->$/gm,
       (_,kind,key)=>'<!-- '+kind+':'+key+' -->')
   assert(!/<!-- (?:book:|\/book)/.test(raw),file+' malformed generated region')
+  raw=raw.replace(/^(<!-- run-python(?::.*?)? -->)\n\[在互动版运行本例\]\(https:\/\/[^\n]+\)\n\n/gm,'$1\n')
   const prefix='# '+c.no+'　'
   if(c.no!=='00'&&raw.startsWith(prefix))raw='# '+raw.slice(prefix.length)
   raw=raw.replace(/^```math\n([\s\S]*?)\n```$/gm,

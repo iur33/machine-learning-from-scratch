@@ -32,6 +32,8 @@ export function explain(text){
     ['IndentationError','请检查缩进。每层向右缩进四个空格。'],
     ['SyntaxError','检查报错行及上一行的括号、冒号和全角标点。'],
     ['TypeError','检查参数个数、列表层级和数值类型。'],
+    ['EOFError','输入的行数不够。每次 input() 都会读走一行。'],
+    ['NameError','找不到这个名字。检查拼写，使用变量前先在本段代码里给它赋值。'],
     ['IndexError','下标越界，首个元素的编号是 0。'],
     ['ImportError','浏览器里仅有轻量 Python 环境。PyTorch 与 NumPy 请在外部环境运行。'],
     ['ZeroDivisionError','分母是零。检查可用元素数量和归一化。'],
