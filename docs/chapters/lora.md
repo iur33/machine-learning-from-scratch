@@ -338,6 +338,10 @@ class LoRALinear(nn.Module):
     def effective_weight(self):
         return self.base.weight + self.scale * (self.B @ self.A)
 ```
+
+**预期输出 · 仅定义，不打印**
+
+输入宽度为 4、输出宽度为 3、秩为 2 时，LoRALinear 的 A 和 B 分别为 [2,4] 和 [3,2]。初始 B 全为 0，effective_weight 返回的权重与原层相同。
 <!-- /book -->
 
 1. `nn.Parameter` 让两个矩阵注册到模块中，优化器才能从 `parameters()` 找到它们。`new_empty` 与 `new_zeros` 继承了原权重的设备与数据类型。
@@ -393,6 +397,10 @@ def merged_copy(adapted):
         setattr(new, name, layer)
     return new.eval()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+adapt 返回一个注意力头副本，只有 Q 和 V 的 LoRA 参数可训练。merged_copy 将两处分支合入普通线性层，返回用于评估的副本。
 <!-- /book -->
 
 在复制出的推理模块中，`copy_` 将合并后的数值写入基础层，再用该层替换适配器。这样返回的对象只有普通线性层。两个副本相互独立，多次从同一个训练模块导出都不会重复累加。

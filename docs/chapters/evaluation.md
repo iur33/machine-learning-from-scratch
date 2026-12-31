@@ -140,6 +140,10 @@ def paired_interval(before, after, draws=2000, seed=0):
     means = diff[ids].mean(1)
     return torch.stack([diff.mean(),means.quantile(.025),means.quantile(.975)])
 ```
+
+**预期输出 · 仅定义，不打印**
+
+一道题有 4 个候选答案，其中 1 个正确。pass_at_k 算出不放回抽取 2 个时，至少命中一次的概率为 0.5。
 <!-- /book -->
 
 网页在小输入上直接相乘。练习包用 `log1p` 把接近 1 的乘积写成多个对数相加，用 `expm1` 恢复与 1 的差，降低小概率时的消减误差。$`k=1`$ 必须回到 $`c/n`$，$`c=0`$ 返回 0，$`k\gt{}n`$ 时没有足够候选，直接报错。

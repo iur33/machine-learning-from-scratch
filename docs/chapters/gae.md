@@ -163,6 +163,10 @@ def advantages(r, v, next_v, terminated, truncated, gamma, lam):
         out[:, t] = carry
     return out, out + v
 ```
+
+**预期输出 · 仅定义，不打印**
+
+最后一步真正终止，奖励为 3，当前价值估计为 2。advantages 在这一步返回的优势为 1，价值回归目标为 3。
 <!-- /book -->
 
 `r, v, next_v` 都是 $`[B,T]`$，每个时间位置存一个标量。`masked_fill(terminated, 0.)` 先决定续值是否有效，再用 `cut` 处理后续残差。整段放在 `no_grad` 下，返回的都是本轮训练要使用的固定目标。例子没有填充，变长批次还要在有效尾部切断，并在最终归约时排除补位。

@@ -54,6 +54,12 @@ if not (per_row > 0).all():
     raise ValueError("先定位被截断或角色掩码为空的样本")
 ```
 
+<!-- book:result -->
+**预期输出**
+
+需要标签 labels 和有效位置表 valid。per_row 记录每条样本移位后可计分的目标数。若提示占满 512 个位置，回答被全部截掉，该行计数为 0，程序会抛出 ValueError。每行都至少有 1 个目标时，检查通过，不打印。
+<!-- /book -->
+
 这个断言适合准备单条监督样本。若业务允许空目标，应该记录它为何被丢弃，并保持跨卡归约一致，避免某张卡擅自跳过同步。
 
 <a name="shift"></a>
@@ -80,6 +86,12 @@ def require_finite(name, tensor):
         raise FloatingPointError(f"{name} 最早检查到的异常位置 {first}")
 ```
 
+<!-- book:result -->
+**预期输出**
+
+定义函数时不打印。调用时传入名称和要检查的张量。若第 0 行第 0 列就是非数，函数会抛出 FloatingPointError，并指出位置 [0, 0]。全部数值有限时返回 None。检查前先排除掩码有意填入的负无穷。
+<!-- /book -->
+
 掩码本来允许的负无穷不能被误报。检查掩码前的原始分数，或先筛出有效位置。构造一个所有键不可见的查询行，明确约定是拒绝、跳过还是返回零。不要在模型最后统一用零替换非数，这会擦去定位线索。
 
 <a name="oom"></a>
@@ -94,6 +106,12 @@ history.append(loss.detach().item())
 # 若只为离线检查留少量预测，先截断数量，再移出设备。
 samples.append(logits[:1, -1, :8].detach().cpu().clone())
 ```
+
+<!-- book:result -->
+**预期输出**
+
+需要已有的损失 loss、分数 logits 和两个列表。每执行一次，history 多一个普通数值，samples 多一份独立的 CPU 张量。只保留第一条样本最后一个位置的前 8 个分数，词表至少有 8 项时形状为 [1, 8]。两行都不打印。
+<!-- /book -->
 
 前后只改保存逻辑，用相同长度重复运行。若增长消失，才能把它归因到这条引用。逐步调用 `item()` 可能带来同步开销，正式训练可以分批汇总。若只在超长序列崩溃，回到 [峰值估算](memory.md#peak) 检查平方分数表与最大长度。
 
@@ -173,6 +191,10 @@ def inspect_rollout(prompt_ids, old, replay, keep, group):
         raise ValueError("有效位置出现非有限差值")
     return delta.abs().max()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+若结束符编号为 9，回答编号依次为 [4,9,6,9]，stop_mask 给出的这一行是 [True,True,False,False]。第一个结束符保留，后面的位置都忽略。
 <!-- /book -->
 
 `stop_mask` 返回 $`[N,T]`$。检查 `eos` 的累计次数时减去当前位置，便能保留第一个真实结束。`inspect_rollout` 用 $`[N/G,G]`$ 的提示编号先查组，再对有效动作比较旧与新对数概率。差值容忍到何种程度依赖精度和算子，对照时报告数值，不在函数内部设一个普遍阈值。

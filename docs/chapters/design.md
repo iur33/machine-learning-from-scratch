@@ -109,6 +109,10 @@ def grade(a, b, text):
     answer = int(int(m[3]) == a+b)
     return 1, trace, answer, trace*answer, .1+.2*trace+.7*answer
 ```
+
+**预期输出 · 仅定义，不打印**
+
+计算 27 加 18 时，答案串 5/1=045$ 表示个位为 5、进位为 1、总和为 45。grade 的格式、步骤、结果和全对标记都为 1，奖励也为 1。
 <!-- /book -->
 
 `re.fullmatch` 检查整个回答，拒绝多余文本。使用 `[0-9]` 限定这个词表内的数字。`divmod` 同时返回商与余数，它先给进位，字符串却先写个位。分隔符和结束符都要保留。生成端遇到第一枚真实结束符就停止计分，评分函数不负责截去原始词元数组里之后的占位。
@@ -171,6 +175,17 @@ P=6(589824+1179648+768)+13824+384
 python projects/tiny-reasoner/arithmetic.py
 python projects/tiny-reasoner/audit.py
 ```
+
+<!-- book:result -->
+**预期输出 · 摘录**
+
+```text
+Data OK: 5050 unique unordered pairs. Three counterexamples per task.
+Checked 3 seeds, 18 held-out prediction sets and 12 development-only comparisons.
+```
+
+分别摘录两条命令的最后一行。第一条检查数据，第二条核对已有的评测记录。
+<!-- /book -->
 
 要检查某个结论，先定位阶段名，再按步数看日志。网页折线是相邻记录的连线。验证值取检查点当下数值，训练值是相邻两个检查点之间的逐步均值。没有第 0 步训练指标的地方显示未记录。每次滑动不需要联网或重新训练。
 

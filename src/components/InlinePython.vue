@@ -1,14 +1,13 @@
 <script setup>
 import {computed,ref,nextTick,onBeforeUnmount} from 'vue'
 import {run,explain} from '../run'
-import {copyText,download} from '../notebook'
-import {nativeTorch,runTorch,notebook} from '../torch'
+import {copyText} from '../notebook'
+import {runTorch} from '../torch'
 import Icon from './Icon.vue'
 
 const props=defineProps({example:{type:Object,required:true}})
 const emit=defineEmits(['resize'])
-const torch=!!(props.example.colab||props.example.module)
-const external=torch&&!nativeTorch
+const torch=!!(props.example.torch||props.example.module)
 const runner=torch?runTorch:run
 const code=ref(props.example.code),stdin=ref(props.example.input)
 const area=ref(null),editButton=ref(null),consoleBox=ref(null)
@@ -52,7 +51,7 @@ function describe(error){
   return '第 '+line+' 行 · '+explain(reason,torch)
 }
 function execute(){
-  if(busy.value||external)return
+  if(busy.value)return
   const program=code.value,input=stdin.value
   result.value=null
   busy.value=true
@@ -85,21 +84,16 @@ onBeforeUnmount(()=>dispose?.())
     <button type="button" data-wrap :aria-pressed="wrap" @click.stop="wrap=!wrap;emit('resize')">{{wrap?'取消换行':'自动换行'}}</button>
     <button type="button" data-copy aria-label="复制代码" title="复制代码" @click.stop="copyText(code)">复制</button>
     <button type="button" ref="editButton" data-edit :aria-pressed="editing" :disabled="busy" @click="toggleEditor">{{editing?'完成':'编辑'}}</button>
-    <a v-if="external" class="colab" :href="example.colab" target="_blank" rel="noopener noreferrer">在 Colab 运行原例<Icon name="arrow" :size="13"/></a>
-    <button type="button" v-else-if="busy" data-stop @click="stop"><Icon name="stop" :size="14"/>停止</button>
+    <button type="button" v-if="busy" data-stop @click="stop"><Icon name="stop" :size="14"/>停止</button>
     <button type="button" v-else data-run title="运行代码 · ⌘ / Ctrl + Enter" @click="execute"><Icon name="play" :size="14"/>{{torch?'运行 PyTorch':'运行'}}</button>
   </div>
   <textarea v-if="editing" ref="area" v-model="code" data-code aria-label="编辑本段 Python 代码" :rows="Math.min(18,Math.max(4,code.split('\n').length))" :wrap="wrap?'soft':'off'" maxlength="99000" spellcheck="false" autocorrect="off" autocapitalize="off" :readonly="busy"></textarea>
   <pre v-else tabindex="0"><code v-if="code===example.code" class="hljs" v-html="example.highlighted"></code><code v-else class="hljs">{{code}}</code></pre>
   <div v-if="editing||changed" class="example-options">
-    <span>{{external?'修改保留在当前页':editing?'⌘ / Ctrl + Enter 运行':'本页已修改'}}</span>
+    <span>{{editing?'⌘ / Ctrl + Enter 运行':'本页已修改'}}</span>
     <button type="button" data-reset :disabled="busy" @click="reset"><Icon name="reset" :size="14"/>恢复原例</button>
   </div>
-  <div v-if="external" class="example-options local-info">
-    <span>{{changed?'Colab 链接只打开原例。要运行改动，请下载后上传到 Colab。':'原例会在新标签页打开。选中代码，按 Shift + Enter。'}}</span>
-    <button type="button" data-notebook @click="download(notebook(code),'pytorch.ipynb','application/x-ipynb+json')">下载当前代码 .ipynb</button>
-  </div>
-  <label v-if="hasInput&&!external" class="example-stdin">输入
+  <label v-if="hasInput" class="example-stdin">输入
     <textarea v-model="stdin" data-stdin aria-label="标准输入，每行对应一次 input()" rows="1" maxlength="32000" placeholder="每行对应一次 input()" spellcheck="false" autocorrect="off" autocapitalize="off" :readonly="busy"></textarea>
   </label>
   <div aria-live="polite" aria-atomic="true">

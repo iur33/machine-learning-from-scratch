@@ -204,6 +204,10 @@ def exact_bandit(logits, rewards):
     mean = (p * rewards).sum()
     return mean, p * (rewards - mean)
 ```
+
+**预期输出 · 仅定义，不打印**
+
+两个动作的分数相同，奖励分别是 0 和 2。exact_bandit 返回期望奖励 1 和分数梯度 [−0.5,0.5]，提高第二个动作的分数能增大期望奖励。
 <!-- /book -->
 
 `actions[..., None]` 增加长度 1 的动作轴，用 `gather` 取出一项后去掉它。时间权重是 $`[T]`$，广播到每条轨迹。最后一步先沿时间求和，再对轨迹平均。变长轨迹应另传有效动作掩码，不让补位成为一个真实行动。

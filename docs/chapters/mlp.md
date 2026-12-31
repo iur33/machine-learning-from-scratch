@@ -125,6 +125,10 @@ def fit(model, train_batches, valid_batches, optimizer, epochs, patience):
     model.eval()
     return history,best_epoch
 ```
+
+**预期输出 · 仅定义，不打印**
+
+假设三轮的验证损失依次为 0.6、0.4、0.5，fit 会返回每轮的训练和验证损失，以及最佳轮次 2。模型也会恢复到第 2 轮的权重。
 <!-- /book -->
 
 `loss.item()` 拿出数值，避免把仍连接计算图的张量存一整轮。若模型在 GPU，每批都读回标量可能带来同步开销，教学实现优先让统计口径清楚。`right` 对每批算对的条数直接求和。损失采用 `loss.item()*len(y)` 还原总和。
@@ -189,6 +193,16 @@ with torch.no_grad():
     logits = model(torch.tensor([[.8, -.9]]))
     print(logits.shape, logits.softmax(-1), logits.argmax(-1))
 ```
+
+<!-- book:result -->
+**预期输出 · 格式示意**
+
+```text
+torch.Size([1, 2]) tensor([[…, …]]) tensor([…])
+```
+
+先完成练习包里的 network 和 epoch。程序用 4 个样本训练 40 轮，再预测 [0.8, −0.9]。输出依次是一行两列的形状、两个类别的概率和概率较大的类别编号。下面的省略号表示随训练结果而定的数值，两项概率之和应接近 1。
+<!-- /book -->
 
 预测只对新点做前向，把分数变成概率用于展示。四行训练集的例子没有独立测试集，不能拿来报告泛化。若换回前面的标准化项目，新点也要使用同一份训练统计。
 

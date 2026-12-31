@@ -158,6 +158,10 @@ def dqn_loss(q, act, y):
     chosen = q.gather(1, act[:, None]).squeeze(1)
     return F.smooth_l1_loss(chosen, y.detach(), beta=1.)
 ```
+
+**预期输出 · 仅定义，不打印**
+
+即时奖励为 1，折扣为 0.5，后继动作价值为 [2,4]。不指定动作时，target 在未终止时给出 3，真正终止时只保留奖励 1。
 <!-- /book -->
 
 `gather(1, act[:, None])` 用每一行自己的动作编号从动作轴取一个数，形状先变成 $`[B,1]`$。`squeeze(1)` 只移除第二轴，批量为 1 时仍保留批轴。函数接收已经算好的目标网络输出，完整算法还要决定何时更新目标网络、怎样探索和怎样抽样。

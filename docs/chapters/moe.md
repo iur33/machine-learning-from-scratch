@@ -185,6 +185,10 @@ def route(x, logits, experts, k):
     count = torch.bincount(ids.flatten(),minlength=len(experts))
     return out,count,weight
 ```
+
+**预期输出 · 仅定义，不打印**
+
+有 3 个词元、4 个专家，每个词元选 2 个专家。route 返回混合输出、4 个专家各自接收的次数和 [3,2] 的权重表，接收次数合计为 6。
 <!-- /book -->
 
 `ids` 的形状是 $`[N,k]`$，每行存一个词选中的编号。对专家 $`i`$，`nonzero` 同时给出两列索引。`row` 是原词所在的行，`slot` 是这个专家在本行的第几个入选项。拿权重需要两个索引，返回结果只按原行号加回。

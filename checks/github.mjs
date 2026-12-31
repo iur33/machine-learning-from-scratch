@@ -112,6 +112,10 @@ for(const file of files){
 for(const c of pages){
   const {id,file,no}=c
   const md=read(file)
+  const source=readChapter(file)
+  const examples=(source.match(/^```(?:python|bash)$/gm)||[]).length
+  const refs=(source.match(/^<!-- code:[\w-]+ -->$/gm)||[]).length
+  assert.equal((md.match(/^\*\*预期输出(?: · [^\n*]+)?\*\*$/gm)||[]).length,examples+refs,file+' missing expected result')
   const t=stripBlocks(md)
   assert(!/<!-- (?:widget|code):|^## .+ \{#[\w-]+\}|\$\$/m.test(t),file+' unconverted notation')
   const formulas=[...md.matchAll(/^```math\n([\s\S]*?)\n```$/gm)]

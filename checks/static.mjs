@@ -7,6 +7,21 @@ import {exercises} from '../src/exercises.js'
 const read=p=>fs.readFileSync(p,'utf8')
 const chapters=JSON.parse(read('.generated/chapters.json'))
 const items=Object.values(chapters)
+// The HTML reader can execute standalone MicroPython. The Mac app also
+// handles torch listings and reference modules. Never mix output with code.
+const parts=items.flatMap(c=>[...c.intro,...c.sections.flatMap(s=>s.parts)])
+let expected=0,runnable=0,native=0
+for(const part of parts){
+  if(part.example&&!part.example.torch){runnable++;assert(!part.html)}
+  if(part.module||part.example?.torch){native++;assert(part.html?.includes('data-expected'))}
+  if(!part.html)continue
+  const listings=(part.html.match(/class="listing(?: wrapping)?"/g)||[]).length
+  const notes=(part.html.match(/<div class="expected" data-expected>/g)||[]).length
+  assert.equal(listings,notes,'Every non-runnable listing needs a result')
+  assert.equal(notes,(part.html.match(/<\/code><\/pre><div class="expected"/g)||[]).length)
+  expected+=notes
+}
+assert.deepEqual([runnable,native,expected],[4,52,69])
 const file=read('dist/从零学机器学习.html')
 assert(file.includes('data:font/woff2;base64,'))
 assert(file.includes(fs.readFileSync('vendor/python/micropython.wasm').toString('base64')))

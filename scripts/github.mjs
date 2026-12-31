@@ -1,5 +1,6 @@
 /** Synchronize tracked GitHub pages without keeping a second manuscript.
  *  Update only the bounded regions, stable anchors, title numbers and math delimiters. */
+import {moduleResult,resultMarkdown} from './expected.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,copyFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
@@ -52,7 +53,7 @@ function mapPage(file){
 }
 function inlineCode(name){
   const filename='labs/solutions/'+name+'.py'
-  return anchor('code-'+name)+'[查看源文件 `'+name+'.py`](../../'+filename+')\n\n'+code('python',read(filename))
+  return anchor('code-'+name)+'[查看源文件 `'+name+'.py`](../../'+filename+')\n\n'+code('python',read(filename))+'\n\n'+resultMarkdown(moduleResult(name))
 }
 function illustration(c,num,section){
   const name=c.id+'-'+num

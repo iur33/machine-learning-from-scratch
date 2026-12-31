@@ -2,6 +2,7 @@
  *  replaces generated regions with live components and uses local routes. */
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {withResults} from './expected.mjs'
 import {posix} from 'node:path'
 import {catalog,guidePages,index} from '../src/catalog.js'
 
@@ -73,7 +74,7 @@ export function torchNotebook(id,section){
 export function withExampleLinks(id,body){
   let section
   const seen=new Set()
-  return body.replace(/^## .+? \{#([\w-]+)\}$|^<!-- run-(python(?::.*?)?|torch) -->$/gm,(line,key,kind)=>{
+  return withResults(id,body).replace(/^## .+? \{#([\w-]+)\}$|^<!-- run-(python(?::.*?)?|torch) -->$/gm,(line,key,kind)=>{
     if(key){section=key;return line}
     const torch=kind==='torch'
     const url=pageRoot+'#'+id+'/'+section+(torch?'/tensor':'/example')
@@ -89,6 +90,7 @@ export function chapterText(file,source){
   let raw=source.replace(/\r\n/g,'\n')
   raw=raw.replace(/^<!-- book:header -->\n[\s\S]*?^<!-- \/book -->\n\n/m,'')
     .replace(/\n\n<!-- book:footer -->\n[\s\S]*?<!-- \/book -->\s*$/,'\n')
+    .replace(/\n\n<!-- book:result -->\n[\s\S]*?^<!-- \/book -->$/gm,'')
     .replace(/^<!-- book:(code|widget):([\w-]+) -->\n[\s\S]*?^<!-- \/book -->$/gm,
       (_,kind,key)=>'<!-- '+kind+':'+key+' -->')
   assert(!/<!-- (?:book:|\/book)/.test(raw),file+' malformed generated region')

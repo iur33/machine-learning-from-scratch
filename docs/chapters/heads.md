@@ -192,6 +192,10 @@ def multihead(q, k, v, heads, wo):
     out = score.softmax(-1) @ vh
     return join_heads(out) @ wo
 ```
+
+**预期输出 · 仅定义，不打印**
+
+把形状 [2,3,8] 的输入分成 2 个头，split_heads 返回 [2,2,3,4]。每个头保留 3 个位置，分到 4 个特征。
 <!-- /book -->
 
 `torch.transpose` 通常只改张量的读取方式。一个张量还记录着“沿某条轴走一步，在存储区里要跨几个元素”，这个数叫步幅。换轴之后，原来相邻的头可能隔着别的词元。`view` 要求底层排列能直接解释成目标形状，`reshape` 在需要时会复制。另一种明确的写法是 `transpose(1,2).contiguous().view(b,t,-1)`。

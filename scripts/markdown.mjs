@@ -3,6 +3,7 @@
  * TeX and real Python sources. Render one deterministic state of each Vue
  * diagram with a clean offline browser, with no personal local storage.
  */
+import {moduleResult,resultMarkdown} from './expected.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {posix,dirname} from 'node:path'
@@ -104,7 +105,7 @@ try{
     body=body.replace(/^# (.+)$/m,(_,title)=>'# '+(no==='00'?'':no+'　')+title+'\n\n'+intro.trimEnd())
       .replace(/^## (.+?) \{#([\w-]+)\}$/gm,(_,h,k)=>anchor(k)+'## '+h)
       .replace(/\]\(#([\w-]+)(?:\/([\w-]+))?(?:\/([\w-]+))?\)/g,(_,dest,k,sub)=>']('+internal(dest,k,sub)+')')
-      .replace(/^<!-- code:([\w-]+) -->$/gm,(_,key)=>details('展开 '+key+'.py 的完整参考代码',code('python',read('labs/solutions/'+key+'.py'))))
+      .replace(/^<!-- code:([\w-]+) -->$/gm,(_,key)=>details('展开 '+key+'.py 的完整参考代码',code('python',read('labs/solutions/'+key+'.py'))+'\n\n'+resultMarkdown(moduleResult(key))))
       .replace(/^<!-- widget:([\w-]+) -->$/gm,(_,w)=>{
         if(w==='questions')return questions(id)
         if(w==='actions')return workshop(id)

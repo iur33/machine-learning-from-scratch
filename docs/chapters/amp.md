@@ -132,6 +132,10 @@ def combine_means(means, counts):
         raise ValueError("只传入有效词元数为正的微批")
     return (means * counts).sum() / counts.sum()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+两个微批的平均损失为 1 和 3，有效词元数为 3 和 1。combine_means 按词元数加权，返回的平均损失为 1.5。
 <!-- /book -->
 
 `double()` 在练习里是为了让你单独研究运算次序。实训不会为了裁剪把所有梯度复制为双精度并拼在一起。`None` 表示这一次不能安全地更新参数。`combine_means` 则解决每个微批的有效词数不同的问题。
@@ -169,6 +173,12 @@ def update(model, optimizer, batches, total, sum_loss):
     scaler.step(optimizer)
     scaler.update()
 ```
+
+<!-- book:result -->
+**预期输出**
+
+这里只创建缩放器、定义函数。实际训练需要 CUDA、模型、优化器、微批和损失求和函数。若缩放倍数为 8，梯度 [24, 32] 先还原成 [3, 4]，再按代码的上限 1 裁到约 [0.6, 0.8]。发现无穷或非数梯度时跳过更新。函数不打印，正常返回 None。
+<!-- /book -->
 
 自动混合精度（AMP）按算子选择计算类型。矩阵乘法可以用较低精度，部分归约保留较高精度。把反传放在自动转换区域外。对于同一个优化器，每次更新只显式还原一次。调用 `scaler.step` 时它知道已经还原过，并检查这一步能否执行。
 

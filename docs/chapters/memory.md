@@ -185,6 +185,10 @@ def kv_bytes(batch, layers, length, groups, head_dim, itemsize):
     """缓存中的组数指 KV 头数。K 与 V 同形，每项占 itemsize 字节。"""
     return 2 * batch * layers * length * groups * head_dim * itemsize
 ```
+
+**预期输出 · 仅定义，不打印**
+
+一条序列有 10 个位置，模型有 2 层、每层 2 个键值头，每头宽 4，每个数占 2 字节。kv_bytes 算出键和值合计占 640 字节。
 <!-- /book -->
 
 代码把三项按「权重、梯度、优化器」排列，开始分片的级别恰好反过来。为简化练习每组独立向上取整，这是静态账本，无法预测框架的真实峰值。
@@ -208,6 +212,12 @@ def measure_one_update(update):
         "reserved_MiB": torch.cuda.max_memory_reserved() / 2**20,
     }
 ```
+
+<!-- book:result -->
+**预期输出**
+
+定义函数时不打印。调用时需要 CUDA 和已准备好的更新函数，程序会实际执行一次更新。返回字典中的 live_MiB 是活跃张量的显存峰值，reserved_MiB 是分配器的预留峰值。两项都把字节数除以 1048576 换算成 MiB，具体读数取决于设备和训练过程。
+<!-- /book -->
 
 最容易漏看的错误是把预留内存当作仍在被张量使用，或把缓存清理当作释放还有引用的张量。若连续多步的活跃量增长，先查有没有把带计算图的损失或整批输出放进长期列表。
 

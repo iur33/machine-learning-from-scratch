@@ -39,6 +39,12 @@ rows = torch.arange(valid.size(0), device=valid.device)
 scores = logits[rows, last]   # [B,V]
 ```
 
+<!-- book:result -->
+**预期输出**
+
+需要有效位置表 valid 和模型分数 logits。按上面两条提示，最后一个真词“去”分别在第 2、3 列（从 0 开始），所以 last 为 [2, 3]。scores 有 2 行，每行保留整个词表的分数。没有打印，任一行全是填充都会触发断言。
+<!-- /book -->
+
 先把无效位置的编号设为 $`-1`$，再取每行最大编号。只写 `valid.sum(-1)-1` 得到的是从零开始的相对长度，左填充时不一定等于实际列号。注意力的有效位和位置编号也要采用同一份布局。
 
 <a name="temperature"></a>
@@ -167,6 +173,10 @@ def beam_step(prefix_logp, next_logp, width):
     values, indices = score.flatten().topk(width)
     return indices // score.size(1), indices % score.size(1), values
 ```
+
+**预期输出 · 仅定义，不打印**
+
+输入一行浮点分数 [[0.,2.,2.]]，只保留最高分的词（k=1）。并列时 filtered 选择编号较小的词，按原词表顺序返回 [[0.,1.,0.]]。
 <!-- /book -->
 
 `score` 和 `ids` 同时保留排序后的值和原编号。`before` 在最前面插入一列零，表示第一项之前没有质量。掩码完成后再归一化。最后的 `scatter` 会把值送回原词表编号，避免把“第 0 名”误当作“编号 0 的词”。

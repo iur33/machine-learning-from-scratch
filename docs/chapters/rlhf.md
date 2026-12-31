@@ -130,6 +130,10 @@ def pair_loss(chosen, rejected):
         raise ValueError("期望两条等长的一维分数")
     return -F.logsigmoid(chosen - rejected).mean()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+输入两条各有 5 个位置的回答，隐藏表示形状为 [2,5,8]。reward_head 找到各自最后一个有效位置，返回形状为 [2] 的两个偏好分。
 <!-- /book -->
 
 `where` 将不合格位置变成 −1，再沿时间取最大编号，排除了前面的空白。`hidden[row, end]` 对每个行号配自己的下标。练习中 $`w=(1,2)`$、偏置 $`-1`$，末向量 $`(4,5)`$ 就得到 $`4+10-1=13`$。若用 `nn.Linear(D,1)`，权重实际存成 $`1\times D`$，再只挤掉最后一轴。

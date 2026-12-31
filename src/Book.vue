@@ -303,7 +303,7 @@ onUnmounted(()=>{
           <section class="chapter-block" v-for="(s,i) in course.sections" :key="s.id" :id="chapter+'-'+s.id" :data-section="s.id">
             <h2><span>{{String(i+1).padStart(2,'0')}}</span><a :href="url(chapter,s.id)">{{s.title}}</a></h2>
             <template v-for="(part,j) in s.parts" :key="j">
-              <InlinePython v-if="nativeTorch&&part.module" :example="part.module" @resize="schedule"/>
+              <InlinePython v-if="nativeTorch&&(part.module||part.example?.torch)" :example="part.module||part.example" @resize="schedule"/>
               <div class="prose" v-else-if="part.html" v-html="part.html"></div>
               <InlinePython v-else-if="part.example" :example="part.example" @resize="schedule"/>
               <div class="chapter-actions" v-else-if="part.widget==='actions'">

@@ -381,6 +381,10 @@ class SelfAttention(nn.Module):
         p = scores.softmax(dim=-1)
         return p @ v, p
 ```
+
+**预期输出 · 仅定义，不打印**
+
+输入形状为 [1,4,8]，每个值向量有 3 个数。SelfAttention 依次返回 [1,4,3] 的加权输出和 [1,4,4] 的注意力权重，每行权重之和为 1。
 <!-- /book -->
 
 ### 把每一段代码翻译回公式

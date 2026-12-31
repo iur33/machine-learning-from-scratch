@@ -157,6 +157,10 @@ def policy_entropy(logits, valid):
     logp = logits[valid].log_softmax(-1)
     return -(logp.exp() * logp).sum(-1).mean()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+把 [2] 和 [0,0,0] 补齐到 3 列，用布尔掩码排除第一行末尾的两个填充位置。令 cap=3，reduce_tokens 按回答平均得到 1，按全部有效词元平均得到 0.5。
 <!-- /book -->
 
 `token_loss` 和 `valid` 都是 $`[N,T]`$，`lengths` 为 $`[N]`$。完整熵输入 $`[N,T,V]`$，布尔选择后为「有效词数 × 词表宽」。练习假设所有分数有限。生产环境若把被禁用的词设成负无穷，要按极限将 $`0\log 0`$ 处理为 0，避免与掩码相乘后留下非数。

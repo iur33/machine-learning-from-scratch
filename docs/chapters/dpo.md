@@ -191,6 +191,10 @@ def dpo_loss(policy, reference, beta):
     margin = beta * (relative[:, 0] - relative[:, 1])
     return -F.logsigmoid(margin).mean(), margin.detach()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+策略和参照模型对每个回答给出的对数概率完全相同时，dpo_loss 返回约 0.693 的平均损失，每道题的偏好间隔都是 0。
 <!-- /book -->
 
 `reference.detach()` 防止错误地更新参考模型。训练时还要确保参考分布稳定，例如关闭其随机失活、冻结参数。若共享同一个基础模型并切换适配器，关掉适配器是否恰好恢复你需要的 SFT 参考，也要用固定前缀复核。

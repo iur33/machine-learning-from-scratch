@@ -143,6 +143,10 @@ def decode(ids, rules):
         vocab.append(vocab[a]+vocab[b])
     return b"".join(vocab[i] for i in ids).decode("utf-8")
 ```
+
+**预期输出 · 仅定义，不打印**
+
+只有一条规则把字节对 (97,98) 合为编号 256。encode 把 abab 编成 [256,256]，decode 能还原出 abab。
 <!-- /book -->
 
 `merge` 中的游标命中时前进两格，否则前进一格。`learn` 里的 `zip(row,row[1:])` 把第 $`i`$ 项和第 $`i+1`$ 项并排交给计数器。`min` 的比较键先放负计数，频数越高越靠前，再比较原始编号对。这条并列约定只属于当前实现。
@@ -204,6 +208,16 @@ ids2 = tokenizer(text, add_special_tokens=False)["input_ids"]
 print(repr(text), ids1[:12], ids1[-12:])
 assert ids1 == ids2
 ```
+
+<!-- book:result -->
+**预期输出 · 格式示意**
+
+```text
+'…2+3?…5…' […] […]
+```
+
+需要已配置对话模板的 tokenizer。程序会打印含“2+3?”和“5”的模板文本，以及开头和末尾各至多 12 个词元编号。下面只示意格式，实际文本和编号由分词器决定。两条路径得到的全部编号一致时，最后的断言会安静通过。
+<!-- /book -->
 
 `repr` 让多余的换行和空格显形。第二条路径已经从模板拿到控制符，所以再次分词时关闭自动加特殊符号。若模型的模板不支持某个角色，先按该模型的说明检查。不要只靠生成内容看上去正常就认定边界正确。
 

@@ -221,6 +221,10 @@ def jacobian(p):
     """单个归一概率向量 [C]，返回温度 1 时概率对分数的雅可比矩阵 [C,C]。"""
     return torch.diag(p)-p[:,None]*p[None,:]
 ```
+
+**预期输出 · 仅定义，不打印**
+
+给一个样本传入分数 [[0.,0.]] 和目标 [[1.,0.]]。默认温度下，ce 返回约 0.693 的损失和梯度 [[−0.5,0.5]]。
 <!-- /book -->
 
 `max(..., keepdim=True)` 留下 $`[N,1]`$ 便于按行相减。`sum(1).mean()` 先把类别贡献相加，再对样本平均。直接对 $`N\times C`$ 个元素取平均会额外除以 $`C`$。训练时把 logits 直接交给 `F.cross_entropy`，它在内部完成对数归一化。对它传一次 Softmax 的结果会再次归一化。
@@ -239,6 +243,16 @@ loss = F.cross_entropy(z, torch.tensor([1]))
 loss.backward()
 print(loss.item(), z.grad)     # 1.38629，[[0.5, -0.75, 0.25]]
 ```
+
+<!-- book:result -->
+**预期输出**
+
+```text
+1.3862943611198906 tensor([[ 0.5000, -0.7500,  0.2500]], dtype=torch.float64)
+```
+
+第一个数是损失。后面三个数是损失对猫、狗、车三个分数的梯度。
+<!-- /book -->
 
 <a name="practice"></a>
 

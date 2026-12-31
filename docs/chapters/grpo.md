@@ -179,6 +179,10 @@ def grpo_loss(logp, old, ref, mask, adv, clip=0.2, beta=0.02, token_mean=False):
     active = ((raw > bounded) & mask).sum() / mask.sum()
     return out, kl.detach().sum() / mask.sum(), active.detach()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+同一题的两条回答得分为 [[0.,1.]]，group_advantage 返回的优势约为 [[−1,1]]。如果两条回答同分，两个优势都为 0。
 <!-- /book -->
 
 `keepdim=True` 保留大小为 1 的组轴，$`[B,G]-[B,1]`$ 才会按题相减。`detach()` 固定奖励、旧策略与参考。`adv[..., None]` 增加时间轴。无效位置在指数运算前清零差值，归约前再把完整的损失项屏蔽。

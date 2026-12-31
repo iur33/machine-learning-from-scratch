@@ -29,6 +29,7 @@
 - 按 [GitHub 数学表达式说明](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)书写 LaTeX。行内写 `` $`x_i^2`$ ``，独立公式使用标为 `math` 的围栏代码块。含对齐符的多行算式放进独立公式。同步工具会保护行内比较符和矩阵换行符，避免 Markdown 提前解释它们。
 - `<!-- book:… -->` 到 `<!-- /book -->` 之间是自动生成的内容。页首、页尾取自目录，代码来自 `labs/solutions/`，自检来自 `docs/checks/`，网页题来自 `src/tasks/`。改来源后运行 `pnpm run book:sync`，不要直接修改生成区。插入新的引用时，可单独写一行 `<!-- code:lora -->` 或 `<!-- widget:questions -->`，再运行同一条命令。
 - 要让一小段 Python 在正文里直接运行，先用“自由运行”核对输入和输出。代码应独立可跑，读者能用 `print()` 看到结果。在 Python 围栏的上一行单独写 `<!-- run-python -->`。若要预填一行标准输入，例如 `3 7`，写 `<!-- run-python:3 7 -->`。每个小标题（`##`）下最多标一段普通 Python 和一段 PyTorch，方便从 GitHub 直接定位。运行 `pnpm run book:sync` 会在标记下生成链接。依赖外部数据或上文变量的片段保留普通代码块。
+- 在 `scripts/expected.json` 中维护预期输出。正文示例按章节、段落和代码框顺序定位，例如 `axes/broadcast/2` 是广播段的第二段代码。参考模块按文件名定位。能确定输出的给出原样文本，随环境变化的标明格式，只有定义的说明调用后返回什么。运行 `pnpm run book:sync` 同步 GitHub 正文。不要把输出写进可复制的程序。
 - 能独立运行并直接打印结果的 PyTorch 例子使用 `<!-- run-torch -->`。在 `scripts/torch-notebooks.mjs` 中加上对应章节和说明，运行 `node scripts/torch-notebooks.mjs --write` 从正文生成不含输出的笔记本。保持代码单元的编号不变，Colab 链接才能定位到对应示例。`pnpm test` 会检查是否同步。
 - 图片使用页面初始状态。图注在 `scripts/figure-notes.json`，应指明输入、读图方法和能验证的结论。用同一组数核对正文、图示和图注。只修文字时无需重拍插图。
 

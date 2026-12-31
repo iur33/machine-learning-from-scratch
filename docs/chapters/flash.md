@@ -174,6 +174,10 @@ def online_attention(q, k, v, chunk):
         m = new
     return num / den
 ```
+
+**预期输出 · 仅定义，不打印**
+
+一个查询对两个键的分数相同，值向量分别为 [2,0] 和 [0,4]。即使每块只有一个键，online_attention 也会给出平均值 [1,2]。
 <!-- /book -->
 
 `split(chunk, -2)` 沿键和位置对应的轴切分，最后一块可以短一些。`amax(-1, keepdim=True)` 保留单例维，使每个查询的旧统计量能独立重标。`num` 最后一个维度取值向量宽度，查询宽度不一定与它相同。

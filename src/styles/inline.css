@@ -41,15 +41,14 @@
   .example .example-options,.example-result button{display:none}
   .example .example-result pre{max-height:none;color:#111}
 }
-.example .code-header .colab{display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border-radius:7px;background:#92e4c4;color:#0c372e;font:600 12px var(--sans);text-decoration:none;white-space:nowrap}
-.example .colab:hover{background:#b0f1d7}
-.example .local-info{background:#101c27;line-height:1.7}
-.example .local-info button{color:#a9e9d4;font-weight:500;min-height:26px}
-@container (max-width:475px){
-  .example[data-runtime="torch"] .code-header>span{display:none}
-  .example .code-header .colab{margin-left:auto}
+.listing[data-runtime="torch"]{scroll-margin-top:calc(var(--header) + 24px)}
+.listing .expected{padding:13px 20px 16px;background:#101c27;border-top:1px solid #34414e;font:14px/1.8 var(--sans);color:#c1d3e0;overflow-wrap:anywhere}
+.listing .expected strong{display:block;font:600 13px/1.6 var(--sans);color:#97e7c7}
+.listing .expected samp{display:block;font:13.5px var(--mono);padding:6px 0 0;margin:0;background:transparent;color:#edf5fa;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.listing .expected div{margin-top:6px}
+@media(max-width:540px){
+  .listing .expected{padding-inline:14px}
 }
-@container (max-width:330px){
-  .example[data-runtime="torch"] .code-header{gap:5px 8px;padding-inline:9px}
-  .example[data-runtime="torch"] [data-wrap]::before{content:none}
+@media print{
+  .listing .expected,.listing .expected samp,.listing .expected strong{background:white;color:#111}
 }

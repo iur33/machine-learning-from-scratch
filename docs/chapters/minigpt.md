@@ -157,6 +157,10 @@ class MiniGPT(nn.Module):
             ids = torch.cat((ids, nxt), dim=1)
         return ids
 ```
+
+**预期输出 · 仅定义，不打印**
+
+词表有 100 项，输入两条各含 3 个词元的序列。MiniGPT 返回 [2,3,100] 的分数和各层的新缓存，每个位置都有 100 个候选词的分数。
 <!-- /book -->
 
 训练时把完整的整数矩阵传给 `forward`，从第 0 层起计算，忽略第二个返回值。`final` 输出的每个位置与 `readout` 的同一套权重相乘，所以最后一轴从特征宽度变成词表大小。
@@ -198,6 +202,12 @@ norm = torch.nn.utils.clip_grad_norm_(
     net.parameters(), 1.0, error_if_nonfinite=True)
 opt.step()
 ```
+
+<!-- book:result -->
+**预期输出**
+
+需要模型 net、优化器 opt 和一批编号 ids。每道算式有 10 个目标，128 道共 1280 个。词表有 18 项，所以 pred 形状为 [1280, 18]，goal 为 [1280]。训练时会更新一次参数，loss 保存平均损失，norm 保存裁剪前的梯度总长度，均不打印。
+<!-- /book -->
 
 第一行开启训练行为。清空上次梯度后，第二次反传不会无意中累加到上次结果。`flatten(0,1)` 合并批次与时间，留下最后一轴作为分类维。`clip_grad_norm_` 在反向完成后作用于全部参数，返回裁剪前的总范数，适合记入日志。
 

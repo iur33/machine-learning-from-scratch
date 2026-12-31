@@ -173,6 +173,10 @@ def sequence_logp(logits, ids, target):
     token_logp = score.gather(-1, index).squeeze(-1)
     return token_logp.masked_fill(~target[:, 1:], 0.0).sum(-1)
 ```
+
+**预期输出 · 仅定义，不打印**
+
+一条序列含 2 个提示词元和 3 个回答词元，全部有效且只监督回答。response_loss 返回这 3 个目标的平均交叉熵和计数 3。
 <!-- /book -->
 
 1. `target[:, 1:]` 与目标词一起左移一格，`valid[:, :-1]` 检查给出分数的前一个位置。

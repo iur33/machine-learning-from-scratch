@@ -8,7 +8,8 @@ import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js/lib/core'
 import python from 'highlight.js/lib/languages/python'
 import bash from 'highlight.js/lib/languages/bash'
-import {readChapter,torchNotebook} from './chapters.mjs'
+import {readChapter} from './chapters.mjs'
+import {exampleResult,moduleResult} from './expected.mjs'
 import {catalog,guidePages} from '../src/catalog.js'
 import {exercises,validate} from '../src/exercises.js'
 hljs.registerLanguage('python',python)
@@ -62,22 +63,25 @@ md.renderer.rules.link_open=(tokens,i,opt,env,renderer)=>{
 md.renderer.rules.table_open=()=>'<div class="table-scroll" tabindex="0"><table>'
 md.renderer.rules.table_close=()=>'</table></div><div class="pan-hint">表格可横向滚动　↔</div>'
 const copyButton=(label='复制')=>'<button type="button" data-copy>'+label+'</button>'
-function listing(code,language,name){
+function listing(code,language,result,name,torch=false){
   const lang=language||'python'
-  const wrap=lang==='bash'
-  const environment=lang==='python'&&/^(?:import torch\b|from torch\b)/m.test(code)?' · 需 PyTorch':''
+  const wrap=lang==='bash'||torch
+  const environment=lang==='python'&&!torch&&/^(?:import torch\b|from torch\b)/m.test(code)?' · 需 PyTorch':''
   const control='<button type="button" data-wrap aria-pressed="'+wrap+'">'+(wrap?'取消换行':'自动换行')+'</button>'
-  return '<div class="listing'+(wrap?' wrapping':'')+'"><div class="code-header"><span>'+escape((name||lang)+environment)+'</span>'+control+copyButton('复制代码')+'</div><pre tabindex="0"><code class="hljs">'+hljs.highlight(code.trimEnd(),{language:lang}).value+'</code></pre></div>'
+  const expected='<div class="expected" data-expected><strong>'+escape(result.label)+'</strong>'+
+    (result.output?'<samp>'+escape(result.output)+'</samp>':'')+
+    (result.note?'<div>'+escape(result.note)+'</div>':'')+'</div>'
+  return '<div class="listing'+(wrap?' wrapping':'')+'"'+(torch?' data-runtime="torch"':'')+'><div class="code-header"><span>'+escape((name||lang)+environment)+'</span>'+control+copyButton('复制代码')+'</div><pre tabindex="0"><code class="hljs">'+hljs.highlight(code.trimEnd(),{language:lang}).value+'</code></pre>'+expected+'</div>'
 }
-md.renderer.rules.fence=(tokens,i)=>listing(tokens[i].content,tokens[i].info.trim())
+md.renderer.rules.fence=()=>{throw Error('Unrecognized listing. Use a Python or Bash fence.')}
 function parts(body,id,key){
   const result=[]
   // Only self-contained examples explicitly marked in the manuscript can run.
-  const exp=/^\$\$\n([\s\S]*?)\n\$\$\s*$|^<!-- (widget|code):([\w-]+) -->$|^<!-- run-(python(?::(.*?))?|torch) -->\n```python\n([\s\S]*?)^```[ \t]*$/gm
-  let pos=0
+  const exp=/^\$\$\n([\s\S]*?)\n\$\$\s*$|^<!-- (widget|code):([\w-]+) -->$|^(?:<!-- run-(python(?::(.*?))?|torch) -->\n)?```(python|bash)\n([\s\S]*?)^```[ \t]*$/gm
+  let pos=0,ordinal=0
   function html(value){
     const last=result.at(-1)
-    if(last?.html&&!last.module)last.html+=value
+    if(last?.html&&!last.module&&!last.example)last.html+=value
     else if(value)result.push({html:value})
   }
   for(const m of body.matchAll(exp)){
@@ -90,12 +94,17 @@ function parts(body,id,key){
         '<details class="tex"><summary title="展开 LaTeX 公式源码">TeX</summary><div>'+copyButton('复制公式')+
         '<pre><code>'+escape(tex)+'</code></pre></div></details></div>')
     }else if(m[6]!==undefined){
-      const code=m[6].trimEnd(),torch=m[4]==='torch'
-      assert(code&&id&&key&&!/^(?:import|from)\s+(numpy|labs)\b/m.test(code),'Inline examples must be self-contained')
+      const lang=m[6],code=m[7].trimEnd(),torch=m[4]==='torch'
+      const expected=exampleResult(id,key,++ordinal)
+      if(!m[4]){
+        html(listing(code,lang,expected))
+        continue
+      }
+      assert(lang==='python'&&code&&id&&key&&!/^(?:import|from)\s+(numpy|labs)\b/m.test(code),'Inline examples must be self-contained')
       assert.equal(/^import torch\b/m.test(code),torch,'Match the run marker to the Python environment')
       const example={code,input:m[5]??'',highlighted:hljs.highlight(code,{language:'python'}).value}
-      if(torch)example.colab=torchNotebook(id,key)
-      result.push({example})
+      if(torch)result.push({example:{...example,torch:true},html:listing(code,lang,expected,'PyTorch',true)})
+      else result.push({example})
     }else if(m[2]==='widget'){
       assert(widgets.has(m[3]),m[3])
       result.push({widget:m[3]})
@@ -103,7 +112,7 @@ function parts(body,id,key){
       assert(/^[a-z0-9_]+$/.test(m[3]),m[3])
       const code=read('labs/solutions/'+m[3]+'.py').trimEnd()
       const module={module:m[3],code,input:'',highlighted:hljs.highlight(code,{language:'python'}).value}
-      result.push({module,html:listing(code,'python',m[3]+'.py')})
+      result.push({module,html:listing(code,'python',moduleResult(m[3]),m[3]+'.py')})
     }
   }
   html(md.render(body.slice(pos).trim()))

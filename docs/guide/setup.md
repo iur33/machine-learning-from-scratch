@@ -32,7 +32,9 @@
 
 看到“运行 PyTorch”时，点击它，输出会显示在当前代码框下方。Mac 本机版调用构建手册时选定的 Python 环境。你也可以在任意一节的“手写练习 → 自由运行”里写 `import torch` 和 `print(torch.__version__)`，查看实际用到的版本。每次运行都会从头执行。想看函数的结果，要在同一代码框末尾调用它并打印返回值。
 
-看到“在 Colab 运行原例”时，点它打开网上的 Python 笔记本。选中代码，按 `Shift + Enter`。例如在 [1.1 的广播例子](../chapters/axes.md#broadcast)中，把 `[1, -2]` 改成 `[[1], [-2]]`，重新运行，观察甲房的月租一项从 1 变为 4。要在网上运行自己改过的版本，先下载当前代码为 `.ipynb` 文件，再到 [Colab](https://colab.research.google.com/) 的“文件”菜单选择“上传笔记本”。手册不会自动上传改动。
+在网页和离线 HTML 里，无法直接运行的示例会在代码下方给出**预期输出**。例如[两套房共用偏置](../chapters/axes.md#broadcast)时，第一行是甲房，右上角的 1 是月租调整量。只定义函数的代码不会打印结果，框下会说明调用时返回什么。
+
+如果想改动 PyTorch 示例，也可以打开 [1.1 广播与矩阵乘法](https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/axes.ipynb)或 [1.3 Softmax 与梯度](https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/softmax.ipynb)。这是两份可在线编辑的笔记本，选中代码后按 `Shift + Enter` 运行。
 
 Mac 本机版每次打开后首次运行本机代码时会请求确认。代码能访问本机文件和网络，只运行自己信任的内容。每次最多运行 30 秒，最多输出 64 KiB。普通 Python 示例和判题仍在浏览器内运行。网页、离线 HTML 和 Mac 应用分别保存进度，切换前可以从“学习进度”导出备份。
 
@@ -59,6 +61,16 @@ a, b = map(int, input().split())
 print(a + b)
 ```
 
+<!-- book:result -->
+**预期输出**
+
+```text
+10
+```
+
+标准输入为 3 7。
+<!-- /book -->
+
 每次运行都从头执行本框的代码。改动只在当前阅读页保留，点“恢复原例”可以重来。需要保留草稿时，请用“手写练习”里的“自由运行”。示例运行不会计入判题进度。
 
 <a name="torch"></a>
@@ -71,6 +83,18 @@ print(a + b)
 python -c "import sys, torch; print(sys.version, torch.__version__)"
 python -m labs.check all --answers
 ```
+
+<!-- book:result -->
+**预期输出 · 通过时**
+
+```text
+检查参考答案
+…
+OK
+```
+
+第一条命令打印本机 Python 和 PyTorch 的版本。上面节选第二条命令的输出，省略了逐项检查和用时。
+<!-- /book -->
 
 练习已在 Python 3.10.21 配 PyTorch 2.5.1 和 Python 3.11.18 配 PyTorch 2.14.1 上检查。单节和联调只需 CPU。若缺少 PyTorch，请根据实际环境查看 [官方安装选择器](https://pytorch.org/get-started/locally/)。完整的训练项目单独说明硬件要求。没有 GPU 也可以阅读所有结果、检查训练记录与逐条判分。
 
@@ -85,6 +109,18 @@ python -m labs.check all --answers
 ```bash
 python -m labs.check axes
 ```
+
+<!-- book:result -->
+**预期输出 · 通过时**
+
+```text
+检查手写代码
+…
+OK
+```
+
+还没补全练习时会看到 NotImplementedError。按提示补全函数再运行，最后一行出现 OK 才表示通过。
+<!-- /book -->
 
 如果看到 `NotImplementedError`，按提示找还没补完的函数。通过后再按节号做 1.2 的 `prob.py` 和 1.3 的 `softmax.py`。检查时把命令末尾的 `axes` 换成对应文件名，省略 `.py`。其他章节的短名字都印在练习区。更新练习包时请另存自己的实现，避免解压覆盖。
 
@@ -105,6 +141,17 @@ python -m labs.gradients attention
 python -m labs.gradients all --step 1e-5
 ```
 
+<!-- book:result -->
+**预期输出 · 格式示意**
+
+```text
+通过 8 个坐标，最大绝对误差 …
+通过 33 个坐标，最大绝对误差 …
+```
+
+上面是两条命令各自的末行。省略号处是实测误差。每个坐标的误差都要不超过 0.0000002。
+<!-- /book -->
+
 第一行只看该节，找到 `Q2`。第二行核对交叉熵、注意力、LoRA、策略梯度、PPO、DPO、GRPO 共 33 个坐标。每行依次给出手算值、PyTorch 自动求导、独立标量程序的中心差分和三者最大绝对误差。`--step` 是 $`h`$，默认十万分之一。过大时两点离目标太远，过小时浮点相减会丢失有效数字。
 
 核对前先确定在对谁求导。在 PPO 中，对比值的导数和对数概率的导数相差一个比值。工具采用书中的比值轴，选取远离裁剪拐点的位置。GRPO 只检查固定样本上的损失，未对采样过程求导。程序读的是配套参考实现，不会给你记通过。自己的实现仍需单独运行 `labs.check`。
@@ -118,6 +165,16 @@ python -m labs.gradients all --step 1e-5
 ```bash
 python -m labs.check attention --record
 ```
+
+<!-- book:result -->
+**预期输出 · 首次通过时**
+
+```text
+已保存 1 节模块自测结果。可在手册的学习进度中导入。
+```
+
+首次只保存这一节时显示 1。已有自测记录时，数字是合并后通过的总节数。
+<!-- /book -->
 
 在右上角“学习进度”中点“导入模块自测”，选择这份 JSON。已经导入的章节会保留。模块自测记录供个人使用，没有防伪功能。`--answers` 不能生成这份记录，五个联调项目也不会计入 48 节的数字。
 
@@ -135,6 +192,19 @@ python projects/toy-mlp/audit.py
 python projects/tiny-reasoner/arithmetic.py
 python projects/tiny-reasoner/audit.py
 ```
+
+<!-- book:result -->
+**预期输出 · 摘录**
+
+```text
+Verified: 160 disjoint groups, 5 folds, training medians, 640 predictions per model.
+Epochs 43 / best 18 / minimum validation loss 0.4507456
+Data OK: 5050 unique unordered pairs. Three counterexamples per task.
+Checked 3 seeds, 18 held-out prediction sets and 12 development-only comparisons.
+```
+
+每条命令各摘一行，依次核对交叉验证、早停、算术题和评测记录。
+<!-- /book -->
 
 正式训练和小规模流程检查的命令分开放在 `projects/tiny-reasoner/README.md`。重新训练会使用计算资源，应在有权限且负载允许的环境中单独运行。先在 [项目协议](../chapters/design.md#protocol) 对照输入输出，再判断自己究竟需要复算指标、验证程序还是重做实验。
 

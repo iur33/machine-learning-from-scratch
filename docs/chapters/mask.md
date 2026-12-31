@@ -191,6 +191,10 @@ def masked_attention(q, k, v, keep):
     weights = safe.softmax(-1).masked_fill(~keep, 0.0)
     return weights @ v, weights
 ```
+
+**预期输出 · 仅定义，不打印**
+
+一条序列有 3 个有效位置，三个位置都作查询。allowed 返回 [1,1,3,3] 的布尔表，第 2 个位置对应 [True,True,False]，看不到第 3 个位置。
 <!-- /book -->
 
 `pos[-nq:, None]` 取出最后几个全局编号，排成一列。和 `pos[None, :]` 逐项比较，得到每个查询对应的允许范围。`keep.any(-1, keepdim=True)` 沿最后一轴问“这一行有没有一个能读的键”，保留末尾的单例维方便广播。`torch.where` 先选出安全分数，避免让未定义运算进入计算图。

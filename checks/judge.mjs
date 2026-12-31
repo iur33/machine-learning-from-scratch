@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {workerSource,wasm} from '../.generated/worker.js'
 import {exercises,validate,difference,parameters} from '../src/exercises.js'
+import {exampleResult} from '../scripts/expected.mjs'
 import {readChapter} from '../scripts/chapters.mjs'
 const tmp=mkdtempSync(join(tmpdir(),'book-worker-'))
 const dest=join(tmp,'test.mjs')
@@ -38,6 +39,14 @@ try{
   ]){
     const [out]=await invoke({inputs:[''],code,free:true})
     assert.equal(out.actual,want,out.error)
+  }
+  // Verify static readers see exactly what the four runnable examples print.
+  for(const [topic,part,code,input] of [
+    ['axes','matrix',demo,''],['axes','layout',rows,''],['axes','broadcast',bias,''],
+    ['setup','judge',readChapter('docs/guide/setup.md').match(/<!-- run-python:3 7 -->\n```python\n([\s\S]*?)\n```/)[1],'3 7']
+  ]){
+    const [result]=await invoke({inputs:[input],code,free:true})
+    assert.equal(result.actual,exampleResult(topic,part,1).output,topic+'/'+part+' stale output')
   }
   let count=0
   for(const ex of Object.values(exercises).flat()){

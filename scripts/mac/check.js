@@ -23,6 +23,7 @@ async function execute(box,text){
 const first=await wait(()=>q('#axes-broadcast [data-runtime="torch"] [data-run]'),'first launch')
 const box=first.closest('.listing')
 check(location.hash==='#axes/broadcast/tensor','Opening location: '+location.hash)
+check(!q('[data-expected]',box),'Native PyTorch must show real output only')
 const code=q('pre code',box).textContent
 const compact=text=>text.replace(/\s+/g,'')
 const result=await execute(box)
@@ -39,6 +40,7 @@ check(other==='3.0\n1.0\n4100.0',other)
 const plain=await execute(q('#axes-broadcast [data-runtime="python"]'))
 check(plain==='6 1\n6 -3',plain)
 const moduleBox=q('#axes-code .example[data-module="axes"]')
+check(!q('[data-expected]',moduleBox),'An editable reference must not retain a static output')
 const moduleCode=q('pre code',moduleBox).textContent
 const affine=await execute(moduleBox,moduleCode+'\nprint(affine.__name__)')
 check(affine==='affine',affine)

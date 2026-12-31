@@ -182,6 +182,10 @@ def sampled_kl(logp, ref, valid):
     delta = (ref.detach()[valid] - logp.detach()[valid]).double()
     return (torch.expm1(delta) - delta).mean()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+只有一个有效动作，概率比为 1.5，优势为 −1。按默认裁剪范围，clipped_loss 返回损失 1.5、越界率 1、实际截平率 0。
 <!-- /book -->
 
 代码假设已在词表轴上取出实际动作的分数。四张输入都是 $`[B,T]`$，用布尔掩码抽出 $`N`$ 个有效动作，避免先对补位极端值求指数。`old` 和 `adv` 当成常量。只对当前模型的 `logp` 反传。

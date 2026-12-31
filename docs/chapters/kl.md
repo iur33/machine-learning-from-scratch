@@ -178,6 +178,10 @@ def distill(student, teacher, temp):
     log_p=(teacher.detach()/temp).log_softmax(-1)
     return temp**2 * (log_p.exp()*(log_p-log_q)).sum(-1).mean()
 ```
+
+**预期输出 · 仅定义，不打印**
+
+两份分布都是 [0.5,0.5] 时，information 算出的熵和交叉熵都约为 0.693。交叉熵减去熵，得到的 KL 散度为 0。
 <!-- /book -->
 
 `information` 只在 $`P\gt{}0`$ 的位置取对数。`distill` 的输入有 $`B`$ 行，每行 $`C`$ 个分数。`teacher.detach()` 切断教师的梯度路径，`sum(-1)` 先对类别求和，`mean()` 再平均样本。用框架接口时，`F.kl_div(log_q, log_p.exp(), reduction="batchmean")` 算的是教师到学生方向。接口先接模型的对数预测，书面公式先写目标。若要连同硬标签训练，还要按上式把两项加起来。
