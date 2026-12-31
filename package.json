@@ -1,0 +1,41 @@
+{
+  "name": "dl-posttraining-handbook",
+  "version": "0.9.0-rc",
+  "license": "MIT",
+  "homepage": "https://iur33.github.io/dl-posttraining-handbook/",
+  "repository": "github:iur33/dl-posttraining-handbook",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "prepare:book": "node scripts/prepare.mjs",
+    "dev": "pnpm run prepare:book && vitepress dev docs",
+    "build": "pnpm run prepare:book && vitepress build docs && node scripts/offline.mjs && node checks/static.mjs",
+    "offline": "pnpm run prepare:book && node scripts/offline.mjs",
+    "preview": "vitepress preview docs",
+    "sources": "node scripts/sources.mjs",
+    "test": "node scripts/sources.mjs --check && node checks/static.mjs && node checks/evidence.mjs && node checks/judge.mjs",
+    "test:site": "python3 -B checks/site.py",
+    "test:browser": "node checks/browser.mjs",
+    "test:atlas": "node checks/atlas.mjs",
+    "test:figures": "node checks/figures.mjs",
+    "export:markdown": "node scripts/markdown.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "codemirror": "5.65.20",
+    "fflate": "~0.8.4",
+    "highlight.js": "^11.13.0",
+    "katex": "~0.16.47",
+    "markdown-it": "^14.5.0",
+    "vite": "^5.4.21",
+    "vitepress": "1.6.4",
+    "vue": "~3.5.48"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

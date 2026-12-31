@@ -1,0 +1,43 @@
+name: 试读反馈与勘误
+description: 留下卡住的一步、推导错误或能复现的网页问题
+title: "[章节] 难点或现象"
+body:
+  - type: markdown
+    attributes:
+      value: "感谢试读。这里的反馈会公开。请移除个人信息、课程材料、完整备份、路径、密钥和账号。"
+  - type: input
+    id: location
+    attributes:
+      label: 章节和版本
+      placeholder: "例如 6.2 第一次反传，v0.9.0-rc，Safari 离线版"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 属于哪种情况
+      options:
+        - 从这一行开始跟不上
+        - 公式、例子或来源可能有误
+        - 网页练习或 PyTorch 测试
+        - 页面、公式排版或下载
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: before
+    attributes:
+      label: 已经能独立做到哪一步
+      description: "例如能算出 B 的首步梯度，更新之后算不出 A 的第二步梯度。"
+  - type: textarea
+    id: issue
+    attributes:
+      label: 具体哪里和预期不同
+      description: "给出最小算例、预期与实际输出，或从哪一步跳到了哪一步。截图请先去掉私人信息。"
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 如果已经解决，哪一步帮助了你
+      description: "可选。希望补哪幅图、哪一行推导或哪个测试？"

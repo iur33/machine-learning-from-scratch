@@ -1,0 +1,10 @@
+{
+  "seed": 314159, "width": 384, "heads": 6, "hidden": 1024, "layers": 6,
+  "pre": {"steps": 1000, "bs": 128, "lr": 0.0007, "warm": 60},
+  "sft": {"steps": 200, "bs": 64, "lr": 0.0002, "warm": 15},
+  "dpo": {"steps": 120, "bs": 32, "lr": 0.00002, "warm": 10, "beta": 0.2},
+  "group": {"steps": 100, "bs": 128, "lr": 0.00002, "warm": 10,
+            "beta": 0.03, "clip": 0.2, "epochs": 2},
+  "rank": 8, "alpha": 16, "weight_decay": 0.01, "clip_grad": 1.0,
+  "lr_min_ratio": 0.1, "groups": [4, 8]
+}

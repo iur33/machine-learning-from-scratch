@@ -1,0 +1,94 @@
+# 运行环境与练习包
+
+> [打开互动版](https://iur33.github.io/dl-posttraining-handbook/#setup) · [手写练习](../../labs/README.md) <!-- handbook-navigation -->
+
+阅读、改图、用 Python 试算和提交网页题，都能在一个 HTML 里完成。想检查真正的张量、梯度和模型参数，再下载配套练习包。两种练习用同一个例子时，先用网页弄清一行数，再写批量实现。
+
+## 浏览器能做什么 {#browser}
+
+单文件版把字体、排版后的公式、编辑器、Python 解释器和练习压缩包放在一起。无需启动服务，断网后仍可刷新。若系统默认把 HTML 当文本打开，请用新版 Safari、Chrome 或 Edge 打开该文件。浏览器需要支持 JavaScript、WebAssembly 和后台工作线程，后两者用来运行 Python 和中止死循环。
+
+这里的 Python 是 MicroPython，适合本书用到的数值、函数、列表与 `math`。部分标准库、错误提示和浮点细节与桌面 Python 有差异。它没有内置 NumPy、PyTorch，也不提供安装第三方包的功能。练习环境只供你运行自己理解的代码，避免粘贴账号、密钥或陌生脚本。
+
+## 输入、输出和判题 {#judge}
+
+选择 [单样本交叉熵](https://iur33.github.io/dl-posttraining-handbook/#softmax/ide)。每道题保留一个名为 `solve` 的函数。自定义输入最外层是参数数组，因此 `[[0,0,0],1]` 对应调用 `solve([0,0,0],1)`。输入用 JSON 语法，布尔值为 `true` 或 `false`，Python 代码里写 `True` 和 `False`。
+
+1. 先算当前输入。三个分数相等，正确类别概率是 $1/3$，所以预期损失为 $\log3\approx1.098612$。把结果写在 `return` 后面。`print` 只用来观察中间值。
+2. 点“运行”或在编辑器里按 `⌘ Enter`、`Ctrl Enter`。自定义样例的预期值由参考函数计算。“提交判题”会另外执行整组预先准备的用例，检查形状和每个数值。计数、掩码、词元编号与字节数等离散结果要完全一致。浮点结果允许绝对差不超过 $10^{-6}(1+|y_{\rm expected}|)$。
+3. 如果失败，先看第一处不匹配的坐标。返回了错误形状就先改维度，数值偏一点再查归一化、精度与运算顺序。题目提示和参考实现可以单独展开。试跑参考代码不会覆盖草稿或记录个人通过。
+4. “自由运行”支持 `input()` 与 `print()`。把输入框改成 `3 7`，下面程序应输出 10。长循环可以点“停止”，运行超过 8 秒会被自动终止。
+
+```python
+a, b = map(int, input().split())
+print(a + b)
+```
+
+## 怎样开始 PyTorch 手写 {#torch}
+
+下载并解压 `pytorch-labs.zip`。在已经有 Python 和 PyTorch 的环境中，打开包含 `labs/` 与 `projects/` 两个子目录的文件夹。若要从命令行开始，先在这个文件夹打开终端。下面第一行检查解释器和库版本，第二行只验证参考实现。已有兼容环境就不需要再装一份。
+
+```bash
+python -c "import sys, torch; print(sys.version, torch.__version__)"
+python -m labs.check all --answers
+```
+
+练习已在 Python 3.10.21 配 PyTorch 2.5.1 和 Python 3.11.18 配 PyTorch 2.14.1 上检查。单节和联调只需 CPU。若缺少 PyTorch，请根据实际环境查看 [官方安装选择器](https://pytorch.org/get-started/locally/)。完整的训练项目单独说明硬件要求。没有 GPU 也可以阅读所有结果、检查训练记录与逐条判分。
+
+如果环境还缺依赖，可在独立的 Python 环境里运行 `python -m pip install -e .`。点号选择当前目录，`-e` 让练习文件的修改直接生效。重做第一章的分组表格项目时，把点号换成 `".[table]"`，会同时安装 NumPy 和 scikit-learn。已满足需求时可以跳过安装。
+
+<!-- widget:actions -->
+
+先独立补全 `labs/unit/attention.py` 里的空函数。`python -m` 表示从当前目录加载指定模块，`labs.check` 是随书的检查程序，后面的短名字对应练习文件。去掉 `--answers` 才会检查你的实现。若出现 `NotImplementedError`，说明还有函数保留着初始占位语句。
+
+```bash
+python -m labs.check attention
+python -m labs.check lora
+python -m labs.check connect
+```
+
+第一条检查自注意力。第二条需要先写 `labs/unit/lora.py`。第三条还要补上 `labs/mini_projects/connect.py`，把前两项接到一起。其他章节的短名字都印在练习区和代码文件名里。请把自己的实现另存，更新练习包时避免解压覆盖。
+
+## 不看答案，怎样检查一个导数 {#gradients}
+
+假设横轴是要检查的一项参数 $w$，纵轴是损失 $L$。固定其他参数，把 $w$ 向左和向右各移动一点，两端连线的斜率就能近似当前的导数。这个方法叫**中心差分**。它只需要前向计算，适合检查自己推出来的负号和系数。
+
+$$
+L'(w)\approx\frac{L(w+h)-L(w-h)}{2h}
+$$
+
+以 [4.1 的第二行输出](https://iur33.github.io/dl-posttraining-handbook/#attention) 为例，拿第二个查询的唯一分量作 $w$。它原来等于 1，两个键分别为 $0$ 和 $\ln 3$。输出第一项等于 $2/(1+3^w)$。先自己求导，在 $w=1$ 处应得到 $-0.375\ln 3\approx-0.412$。再在练习包根目录运行下列命令。
+
+```bash
+python -m labs.gradients attention
+python -m labs.gradients all --step 1e-5
+```
+
+第一行只看该节，找到 `Q2`。第二行核对交叉熵、注意力、LoRA、策略梯度、PPO、DPO、GRPO 共 33 个坐标。每行依次给出手算值、PyTorch 自动求导、独立标量程序的中心差分和三者最大绝对误差。`--step` 是 $h$，默认十万分之一。过大时两点离目标太远，过小时浮点相减会丢失有效数字。
+
+核对前先确定在对谁求导。在 PPO 中，对比值的导数和对数概率的导数相差一个比值。工具采用书中的比值轴，选取远离裁剪拐点的位置。GRPO 只检查固定样本上的损失，未对采样过程求导。程序读的是配套参考实现，不会给你记通过。自己的实现仍需单独运行 `labs.check`。
+
+## 怎样记录通过的模块 {#record}
+
+下面一行只检查你的自注意力。成功后，`--record` 会在当前目录写出 `模块自测.json`。多次使用可以把不同章节的通过结果合到同一份文件。它只包含标识和章节短名，不包含代码、分数或个人信息。
+
+```bash
+python -m labs.check attention --record
+```
+
+在右上角“学习进度”中点“导入模块自测”，选择这份 JSON。已经导入的章节会保留。模块自测记录供个人使用，没有防伪功能。`--answers` 不能生成这份记录，五个联调项目也不会计入 48 节的数字。
+
+“导出备份”则保存全部本地进度、自检、网页代码和输入草稿。导入备份会要求你确认替换当前记录。更改文件名、换浏览器或清空缓存前先导出。部分浏览器限制本地文件持久化，出现提示时请在关闭标签前备份。练习包里的 Python 文件需要你自己保留，网页备份不包含这些文件。
+
+## 三个无需训练的结果检查 {#audit}
+
+在练习包根目录执行以下命令，只需 Python 标准库。第一条核对分组、填补与分类指标。第二条核对算术格式与判分反例。第三条检查第 9 章的训练曲线、逐题预测和统计表。它们读取已有记录，无需下载模型，也不会重新训练。
+
+```bash
+python projects/grouped-table/audit.py
+python projects/toy-mlp/audit.py
+python projects/tiny-reasoner/arithmetic.py
+python projects/tiny-reasoner/audit.py
+```
+
+正式训练和小规模流程检查的命令分开放在 `projects/tiny-reasoner/README.md`。重新训练会使用计算资源，应在有权限且负载允许的环境中单独运行。先在 [项目协议](https://iur33.github.io/dl-posttraining-handbook/#design/protocol) 对照输入输出，再判断自己究竟需要复算指标、验证程序还是重做实验。

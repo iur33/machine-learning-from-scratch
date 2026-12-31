@@ -1,0 +1,49 @@
+import {chromium,webkit} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const base=process.env.BOOK_URL
+assert(base?.startsWith('http://127.0.0.1:'))
+const chapters=JSON.parse(readFileSync('.generated/chapters.json','utf8'))
+const browser=process.env.BOOK_BROWSER==='chrome'?await chromium.launch({channel:'chrome',headless:true}):await webkit.launch()
+const errors=[]
+try{
+  for(const js of [false,true]){
+    const page=await browser.newPage({javaScriptEnabled:js,locale:'zh-CN'})
+    page.setDefaultTimeout(14000)
+    page.on('console',m=>{if(m.type()==='error'||/hydration/i.test(m.text()))errors.push(m.text().slice(0,140))})
+    page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
+    page.on('pageerror',e=>errors.push(e.message.slice(0,140)))
+    await page.route('**/*',async r=>{
+      const u=new URL(r.request().url())
+      if(u.protocol.startsWith('http')&&!u.href.startsWith(base)){errors.push(u.origin);await r.abort()}
+      else await r.continue()
+    })
+    for(const [key,c] of Object.entries(chapters)){
+      const url=base+(key==='guide'?'index':key)+'.html'
+      const response=await page.goto(url,{waitUntil:'load'})
+      assert(response.ok(),key)
+      if(js)await page.waitForFunction(()=>document.title.includes('深度学习手册'))
+      assert.equal(await page.locator('#'+key+'-'+c.sections[0].id).count(),1,key)
+      if(c.no!=='00')assert((await page.locator('.katex').count())>0,key)
+      assert.equal(await page.locator('.katex-error').count(),0,key)
+      assert.equal(await page.locator('footer.book-imprint a').count(),5,key)
+      const issue=await page.locator('.book-imprint a[href*="/issues/new"]').getAttribute('href')
+      assert.equal(new URL(issue).searchParams.get('template'),'reading.yml')
+      assert(new URL(issue).searchParams.get('title')?.includes(c.short),key)
+      if(errors.length)throw Error(key+' '+JSON.stringify(errors.slice(0,4)))
+    }
+    console.log('All',Object.keys(chapters).length,'direct HTML entries:',js?'interactive':'JavaScript disabled')
+    if(js){
+      await page.goto(base+'lora.html#attention/shapes')
+      await page.locator('#attention-shapes').waitFor()
+      await page.locator('.outline a[href="#attention/practice"]').first().click()
+      await page.waitForURL('**/lora.html#attention/practice')
+      await page.goBack()
+      await page.waitForURL('**/lora.html#attention/shapes')
+      await page.goto(base+'lora.html#missing-lesson')
+      await page.locator('#lora-rank').waitFor()
+      assert.deepEqual(errors,[])
+    }
+    await page.close()
+  }
+}finally{await browser.close()}

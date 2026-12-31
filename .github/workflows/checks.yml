@@ -1,0 +1,89 @@
+name: Handbook checks and Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      HANDBOOK_BASE: /dl-posttraining-handbook/
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install the locked frontend
+        run: |
+          npm install -g pnpm@11.25.0
+          pnpm install --frozen-lockfile
+      - name: Build both editions and check formulas, sources and judge
+        run: |
+          pnpm run build
+          pnpm test
+      - name: Recalculate the published experiments from their logs
+        run: |
+          python -B checks/notebook.py
+          python -B projects/grouped-table/audit.py
+          python -B projects/toy-mlp/audit.py
+          python -B projects/tiny-reasoner/audit.py
+      - name: Check installable exercises and CPU implementations
+        run: |
+          python -m pip install 'setuptools>=77.0.3' wheel
+          python -B checks/distribution.py
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-build-isolation -e .
+          python -m labs.check all --answers
+          python -m labs.mutations.test_mutations
+          python -m labs.gradients all
+          python -B checks/student.py
+      - name: Prepare WebKit and Chinese fonts
+        run: |
+          pnpm exec playwright-core install --with-deps webkit
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Exercise the offline book, IDE, figures and Pages subpath
+        run: |
+          pnpm run test:browser
+          pnpm run test:figures
+          pnpm run test:atlas
+          pnpm run test:site
+          pnpm run export:markdown
+      - name: Upload only the public website
+        if: github.repository == 'iur33/dl-posttraining-handbook' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/site
+
+  deploy:
+    needs: verify
+    if: github.repository == 'iur33/dl-posttraining-handbook' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish the tested site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

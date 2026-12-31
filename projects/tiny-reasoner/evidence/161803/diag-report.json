@@ -1,0 +1,205 @@
+{
+  "train_seed": 161803,
+  "diagnostic": true,
+  "mode": "full",
+  "config": {
+    "seed": 314159,
+    "width": 384,
+    "heads": 6,
+    "hidden": 1024,
+    "layers": 6,
+    "pre": {
+      "steps": 1000,
+      "bs": 128,
+      "lr": 0.0007,
+      "warm": 60
+    },
+    "sft": {
+      "steps": 200,
+      "bs": 64,
+      "lr": 0.0002,
+      "warm": 15
+    },
+    "dpo": {
+      "steps": 120,
+      "bs": 32,
+      "lr": 2e-05,
+      "warm": 10,
+      "beta": 0.2
+    },
+    "group": {
+      "steps": 100,
+      "bs": 128,
+      "lr": 2e-05,
+      "warm": 10,
+      "beta": 0.03,
+      "clip": 0.2,
+      "epochs": 2
+    },
+    "rank": 8,
+    "alpha": 16,
+    "weight_decay": 0.01,
+    "clip_grad": 1.0,
+    "lr_min_ratio": 0.1,
+    "groups": [
+      4,
+      8
+    ]
+  },
+  "env": {
+    "python": "3.11.18",
+    "torch": "2.14.1+cu126",
+    "gpu": "NVIDIA H100 PCIe",
+    "cuda": "12.6",
+    "precision": "FP32 + BF16 autocast"
+  },
+  "counts": {
+    "pre": 2700,
+    "sft": 800,
+    "align": 700,
+    "dev": 250,
+    "test": 600
+  },
+  "stages": {
+    "pre": {
+      "parent": null,
+      "max_lr": 0.0007,
+      "trainable": 10635648,
+      "total": 10635648,
+      "steps": 1000,
+      "batches": 1000,
+      "batch": 128,
+      "group": null,
+      "train_seconds": 28.481000013649464,
+      "peak_train_mib": 455.673828125,
+      "dev": {
+        "format": 0.0,
+        "trace": 0.0,
+        "answer": 0.0,
+        "exact": 0.0,
+        "reward": 0.0,
+        "n": 250,
+        "correct": 0,
+        "length": 4.564,
+        "sft_ce": 7.517027091979981,
+        "pre_ce": 0.9345782041549683,
+        "pre_ppl": 2.5461392802438523
+      },
+      "cache": {
+        "full_ms": 77.99999788403511,
+        "cached_ms": 63.00000101327896,
+        "same_tokens": true,
+        "max_logit_diff": 0.000164031982421875,
+        "batch": 32,
+        "generated": 8,
+        "precision": "FP32"
+      },
+      "wall_seconds": 36.18800000101328
+    },
+    "lora": {
+      "parent": "pre",
+      "max_lr": 0.0002,
+      "trainable": 276480,
+      "total": 10912128,
+      "steps": 200,
+      "batches": 200,
+      "batch": 64,
+      "group": null,
+      "train_seconds": 7.515000008046627,
+      "peak_train_mib": 240.57861328125,
+      "dev": {
+        "format": 0.888,
+        "trace": 0.044,
+        "answer": 0.0,
+        "exact": 0.0,
+        "reward": 0.09760000000000031,
+        "n": 250,
+        "correct": 0,
+        "length": 7.632,
+        "sft_ce": 0.9568318605422974,
+        "pre_ce": 1.6372129917144775,
+        "pre_ppl": 5.1408220146750105
+      },
+      "wall_seconds": 12.703000001609325
+    },
+    "lora_fast": {
+      "parent": "pre",
+      "max_lr": 0.002,
+      "trainable": 276480,
+      "total": 10912128,
+      "steps": 200,
+      "batches": 200,
+      "batch": 64,
+      "group": null,
+      "train_seconds": 7.37499999627471,
+      "peak_train_mib": 240.57861328125,
+      "dev": {
+        "format": 1.0,
+        "trace": 0.564,
+        "answer": 0.52,
+        "exact": 0.516,
+        "reward": 0.5767999999999988,
+        "n": 250,
+        "correct": 129,
+        "length": 8.0,
+        "sft_ce": 0.16662430465221406,
+        "pre_ce": 4.2436323165893555,
+        "pre_ppl": 69.66042155931908
+      },
+      "wall_seconds": 12.59400000050664
+    },
+    "lora_symbols": {
+      "parent": "pre",
+      "max_lr": 0.0002,
+      "trainable": 278016,
+      "total": 10913664,
+      "steps": 200,
+      "batches": 200,
+      "batch": 64,
+      "group": null,
+      "train_seconds": 7.688000001013279,
+      "peak_train_mib": 244.71240234375,
+      "dev": {
+        "format": 0.972,
+        "trace": 0.076,
+        "answer": 0.012,
+        "exact": 0.004,
+        "reward": 0.12080000000000045,
+        "n": 250,
+        "correct": 1,
+        "length": 7.904,
+        "sft_ce": 0.840954864025116,
+        "pre_ce": 1.4990958213806151,
+        "pre_ppl": 4.47763865432766
+      },
+      "wall_seconds": 12.952999997884035
+    },
+    "lora_symbols_fast": {
+      "parent": "pre",
+      "max_lr": 0.002,
+      "trainable": 278016,
+      "total": 10913664,
+      "steps": 200,
+      "batches": 200,
+      "batch": 64,
+      "group": null,
+      "train_seconds": 7.64300000295043,
+      "peak_train_mib": 244.71240234375,
+      "dev": {
+        "format": 1.0,
+        "trace": 0.872,
+        "answer": 0.844,
+        "exact": 0.844,
+        "reward": 0.8651999999999997,
+        "n": 250,
+        "correct": 211,
+        "length": 8.0,
+        "sft_ce": 0.06066986247897148,
+        "pre_ce": 4.067136669158936,
+        "pre_ppl": 58.38953445041511
+      },
+      "wall_seconds": 12.953999999910593
+    }
+  },
+  "elapsed": 88.29699999839067
+}
