@@ -1,7 +1,7 @@
 # 2.6　独立写完一次 PyTorch 训练
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-mlp)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#mlp)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#mlp/ide)
+[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-mlp)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#mlp)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#mlp/ide)
 
 建议先读　[1.5 分类评估与数据泄漏](metric.md)　·　[2.3 SGD 到 AdamW](adam.md)　·　[2.5 初始化与归一化](norm.md)
 
@@ -24,7 +24,7 @@
 <!-- book:widget:learncurve -->
 ![图 2.6-1　从训练曲线选出应恢复的参数](../images/figures/mlp-1.png)
 
-**图 2.6-1　从训练曲线选出应恢复的参数。** 第 18 轮的验证损失约为 0.4507。后面又训练了 25 轮，始终没有更低的验证损失。早停时应取回第 18 轮的参数。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#mlp)
+**图 2.6-1　从训练曲线选出应恢复的参数。** 第 18 轮的验证损失约为 0.4507。后面又训练了 25 轮，始终没有更低的验证损失。早停时应取回第 18 轮的参数。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#mlp)
 <!-- /book -->
 
 <a name="data"></a>
@@ -267,7 +267,7 @@ def solve(means, sizes):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#mlp/ide/mlp)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#mlp/ide/mlp)
 
 **最后一批只有一条**
 

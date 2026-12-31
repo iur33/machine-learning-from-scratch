@@ -1,7 +1,7 @@
 # 9.4　十种训练异常，先做哪一个检查
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-debug)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#debug)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#debug/ide)
+[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-debug)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#debug)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#debug/ide)
 
 建议先读　[9.3 对比 DPO 与 GRPO](alignment.md)　·　[8.5 Dr. GRPO 与 DAPO](stability.md)
 
@@ -29,7 +29,7 @@
 <!-- book:widget:triage -->
 ![图 9.4-1　先检查参与损失计算的目标数](../images/figures/debug-1.png)
 
-**图 9.4-1　先检查参与损失计算的目标数。** 这批数据的目标词元数为零，按有效词数求平均会遇到零分母。先打印移位后的目标位置、结束符和掩码，再检查数据在截断后是否保留了回答。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#debug)
+**图 9.4-1　先检查参与损失计算的目标数。** 这批数据的目标词元数为零，按有效词数求平均会遇到零分母。先打印移位后的目标位置、结束符和掩码，再检查数据在截断后是否保留了回答。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#debug)
 <!-- /book -->
 
 <a name="empty"></a>
@@ -259,7 +259,7 @@ def solve(ref, cur):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#debug/ide/debug)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#debug/ide/debug)
 
 **有两行**
 

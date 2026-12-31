@@ -14,7 +14,7 @@ root = Path(__file__).resolve().parent.parent
 os.chdir(root)
 p = argparse.ArgumentParser()
 p.add_argument("--verify", action="store_true")
-p.add_argument("--name", default="dl-posttraining-handbook-source")
+p.add_argument("--name", default="machine-learning-from-scratch-source")
 args = p.parse_args()
 dest = root / "dist" / (args.name + ".zip")
 dest.parent.mkdir(exist_ok=True)
@@ -52,7 +52,7 @@ with ZipFile(dest,"w") as z:
             for token in (str(root.parent), str(Path.home())+os.sep):
                 if token.startswith(("/","C:","D:")) and len(token)>4 and token.encode() in data:
                     raise ValueError(f"Private path in {f}")
-        entry=ZipInfo("dl-posttraining-handbook/"+f.as_posix(),(2026,12,31,0,0,0))
+        entry=ZipInfo("machine-learning-from-scratch/"+f.as_posix(),(2026,12,31,0,0,0))
         entry.external_attr=0o100644<<16
         z.writestr(entry,data,compress_type=ZIP_DEFLATED,compresslevel=9)
 print(dest.name,len(payload),"source files",flush=True)
@@ -64,7 +64,7 @@ if args.verify:
     with tempfile.TemporaryDirectory(prefix="check-handbook-") as temp:
         with ZipFile(dest) as z:
             z.extractall(temp)
-        location=Path(temp)/"dl-posttraining-handbook"
+        location=Path(temp)/"machine-learning-from-scratch"
         for command in (["install","--offline","--frozen-lockfile"],["run","build"],["test"]):
             subprocess.run([pnpm,*command],cwd=location,env=env,check=True)
         for asset in ["从零学机器学习.html","pytorch-labs.zip"]:

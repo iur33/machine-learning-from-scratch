@@ -1,7 +1,7 @@
 # 6.2　LoRA 低秩适配
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-lora)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#lora)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#lora/ide)
+[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-lora)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#lora)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#lora/ide)
 
 建议先读　[4.1 Self-Attention](attention.md)　·　[2.2 反向传播与计算图](bp.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:branch -->
 ![图 6.2-1　冻结的线性层与可训练的低秩分支](../images/figures/lora-1.png)
 
-**图 6.2-1　冻结的线性层与可训练的低秩分支。** 上路保留原来的 4096 维投影，下路先降到 8 维，再升回 4096 维。两路输出形状相同，才能在右侧逐项相加。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#lora)
+**图 6.2-1　冻结的线性层与可训练的低秩分支。** 上路保留原来的 4096 维投影，下路先降到 8 维，再升回 4096 维。两路输出形状相同，才能在右侧逐项相加。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#lora)
 <!-- /book -->
 
 <a name="rank"></a>
@@ -176,7 +176,7 @@ r\lt{}\frac{d_{\rm in}d_{\rm out}}{d_{\rm in}+d_{\rm out}}.
 <!-- book:widget:budget -->
 ![图 6.2-2　一层方阵投影的可训练参数量](../images/figures/lora-2.png)
 
-**图 6.2-2　一层方阵投影的可训练参数量。** 两块窄矩阵合计有 2 × 4096 × 8 = 65,536 个参数，正好是这层原权重的 1/256。比例只针对选中的投影层。缩放系数会改变分支输出，不改变参数量。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#lora/budget)
+**图 6.2-2　一层方阵投影的可训练参数量。** 两块窄矩阵合计有 2 × 4096 × 8 = 65,536 个参数，正好是这层原权重的 1/256。比例只针对选中的投影层。缩放系数会改变分支输出，不改变参数量。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#lora/budget)
 <!-- /book -->
 
 “可训练参数减少 256 倍”不能推出“总显存也减少 256 倍”。原模型仍要常驻内存，前向仍要生成中间激活，反向可能仍要经过冻结层。通常节省得最直接的是可训练参数的梯度和优化器状态。训练显存还会随序列长度、批量、精度和具体实现变化。
@@ -276,7 +276,7 @@ B_1=B_0-\eta\nabla_{B_0}\mathcal L=
 <!-- book:widget:steps -->
 ![图 6.2-3　从零增量出发看两次反向传播](../images/figures/lora-3.png)
 
-**图 6.2-3　从零增量出发看两次反向传播。** 初始时 A 已经算出 3，但 B 全为零。第一次反传中 A 的任务梯度为零，B 收到 6 和 12。按本节的步长更新后，第二次反传中 A 收到 −10、−5、−5。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#lora/steps)
+**图 6.2-3　从零增量出发看两次反向传播。** 初始时 A 已经算出 3，但 B 全为零。第一次反传中 A 的任务梯度为零，B 收到 6 和 12。按本节的步长更新后，第二次反传中 A 收到 −10、−5、−5。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#lora/steps)
 <!-- /book -->
 
 这里容易混淆的是，梯度和优化器更新量是两个不同的量。以上算例中 $`A`$ 第一次更新后保持原值。若使用带解耦权重衰减的 AdamW，参数被纳入这一步且梯度是零张量时，非零参数仍可能因为衰减改变。梯度为 `None` 时，PyTorch 的常用优化器通常跳过这个参数。判断初始化是否正确时，先在 `backward()` 之后、`step()` 之前查看任务梯度。
@@ -333,7 +333,7 @@ class LoRALinear(nn.Module):
 <!-- book:widget:transfer -->
 ![图 6.2-4　在两词自注意力算例上加入低秩更新](../images/figures/lora-4.png)
 
-**图 6.2-4　在两词自注意力算例上加入低秩更新。** 未改动投影时，第二个词的权重是 (0.25, 0.75)，输出是 (0.50, 3.00)。只改值投影会改变加权平均中的向量，注意力权重保持不变。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#lora/torch)
+**图 6.2-4　在两词自注意力算例上加入低秩更新。** 未改动投影时，第二个词的权重是 (0.25, 0.75)，输出是 (0.50, 3.00)。只改值投影会改变加权平均中的向量，注意力权重保持不变。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#lora/torch)
 <!-- /book -->
 
 第一节的模块可原样复用。用 `deepcopy` 先保留原模块用于对照，再冻结副本中的原参数。只包装 `q` 与 `v`，没有包装的 `k` 也应被冻结。下面的函数接受 `LoRALinear` 这个类作为 `adapter_type`。
@@ -459,7 +459,7 @@ def solve(x, A, B, alpha):
     return []
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#lora/ide/lora)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#lora/ide/lora)
 
 **沿用手算**
 
@@ -555,7 +555,7 @@ def solve(W, A, B, alpha):
     return []
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#lora/ide/merge)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#lora/ide/merge)
 
 **两行三列**
 

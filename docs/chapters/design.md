@@ -1,7 +1,7 @@
 # 9.1　算术推理项目：从训练串到独立测试
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-design)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#design)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#design/ide)
+[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-design)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#design)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#design/ide)
 
 建议先读　[5.5 从头训练 MiniGPT](minigpt.md)　·　[6.1 SFT 与多轮标签](sft.md)　·　[8.6 数据与评测](evaluation.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:workflow -->
 ![图 9.1-1　算术题的部分奖励与严格判分](../images/figures/design-1.png)
 
-**图 9.1-1　算术题的部分奖励与严格判分。** 28 加 37 的个位是 5，还要向十位进 1。图中回答写对了总和 065，却把进位写成 0。按分项规则能拿 0.8 分，严格全对仍记 0。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#design)
+**图 9.1-1　算术题的部分奖励与严格判分。** 28 加 37 的个位是 5，还要向十位进 1。图中回答写对了总和 065，却把进位写成 0。按分项规则能拿 0.8 分，严格全对仍记 0。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#design)
 <!-- /book -->
 
 <a name="protocol"></a>
@@ -278,7 +278,7 @@ def solve(x, y, result):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#design/ide/design)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#design/ide/design)
 
 **步骤误写**
 

@@ -1,7 +1,7 @@
 # 3.1　卷积、池化、感受野与残差
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 3 章　空间与序列模型](../../README.md#chapter-3)　·　[代码](#code-cnn)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#cnn)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#cnn/ide)
+[全书目录](../../README.md#contents)　·　[第 3 章　空间与序列模型](../../README.md#chapter-3)　·　[代码](#code-cnn)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#cnn)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#cnn/ide)
 
 建议先读　[2.2 反向传播与计算图](bp.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:conv -->
 ![图 3.1-1　二维互相关的第一个窗口](../images/figures/cnn-1.png)
 
-**图 3.1-1　二维互相关的第一个窗口。** 卷积核的两个非零系数分别是 1 和 −1。左上窗口只留下主对角线上的两个数，1 − 3 = −2。窗口右移一格，输出变成 2 − 1 = 1。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#cnn)
+**图 3.1-1　二维互相关的第一个窗口。** 卷积核的两个非零系数分别是 1 和 −1。左上窗口只留下主对角线上的两个数，1 − 3 = −2。窗口右移一格，输出变成 2 − 1 = 1。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#cnn)
 <!-- /book -->
 
 <a name="kernel"></a>
@@ -134,7 +134,7 @@ j_\ell=s_\ell j_{\ell-1}.
 <!-- book:widget:field -->
 ![图 3.1-2　两层卷积把感受野从三个位置扩大到五个](../images/figures/cnn-2.png)
 
-**图 3.1-2　两层卷积把感受野从三个位置扩大到五个。** 从第 2 层位置 4 往上追，先看到 3、4、5，再看到输入的 2 到 6。这个例子里每多叠一层，感受野就向两边各延伸一格。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#cnn/field)
+**图 3.1-2　两层卷积把感受野从三个位置扩大到五个。** 从第 2 层位置 4 往上追，先看到 3、4、5，再看到输入的 2 到 6。这个例子里每多叠一层，感受野就向两边各延伸一格。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#cnn/field)
 <!-- /book -->
 
 <a name="skip"></a>
@@ -276,7 +276,7 @@ def solve(x, k, stride):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#cnn/ide/cnn)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#cnn/ide/cnn)
 
 **非对称卷积核**
 

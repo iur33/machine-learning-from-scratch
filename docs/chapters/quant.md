@@ -1,7 +1,7 @@
 # 6.4　从分块量化到 QLoRA
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-quant)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#quant)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#quant/ide)
+[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-quant)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#quant)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#quant/ide)
 
 建议先读　[6.3 混合精度训练](amp.md)　·　[6.2 LoRA](lora.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:quant -->
 ![图 6.4-1　分块量化如何限制离群值的影响](../images/figures/quant-1.png)
 
-**图 6.4-1　分块量化如何限制离群值的影响。** 每四个数共用一个尺度。右半块的 5 把本块尺度拉大，−1 被还原成 0，左半块仍按尺度 1 处理。这张图使用教学用的五档码表，与 NF4 的实际码表有区别。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#quant)
+**图 6.4-1　分块量化如何限制离群值的影响。** 每四个数共用一个尺度。右半块的 5 把本块尺度拉大，−1 被还原成 0，左半块仍按尺度 1 处理。这张图使用教学用的五档码表，与 NF4 的实际码表有区别。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#quant)
 <!-- /book -->
 
 <a name="codebook"></a>
@@ -268,7 +268,7 @@ def solve(codes, table, scales, size):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#quant/ide/quant)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#quant/ide/quant)
 
 **末块不满**
 

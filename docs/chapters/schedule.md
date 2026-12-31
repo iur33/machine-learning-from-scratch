@@ -1,7 +1,7 @@
 # 2.4　学习率调度、梯度裁剪与正则化
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-schedule)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#schedule)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#schedule/ide)
+[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-schedule)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#schedule)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#schedule/ide)
 
 建议先读　[2.3 SGD 到 AdamW](adam.md)
 
@@ -24,7 +24,7 @@
 <!-- book:widget:schedule -->
 ![图 2.4-1　先预热再按余弦衰减的学习率](../images/figures/schedule-1.png)
 
-**图 2.4-1　先预热再按余弦衰减的学习率。** 横轴是调度位置。第 2 步结束预热，学习率到达峰值。到第 8 步仍保留峰值的 20%，因此最后的更新量不一定为零。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#schedule)
+**图 2.4-1　先预热再按余弦衰减的学习率。** 横轴是调度位置。第 2 步结束预热，学习率到达峰值。到第 8 步仍保留峰值的 20%，因此最后的更新量不一定为零。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#schedule)
 <!-- /book -->
 
 <a name="clock"></a>
@@ -241,7 +241,7 @@ def solve(a, b, c):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#schedule/ide/schedule)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#schedule/ide/schedule)
 
 **3、4、5 三角形**
 

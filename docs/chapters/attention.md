@@ -1,7 +1,7 @@
 # 4.1　Self-Attention 自注意力
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-attention)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#attention)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#attention/ide)
+[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-attention)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#attention)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#attention/ide)
 
 建议先读　[1.1 矩阵、转置与广播](axes.md)　·　[1.3 Softmax 与交叉熵](softmax.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:flow -->
 ![图 4.1-1　“它”从四个词读取信息的权重](../images/figures/attention-1.png)
 
-**图 4.1-1　“它”从四个词读取信息的权重。** 把“它”当作查询，沿四条线分别读数。“小猫”对应的权重约为 67.9%。这是给定向量算出的示例，权重决定取多少值向量，单凭这张图无法判定模型是否理解了指代关系。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#attention)
+**图 4.1-1　“它”从四个词读取信息的权重。** 把“它”当作查询，沿四条线分别读数。“小猫”对应的权重约为 67.9%。这是给定向量算出的示例，权重决定取多少值向量，单凭这张图无法判定模型是否理解了指代关系。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#attention)
 <!-- /book -->
 
 <a name="qkv"></a>
@@ -99,7 +99,7 @@ $`K^\top`$ 的第 $`j`$ 列刚好是 $`k_j^\top`$。一次矩阵乘法就能得�
 <!-- book:widget:matrix -->
 ![图 4.1-2　查询矩阵的一行与转置后键矩阵的一列](../images/figures/attention-2.png)
 
-**图 4.1-2　查询矩阵的一行与转置后键矩阵的一列。** 第一个查询与第四个键的内积为 1 × 3 + 2 × 1 + 0 × 4 = 5。此时得到的是未缩放的分数，还要缩放并沿同一行做 Softmax。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#attention/shapes)
+**图 4.1-2　查询矩阵的一行与转置后键矩阵的一列。** 第一个查询与第四个键的内积为 1 × 3 + 2 × 1 + 0 × 4 = 5。此时得到的是未缩放的分数，还要缩放并沿同一行做 Softmax。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#attention/shapes)
 <!-- /book -->
 
 检查结果时，先说清**两条保留下来的轴各代表什么**。第一条是发出查询的位置，第二条是提供键的位置。$`Q^\top K`$ 也能乘，但会得到 $`3\times3`$ 的特征关系，回答不了“第 2 个词应该读第 5 个词多少”这个问题。
@@ -219,7 +219,7 @@ M_{ij}=\begin{cases}0&j\le i\\-\infty&j\gt{}i\end{cases}
 <!-- book:widget:heat -->
 ![图 4.1-3　每个查询在四个键上分到的注意力](../images/figures/attention-3.png)
 
-**图 4.1-3　每个查询在四个键上分到的注意力。** 先选第 4 行“它”，再选第 1 列“小猫”。对应分数约为 2.828，在这一行归一化后得到约 0.679。把行列换过来是另一项查询，权重变成 0.166。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#attention/mask)
+**图 4.1-3　每个查询在四个键上分到的注意力。** 先选第 4 行“它”，再选第 1 列“小猫”。对应分数约为 2.828，在这一行归一化后得到约 0.679。把行列换过来是另一项查询，权重变成 0.166。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#attention/mask)
 <!-- /book -->
 
 ### 掩码叠在一起时看哪一行？
@@ -466,7 +466,7 @@ def solve(q, k, v, causal):
     return out
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#attention/ide/attention)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#attention/ide/attention)
 
 **两词手算**
 
@@ -579,7 +579,7 @@ def solve(x, wq, wk, wv):
     return [project(wq), project(wk), project(wv)]
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#attention/ide/project)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#attention/ide/project)
 
 **单位输入**
 

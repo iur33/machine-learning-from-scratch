@@ -1,7 +1,7 @@
 # 7.3　从 MC、TD 到 DQN
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-td)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#td)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#td/ide)
+[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-td)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#td)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#td/ide)
 
 建议先读　[7.2 价值函数与动态规划](bellman.md)
 
@@ -24,7 +24,7 @@
 <!-- book:widget:targets -->
 ![图 7.3-1　同一步更新的两种目标](../images/figures/td-1.png)
 
-**图 7.3-1　同一步更新的两种目标。** 这条轨迹最终得 3，而下一状态的当前估计是 2。蒙特卡洛用前者得到目标 2.2，一步时序差分用后者得到 1.3。从估计值 1 出发，两种更新分别到 1.12 和 1.03。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#td)
+**图 7.3-1　同一步更新的两种目标。** 这条轨迹最终得 3，而下一状态的当前估计是 2。蒙特卡洛用前者得到目标 2.2，一步时序差分用后者得到 1.3。从估计值 1 出发，两种更新分别到 1.12 和 1.03。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#td)
 <!-- /book -->
 
 <a name="sample"></a>
@@ -243,7 +243,7 @@ def solve(q, r, future, gamma, lr):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#td/ide/td)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#td/ide/td)
 
 **后继最大值**
 

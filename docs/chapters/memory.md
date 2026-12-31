@@ -1,7 +1,7 @@
 # 6.5　给训练和推理各算一笔显存账
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-memory)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#memory)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#memory/ide)
+[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-memory)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#memory)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#memory/ide)
 
 建议先读　[6.3 混合精度训练](amp.md)　·　[5.4 KV Cache 与 GQA](cache.md)　·　[6.4 量化、NF4 与 QLoRA](quant.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:memory -->
 ![图 6.5-1　七十亿参数模型的静态显存估算](../images/figures/memory-1.png)
 
-**图 6.5-1　七十亿参数模型的静态显存估算。** 按图中的每个可训练参数 12 字节算，全参状态为 84 GB。只训练查询和值投影的低秩分支时，约 14.041 GB 中的大头来自冻结基座。激活值、临时张量和分配器开销还需另计。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#memory)
+**图 6.5-1　七十亿参数模型的静态显存估算。** 按图中的每个可训练参数 12 字节算，全参状态为 84 GB。只训练查询和值投影的低秩分支时，约 14.041 GB 中的大头来自冻结基座。激活值、临时张量和分配器开销还需另计。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#memory)
 <!-- /book -->
 
 <a name="units"></a>
@@ -271,7 +271,7 @@ def solve(n, p):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#memory/ide/memory)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#memory/ide/memory)
 
 **小基座**
 

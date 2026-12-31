@@ -89,6 +89,7 @@ async function viewports(){
 }
 async function workflow(){
  await visible('.pn-links a')
+ assert.equal(await text('.book-title-en'),'Machine Learning from Scratch')
  assert.deepEqual(await loc('.pn-links a').evaluateAll(es=>es.map(a=>a.hash)),catalog.map(c=>'#'+c.id))
  assert.equal(await loc('.path-box button').count(),0)
  assert.equal(await loc('.path-more').count(),0)

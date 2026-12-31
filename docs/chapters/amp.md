@@ -1,7 +1,7 @@
 # 6.3　混合精度训练
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-amp)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#amp)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#amp/ide)
+[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-amp)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#amp)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#amp/ide)
 
 建议先读　[2.3 SGD 到 AdamW](adam.md)
 
@@ -24,7 +24,7 @@
 <!-- book:widget:precision -->
 ![图 6.3-1　同一个小增量在三种浮点格式中的舍入](../images/figures/amp-1.png)
 
-**图 6.3-1　同一个小增量在三种浮点格式中的舍入。** 把 2 的负 11 次方加到 1 上。对 FP16，它恰好落在两个可表示数中间，按取偶规则舍入回 1。BF16 的间距更大，也舍入回 1。FP32 还能保留这次增量。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#amp)
+**图 6.3-1　同一个小增量在三种浮点格式中的舍入。** 把 2 的负 11 次方加到 1 上。对 FP16，它恰好落在两个可表示数中间，按取偶规则舍入回 1。BF16 的间距更大，也舍入回 1。FP32 还能保留这次增量。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#amp)
 <!-- /book -->
 
 <a name="format"></a>
@@ -247,7 +247,7 @@ def solve(g, scale, limit):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#amp/ide/amp)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#amp/ide/amp)
 
 **三四五比例**
 

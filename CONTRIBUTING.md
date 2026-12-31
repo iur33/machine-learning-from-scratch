@@ -52,11 +52,11 @@ pnpm test
 | `dist/pytorch-labs.zip` | 和网页内的下载内容相同。解压到新目录，保留自己的旧练习 |
 | `dist/site/` | 交给静态服务器使用。`pnpm run preview` 预览。如放在子目录，构建前将 `HANDBOOK_BASE` 设为对应路径，例如 `/book/` |
 | `dist/handbook-markdown.zip` | 另运行 `pnpm run export:markdown`，借助 WebKit 把图示、答案、导航和练习一并导出 |
-| `dist/dl-posttraining-handbook-source.zip` | 另运行 `python3 -B scripts/source.py --verify`，用本地依赖缓存从压缩包重新构建并比较文件 |
+| `dist/machine-learning-from-scratch-source.zip` | 另运行 `python3 -B scripts/source.py --verify`，用本地依赖缓存从压缩包重新构建并比较文件 |
 
 如需一起保存，在生成上述文件后运行 `python3 -B scripts/delivery.py`。它将检查源码与练习包、整理静态站点，并生成 `dist/handbook-complete.zip`。完整包解压后直接双击其中的 HTML 即可。
 
-[自动检查与发布](https://github.com/iur33/dl-posttraining-handbook/actions/workflows/checks.yml)使用 `HANDBOOK_BASE=/dl-posttraining-handbook/` 构建，验证项目子路径上的 51 个入口。主分支检查通过后部署到 GitHub Pages。拉取请求只做检查。可在本地用同样的路径构建后执行 `pnpm run test:site`。完整流程见[验证环境与命令](VERIFICATION.md)。
+[自动检查与发布](https://github.com/iur33/machine-learning-from-scratch/actions/workflows/checks.yml)使用 `HANDBOOK_BASE=/machine-learning-from-scratch/` 构建，验证项目子路径上的 51 个入口。主分支检查通过后部署到 GitHub Pages。拉取请求只做检查。可在本地用同样的路径构建后执行 `pnpm run test:site`。完整流程见[验证环境与命令](VERIFICATION.md)。
 
 ## 提交审阅前
 

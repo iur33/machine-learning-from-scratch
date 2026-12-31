@@ -1,7 +1,7 @@
 # 6.1　SFT 与多轮对话的标签
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-sft)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#sft)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#sft/ide)
+[全书目录](../../README.md#contents)　·　[第 6 章　微调与训练系统](../../README.md#chapter-6)　·　[代码](#code-sft)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#sft)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#sft/ide)
 
 建议先读　[5.1 BPE 与对话模板](tokenizer.md)　·　[5.2 词嵌入与困惑度](gpt.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:shift -->
 ![图 6.1-1　下一词预测中参与损失的位置](../images/figures/sft-1.png)
 
-**图 6.1-1　下一词预测中参与损失的位置。** 位置编号从 0 开始。第 5 位的分数预测第 6 位的“京”。两轮回答各提供一个正文词和一个结束符，所以图中共有四个计分目标。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#sft)
+**图 6.1-1　下一词预测中参与损失的位置。** 位置编号从 0 开始。第 5 位的分数预测第 6 位的“京”。两轮回答各提供一个正文词和一个结束符，所以图中共有四个计分目标。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#sft)
 <!-- /book -->
 
 <a name="why"></a>
@@ -257,7 +257,7 @@ def solve(labels):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#sft/ide/sft)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#sft/ide/sft)
 
 **第一个回答词**
 

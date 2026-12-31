@@ -3,9 +3,9 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dl-posttraining-handbook-labs"
+name = "machine-learning-from-scratch-labs"
 version = "0.9.0rc0"
-description = "PyTorch exercises for the deep learning and LLM post-training handbook"
+description = "PyTorch exercises for Machine Learning from Scratch"
 requires-python = ">=3.10"
 authors = [{ name = "iur33" }]
 license = "MIT"
@@ -16,9 +16,9 @@ dependencies = ["torch>=2.5.1,<3"]
 table = ["numpy>=1.26,<3", "scikit-learn>=1.5,<2"]
 
 [project.urls]
-Homepage = "https://iur33.github.io/dl-posttraining-handbook/"
-Repository = "https://github.com/iur33/dl-posttraining-handbook"
-Issues = "https://github.com/iur33/dl-posttraining-handbook/issues"
+Homepage = "https://iur33.github.io/machine-learning-from-scratch/"
+Repository = "https://github.com/iur33/machine-learning-from-scratch"
+Issues = "https://github.com/iur33/machine-learning-from-scratch/issues"
 
 [tool.setuptools]
 include-package-data = false

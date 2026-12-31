@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      HANDBOOK_BASE: /dl-posttraining-handbook/
+      HANDBOOK_BASE: /machine-learning-from-scratch/
       OMP_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -64,14 +64,14 @@ jobs:
           pnpm run test:site
           pnpm run export:markdown
       - name: Upload only the public website
-        if: github.repository == 'iur33/dl-posttraining-handbook' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.repository == 'iur33/machine-learning-from-scratch' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist/site
 
   deploy:
     needs: verify
-    if: github.repository == 'iur33/dl-posttraining-handbook' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.repository == 'iur33/machine-learning-from-scratch' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

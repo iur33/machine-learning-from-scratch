@@ -1,7 +1,7 @@
 # 3.3　LSTM、GRU 与长程依赖
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 3 章　空间与序列模型](../../README.md#chapter-3)　·　[代码](#code-gates)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#gates)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#gates/ide)
+[全书目录](../../README.md#contents)　·　[第 3 章　空间与序列模型](../../README.md#chapter-3)　·　[代码](#code-gates)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#gates)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#gates/ide)
 
 建议先读　[3.2 RNN 与时间反传](rnn.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:memorypath -->
 ![图 3.3-1　沿 LSTM 的记忆直连路径传递梯度](../images/figures/gates-1.png)
 
-**图 3.3-1　沿 LSTM 的记忆直连路径传递梯度。** 把遗忘门固定为 0.9，连续六次相乘约为 0.531。曲线只跟踪这条直连路径，完整求导还要把门和候选状态的变化算进去。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#gates)
+**图 3.3-1　沿 LSTM 的记忆直连路径传递梯度。** 把遗忘门固定为 0.9，连续六次相乘约为 0.531。曲线只跟踪这条直连路径，完整求导还要把门和候选状态的变化算进去。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#gates)
 <!-- /book -->
 
 <a name="gates"></a>
@@ -266,7 +266,7 @@ def solve(c0, f, i, a, o):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#gates/ide/gates)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#gates/ide/gates)
 
 **保留却不读**
 

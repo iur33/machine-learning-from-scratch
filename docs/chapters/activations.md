@@ -1,7 +1,7 @@
 # 2.1　MLP 与激活函数
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-activations)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#activations)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#activations/ide)
+[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-activations)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#activations)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#activations/ide)
 
 建议先读　[1.1 矩阵、转置与广播](axes.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:activations -->
 ![图 2.1-1　同一负输入下的三种激活函数](../images/figures/activations-1.png)
 
-**图 2.1-1　同一负输入下的三种激活函数。** 当输入为 −1 时，ReLU 输出 0，GELU 和 SiLU 分别约为 −0.159 和 −0.269。比较曲线斜率，还能看出三者会把多少梯度传回输入。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#activations)
+**图 2.1-1　同一负输入下的三种激活函数。** 当输入为 −1 时，ReLU 输出 0，GELU 和 SiLU 分别约为 −0.159 和 −0.269。比较曲线斜率，还能看出三者会把多少梯度传回输入。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#activations)
 <!-- /book -->
 
 <a name="linear"></a>
@@ -246,7 +246,7 @@ def solve(g, v):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#activations/ide/activations)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#activations/ide/activations)
 
 **门与内容分工**
 

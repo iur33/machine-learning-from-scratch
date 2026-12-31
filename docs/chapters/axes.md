@@ -1,7 +1,7 @@
 # 1.1　矩阵、转置与广播
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-axes)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#axes)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#axes/ide)
+[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-axes)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#axes)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#axes/ide)
 
 <details>
 <summary>本节目录</summary>
@@ -22,7 +22,7 @@
 <!-- book:widget:affine -->
 ![图 1.1-1　行与列怎样组成一个预测值](../images/figures/axes-1.png)
 
-**图 1.1-1　行与列怎样组成一个预测值。** 左上角的 5 来自第一套房的三个特征和第一列权重。若要算右上角的数，保留同一行，换用第二列权重，得到 −1 + 6 − 2 = 3。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#axes)
+**图 1.1-1　行与列怎样组成一个预测值。** 左上角的 5 来自第一套房的三个特征和第一列权重。若要算右上角的数，保留同一行，换用第二列权重，得到 −1 + 6 − 2 = 3。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#axes)
 <!-- /book -->
 
 <a name="product"></a>
@@ -231,7 +231,7 @@ def solve(x, g):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#axes/ide/axes)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#axes/ide/axes)
 
 **两行三特征**
 

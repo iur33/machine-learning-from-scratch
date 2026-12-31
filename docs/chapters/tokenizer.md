@@ -1,7 +1,7 @@
 # 5.1　从字节对编码到对话模板
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-tokenizer)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#tokenizer)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#tokenizer/ide)
+[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-tokenizer)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#tokenizer)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#tokenizer/ide)
 
 建议先读　[1.2 概率、似然与 MAP](prob.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:bpe -->
 ![图 5.1-1　两个片段里的相邻词元对](../images/figures/tokenizer-1.png)
 
-**图 5.1-1　两个片段里的相邻词元对。** 只在各片段内部计数。第一个片段贡献两次 ab，第二个贡献一次，所以第一轮优先合并 ab。跨越片段边界的 b 和 a 不算一对。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#tokenizer)
+**图 5.1-1　两个片段里的相邻词元对。** 只在各片段内部计数。第一个片段贡献两次 ab，第二个贡献一次，所以第一轮优先合并 ab。跨越片段边界的 b 和 a 不算一对。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#tokenizer)
 <!-- /book -->
 
 <a name="units"></a>
@@ -278,7 +278,7 @@ def solve(seq, pair, code):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#tokenizer/ide/tokenizer)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#tokenizer/ide/tokenizer)
 
 **相邻出现**
 

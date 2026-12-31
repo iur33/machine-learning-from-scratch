@@ -1,7 +1,7 @@
 # 5.4　KV Cache、预填充与分组查询
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-cache)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#cache)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#cache/ide)
+[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-cache)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#cache)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#cache/ide)
 
 建议先读　[4.2 多头注意力](heads.md)　·　[4.3 因果与填充掩码](mask.md)　·　[4.4 位置编码与 RoPE](rope.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:cache -->
 ![图 5.4-1　预填充阶段写入的键和值](../images/figures/cache-1.png)
 
-**图 5.4-1　预填充阶段写入的键和值。** 三个位置各保存一份键和一份值。每层有两个 KV 头，每头八个数，每个数占两字节，所以单样本每层占 3 × 2 × 2 × 8 × 2 = 192 字节。后续生成只需追加新位置。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#cache)
+**图 5.4-1　预填充阶段写入的键和值。** 三个位置各保存一份键和一份值。每层有两个 KV 头，每头八个数，每个数占两字节，所以单样本每层占 3 × 2 × 2 × 8 × 2 = 192 字节。后续生成只需追加新位置。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#cache)
 <!-- /book -->
 
 <a name="reason"></a>
@@ -246,7 +246,7 @@ def solve(past, new, hq):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#cache/ide/cache)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#cache/ide/cache)
 
 **两组共享**
 

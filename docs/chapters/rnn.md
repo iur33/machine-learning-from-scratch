@@ -1,7 +1,7 @@
 # 3.2　RNN 与随时间反向传播
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 3 章　空间与序列模型](../../README.md#chapter-3)　·　[代码](#code-rnn)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#rnn)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#rnn/ide)
+[全书目录](../../README.md#contents)　·　[第 3 章　空间与序列模型](../../README.md#chapter-3)　·　[代码](#code-rnn)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#rnn)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#rnn/ide)
 
 建议先读　[2.2 反向传播与计算图](bp.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:rnn -->
 ![图 3.2-1　六次循环后的状态与导数](../images/figures/rnn-1.png)
 
-**图 3.2-1　六次循环后的状态与导数。** 后续输入固定为零，循环权重为 0.5。初始状态 0.2 经过六次更新后只剩约 0.003。图下方的 0.01542 是末状态对初始状态的导数，和状态值是两个量。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#rnn)
+**图 3.2-1　六次循环后的状态与导数。** 后续输入固定为零，循环权重为 0.5。初始状态 0.2 经过六次更新后只剩约 0.003。图下方的 0.01542 是末状态对初始状态的导数，和状态值是两个量。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#rnn)
 <!-- /book -->
 
 <a name="state"></a>
@@ -270,7 +270,7 @@ def solve(xs, u, w, b):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#rnn/ide/rnn)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#rnn/ide/rnn)
 
 **输入消失后**
 

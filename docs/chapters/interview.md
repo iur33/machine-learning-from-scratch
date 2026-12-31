@@ -1,7 +1,7 @@
 # 9.5　从手写到项目复盘：七组面试追问
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-interview)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#interview)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#interview/ide)
+[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-interview)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#interview)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#interview/ide)
 
 建议先读　[9.4 十种训练异常](debug.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:viva -->
 ![图 9.5-1　自注意力面试题的第一问](../images/figures/interview-1.png)
 
-**图 9.5-1　自注意力面试题的第一问。** 解释缩放因子之前，先说出向量维数、各维乘积的方差和相关性假设。再考虑一个反例，如果多项乘积总是同时增大，为什么不能把它们的方差直接相加？ [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#interview)
+**图 9.5-1　自注意力面试题的第一问。** 解释缩放因子之前，先说出向量维数、各维乘积的方差和相关性假设。再考虑一个反例，如果多项乘积总是同时增大，为什么不能把它们的方差直接相加？ [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#interview)
 <!-- /book -->
 
 <a name="attention"></a>
@@ -231,7 +231,7 @@ def solve(budget, g, p):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#interview/ide/interview)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#interview/ide/interview)
 
 **128 条分四个一组**
 

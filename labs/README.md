@@ -1,5 +1,7 @@
 # 从零学机器学习 · 练习包
 
+Machine Learning from Scratch · PyTorch Labs
+
 这份练习包与手册里的 48 节一一对应。先完成一个模块，再让几个模块一起工作，最后用已有的实验记录判断模型在哪些题上发生了变化。不需要下载任何模型或语料。网页里的小题在浏览器内运行，这里的张量与梯度检查使用完整的 PyTorch。
 
 解压后请在包含 `labs/` 和 `projects/` 的目录打开终端。升级时把新包解压到新目录，以免覆盖自己的代码。命令中的 `python` 指向已有的兼容环境。先用下面两行确认解释器版本和参考程序能运行。
@@ -22,7 +24,7 @@ python -m pip install -e ".[table]"
 
 第一行只装本书的 Python 练习及 PyTorch 依赖。第二行额外安装 NumPy 和 scikit-learn，供复现表格分类训练使用。`-e` 表示可编辑安装，改动当前目录的函数会立即生效。只读正文或运行三个 `audit.py` 无需安装这些包。
 
-原创代码按 [MIT](https://github.com/iur33/dl-posttraining-handbook/blob/main/LICENSE) 发布。教材、题面和原创插图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 发布。© 2026 iur33。见[许可和署名说明](https://github.com/iur33/dl-posttraining-handbook/blob/main/COPYING.md)。
+原创代码按 [MIT](https://github.com/iur33/machine-learning-from-scratch/blob/main/LICENSE) 发布。教材、题面和原创插图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 发布。© 2026 iur33。见[许可和署名说明](https://github.com/iur33/machine-learning-from-scratch/blob/main/COPYING.md)。
 
 ## 从第 1.1 节开始
 

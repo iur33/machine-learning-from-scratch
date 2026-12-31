@@ -1,7 +1,7 @@
 # 7.5　Actor-Critic 与广义优势估计
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-gae)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#gae)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#gae/ide)
+[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-gae)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#gae)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#gae/ide)
 
 建议先读　[7.4 策略梯度](pg.md)　·　[7.3 从 MC、TD 到 DQN](td.md)
 
@@ -109,7 +109,7 @@ A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)
 <!-- book:widget:gae -->
 ![图 7.5-1　当前残差和下一步优势怎样合并](../images/figures/gae-1.png)
 
-**图 7.5-1　当前残差和下一步优势怎样合并。** 本步残差是 0.3。把下一步优势 1 乘以折扣 0.9 和系数 0.5，得到 0.45。两项相加为 0.75，前提是可以沿同一条轨迹继续递推。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#gae/boundary)
+**图 7.5-1　当前残差和下一步优势怎样合并。** 本步残差是 0.3。把下一步优势 1 乘以折扣 0.9 和系数 0.5，得到 0.45。两项相加为 0.75，前提是可以沿同一条轨迹继续递推。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#gae/boundary)
 <!-- /book -->
 
 切到「外部截断」。你只采到检查这一步，已经看到了重置前的后继观测 $`B`$，但没有继续提交。此时还能用 $`V(B)=2`$，不能从下一局偷取后续奖励。再切到「真正终止」，想象规则变成检查后就立即结束，本步只收到 $`-0.5`$，不再有后继价值。
@@ -247,7 +247,7 @@ def solve(delta, cut, gamma, lam):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#gae/ide/gae)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#gae/ide/gae)
 
 **部分保留后续**
 

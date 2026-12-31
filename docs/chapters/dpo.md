@@ -1,7 +1,7 @@
 # 8.3　DPO 如何从偏好对直接更新策略
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-dpo)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#dpo)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#dpo/ide)
+[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-dpo)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#dpo)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#dpo/ide)
 
 建议先读　[8.2 奖励模型与 RLHF](rlhf.md)　·　[1.4 熵、KL 与知识蒸馏](kl.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:paths -->
 ![图 8.3-1　从一对已有回答构造 DPO 损失](../images/figures/dpo-1.png)
 
-**图 8.3-1　从一对已有回答构造 DPO 损失。** 从同一个问题的优选和拒选回答出发，先算两条回答在策略和参考模型下的对数概率，再比较差值。图中这条路径可以直接使用固定偏好数据。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#dpo)
+**图 8.3-1　从一对已有回答构造 DPO 损失。** 从同一个问题的优选和拒选回答出发，先算两条回答在策略和参考模型下的对数概率，再比较差值。图中这条路径可以直接使用固定偏好数据。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#dpo)
 <!-- /book -->
 
 <a name="offline"></a>
@@ -120,7 +120,7 @@ $`m`$ 是带系数的偏好间隔，也称 margin。$`\sigma(m)`$ 表示在这�
 <!-- book:widget:margin -->
 ![图 8.3-2　两条回答的概率都下降，偏好间隔仍可能增大](../images/figures/dpo-2.png)
 
-**图 8.3-2　两条回答的概率都下降，偏好间隔仍可能增大。** 优选回答从 0.2 降到 0.1，拒选回答从 0.1 降到 0.025。前者减半，后者只剩四分之一。两者的概率比从 2 升到 4，所以偏好损失可以下降。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#dpo/counterexample)
+**图 8.3-2　两条回答的概率都下降，偏好间隔仍可能增大。** 优选回答从 0.2 降到 0.1，拒选回答从 0.1 降到 0.025。前者减半，后者只剩四分之一。两者的概率比从 2 升到 4，所以偏好损失可以下降。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#dpo/counterexample)
 <!-- /book -->
 
 设参考给优选和拒选的整句概率分别为 0.2 和 0.1。当前策略给 0.1 和 0.025。另有大量其他可能的回答，所以这一对概率无须加起来等于 1。模型把未列出的概率质量从 0.7 增加到了 0.875。
@@ -271,7 +271,7 @@ def solve(p, ref, beta):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#dpo/ide/dpo)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#dpo/ide/dpo)
 
 **对数优势增加**
 

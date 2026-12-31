@@ -1,7 +1,7 @@
 <h1>
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/cover-compact.svg">
-    <img src="docs/images/cover.svg" width="100%" alt="从零学机器学习">
+    <img src="docs/images/cover.svg" width="100%" alt="从零学机器学习 · Machine Learning from Scratch">
   </picture>
 </h1>
 
@@ -13,7 +13,7 @@
 - **深度学习（DL）**　“小猫钻进纸箱，它睡着了。”读到“它”时，模型怎样从前文找到“小猫”？在[第 4.1 节](docs/chapters/attention.md)手算一张注意力表，用 PyTorch 写出一个注意力头，再到[第 6.2 节](docs/chapters/lora.md)试着只训练两个小矩阵。
 - **强化学习（RL）**　答完题后，直接交卷的回报为 1，检查再交的期望回报为 1.3。模型该怎样调整检查的概率？[第 7.4 节](docs/chapters/pg.md)带你推导策略梯度。[第 9.3 节](docs/chapters/alignment.md)再对照实验记录，看看训练后哪些题改对了，哪些又改错了。
 
-推导、插图、代码和练习都能在 GitHub 里读，提示与答案默认折叠。想调整图中的参数或运行代码，打开[在线版](https://iur33.github.io/dl-posttraining-handbook/)或[下载离线版](https://iur33.github.io/dl-posttraining-handbook/downloads/handbook-offline.zip)。
+推导、插图、代码和练习都能在 GitHub 里读，提示与答案默认折叠。想调整图中的参数或运行代码，打开[在线版](https://iur33.github.io/machine-learning-from-scratch/)或[下载离线版](https://iur33.github.io/machine-learning-from-scratch/downloads/handbook-offline.zip)。
 
 [学习指南](docs/guide/index.md)　·　[数学符号表](docs/guide/notation.md)　·　[练习环境](docs/guide/setup.md)　·　[参考资料](SOURCES.md)
 
@@ -158,18 +158,18 @@
 
 | 入口 | 使用方式 |
 |---|---|
-| [在线互动手册](https://iur33.github.io/dl-posttraining-handbook/) | 搜索章节、调整图示、查看 LaTeX 源码、做题并保存进度 |
-| [离线版 ZIP](https://iur33.github.io/dl-posttraining-handbook/downloads/handbook-offline.zip) | 解压后双击 `从零学机器学习.html`，断网仍可阅读、运行 Python 和判题 |
-| [PyTorch 练习包](https://iur33.github.io/dl-posttraining-handbook/downloads/pytorch-labs.zip) | 解压到新目录，内含手写接口、测试、参考实现和实验记录 |
-| [最新 GitHub 版源码与图文](https://github.com/iur33/dl-posttraining-handbook/archive/refs/heads/main.zip) | 从根目录的 README.md 进入，适合在支持 GitHub 数学语法的阅读器中打开 |
-| [v0.9.0-rc 首发下载页](https://github.com/iur33/dl-posttraining-handbook/releases/tag/v0.9.0-rc) | 保留首发时的书名、各版文件和校验清单 |
+| [在线互动手册](https://iur33.github.io/machine-learning-from-scratch/) | 搜索章节、调整图示、查看 LaTeX 源码、做题并保存进度 |
+| [离线版 ZIP](https://iur33.github.io/machine-learning-from-scratch/downloads/handbook-offline.zip) | 解压后双击 `从零学机器学习.html`，断网仍可阅读、运行 Python 和判题 |
+| [PyTorch 练习包](https://iur33.github.io/machine-learning-from-scratch/downloads/pytorch-labs.zip) | 解压到新目录，内含手写接口、测试、参考实现和实验记录 |
+| [最新 GitHub 版源码与图文](https://github.com/iur33/machine-learning-from-scratch/archive/refs/heads/main.zip) | 从根目录的 README.md 进入，适合在支持 GitHub 数学语法的阅读器中打开 |
+| [v0.9.0-rc 首发下载页](https://github.com/iur33/machine-learning-from-scratch/releases/tag/v0.9.0-rc) | 保留首发时的书名、各版文件和校验清单 |
 
 在线版和本地 HTML 各自保存进度。换浏览器、移动文件或升级前，先在“学习进度”里导出备份，再到新位置导入。备份包含代码草稿，请留在自己的设备上。
 
 <details>
 <summary>预览互动版的自注意力示例</summary>
 
-[![第 4.1 节。选中“它”，查看它从四个词中读取信息的权重。](docs/images/attention.png)](https://iur33.github.io/dl-posttraining-handbook/#attention)
+[![第 4.1 节。选中“它”，查看它从四个词中读取信息的权重。](docs/images/attention.png)](https://iur33.github.io/machine-learning-from-scratch/#attention)
 
 </details>
 
@@ -177,8 +177,8 @@
 
 [逐节参考资料](SOURCES.md)列出每节采用的论文、公开教材和框架文档，并说明借鉴之处。书中使用自建例子和教学实验。算术项目的结果只适用于书中列出的训练设置。
 
-本书由 AI 辅助编写，目前为公开审阅稿，尚待独立同行审校与读者完整试学。如果遇到推导跳步、代码问题或图文不符，欢迎[提交反馈](https://github.com/iur33/dl-posttraining-handbook/issues/new?template=reading.yml)。请写明章节号、最小输入与预期结果，并移除个人信息。
+本书由 AI 辅助编写，目前为公开审阅稿，尚待独立同行审校与读者完整试学。如果遇到推导跳步、代码问题或图文不符，欢迎[提交反馈](https://github.com/iur33/machine-learning-from-scratch/issues/new?template=reading.yml)。请写明章节号、最小输入与预期结果，并移除个人信息。
 
-[验证记录](VERIFICATION.md) · [勘误](ERRATA.md) · [参与编写与构建](CONTRIBUTING.md) · [自动检查](https://github.com/iur33/dl-posttraining-handbook/actions/workflows/checks.yml)
+[验证记录](VERIFICATION.md) · [勘误](ERRATA.md) · [参与编写与构建](CONTRIBUTING.md) · [自动检查](https://github.com/iur33/machine-learning-from-scratch/actions/workflows/checks.yml)
 
 © 2026 iur33。原创代码采用 [MIT](LICENSE)，原创图文采用 [CC BY-SA 4.0](LICENSE-DOCS)。[署名与许可范围](COPYING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)

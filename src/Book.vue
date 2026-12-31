@@ -5,7 +5,7 @@ import {book,activate,ids,copyText,backup,restore,importVerification,download,la
 import {exercises} from './exercises'
 import Icon from './components/Icon.vue'
 import {version} from '../package.json'
-const repo='https://github.com/iur33/dl-posttraining-handbook'
+const repo='https://github.com/iur33/machine-learning-from-scratch'
 import Figure from './components/Figure.vue'
 import Workspace from './components/Workspace.vue'
 
@@ -284,6 +284,7 @@ onUnmounted(()=>{
               <h1>{{course.label}}<span v-if="course.cn">{{course.cn}}</span></h1>
               <a v-if="taskOf(chapter).length" :href="url(chapter,'ide')" class="btn quiet heroPractice"><Icon name="code" :size="17"/>动手练习</a>
             </div>
+            <p v-if="course.id==='guide'" class="book-title-en" lang="en">Machine Learning from Scratch</p>
             <div class="lesson-meta" v-if="!isGuide"><span><Icon name="clock" :size="14"/>阅读约 {{course.minutes}} 分钟</span>
               <span v-if="parentTopics.length">建议先读 <a v-for="p in parentTopics" :key="p.id" :href="url(p.id)" :title="p.title">{{p.no}}</a></span>
               <a href="#guide/progress" title="查看审校与测试范围">审阅稿</a>

@@ -1,7 +1,7 @@
 # 8.6　训练数据、pass@k 与可信评测
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-evaluation)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#evaluation)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#evaluation/ide)
+[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-evaluation)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#evaluation)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#evaluation/ide)
 
 建议先读　[1.5 分类评估与数据泄漏](metric.md)　·　[8.4 GRPO 与可验证奖励](grpo.md)
 
@@ -75,7 +75,7 @@
 <!-- book:widget:passk -->
 ![图 8.6-1　从五条候选里不放回地选两条](../images/figures/evaluation-1.png)
 
-**图 8.6-1　从五条候选里不放回地选两条。** 五条里有三条错误。两次都抽错的概率是 3/5 × 2/4 = 0.3，因此至少答对一次的概率为 0.7。若每次抽完都放回，命中率只有 0.64。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#evaluation/pass)
+**图 8.6-1　从五条候选里不放回地选两条。** 五条里有三条错误。两次都抽错的概率是 3/5 × 2/4 = 0.3，因此至少答对一次的概率为 0.7。若每次抽完都放回，命中率只有 0.64。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#evaluation/pass)
 <!-- /book -->
 
 已经有某题的 $`n`$ 条独立候选，其中 $`c`$ 条对。我们不知道真实的 $`p`$。如果随机从现有的 $`n`$ 个位置里不放回抽 $`k`$ 个，所有子集有 $`\binom nk`$ 种。全错的子集只从 $`n-c`$ 个错误位置里取，有 $`\binom{n-c}k`$ 种。因此
@@ -237,7 +237,7 @@ def solve(n, c, k):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#evaluation/ide/evaluation)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#evaluation/ide/evaluation)
 
 **五选二**
 

@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 BOOK = "从零学机器学习.html"
-SOURCE = "dl-posttraining-handbook-source.zip"
+SOURCE = "machine-learning-from-scratch-source.zip"
 LABS = "pytorch-labs.zip"
 READER = "handbook-markdown.zip"
 SITE = "handbook-site.zip"
@@ -61,13 +61,13 @@ def main():
         for archive in (source, labs, book):
             check(archive)
         for key in source.namelist():
-            assert key.startswith("dl-posttraining-handbook/")
+            assert key.startswith("machine-learning-from-scratch/")
             path = key.split("/", 1)[1]
             assert source.read(key) == contents(ROOT / path), "Rebuild source ZIP: " + key
         for key in labs.namelist():
             data = labs.read(key)
             path = "labs/README.md" if key == "README.md" else key
-            assert data == source.read("dl-posttraining-handbook/" + path), path
+            assert data == source.read("machine-learning-from-scratch/" + path), path
             assert data == book.read("handbook/practice/" + key), path
         for key in book.namelist():
             assert key.startswith("handbook/")
@@ -98,7 +98,9 @@ def main():
     for name in ("LICENSE", "LICENSE-DOCS"):
         assert site["site/" + name + ".txt"] == contents(ROOT / name)
     write_zip(OUT / SITE, site)
-    guide = f"""# 从零学机器学习 · {version} 审阅稿
+    guide = f"""# 从零学机器学习 · Machine Learning from Scratch
+
+{version} 审阅稿
 
 双击 [{BOOK}]({BOOK})。这一个文件可单独带走，离线阅读、搜索和判题都在浏览器里完成。若升级或移动文件，请先在“学习进度”中导出草稿和记录。
 

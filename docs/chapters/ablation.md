@@ -1,7 +1,7 @@
 # 9.2　全参微调与 LoRA 的差距从哪来
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-ablation)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#ablation)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#ablation/ide)
+[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-ablation)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#ablation)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#ablation/ide)
 
 建议先读　[9.1 算术推理项目](design.md)　·　[6.2 LoRA](lora.md)
 
@@ -29,7 +29,7 @@
 <!-- book:widget:checkpoints -->
 ![图 9.2-1　旧格式任务的验证困惑度](../images/figures/ablation-1.png)
 
-**图 9.2-1　旧格式任务的验证困惑度。** 看种子 314159 的前 200 步，旧格式困惑度已经大幅下降。新任务要求模型输出个位和进位，能续写旧格式的和并不保证新格式也会成功。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#ablation/pre)
+**图 9.2-1　旧格式任务的验证困惑度。** 看种子 314159 的前 200 步，旧格式困惑度已经大幅下降。新任务要求模型输出个位和进位，能续写旧格式的和并不保证新格式也会成功。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#ablation/pre)
 <!-- /book -->
 
 预训练见到一串普通等式，给定开头要预测后面每一个字符。模型既要猜有规律的等号和答案，也要猜尚未给定的操作数。验证时保留两份视角。一份仍用旧等式，另一份给新模板再问模型能否写出步骤。
@@ -80,7 +80,7 @@ P_{\rm train}=6\times46\,080=276\,480
 <!-- book:widget:tunechart -->
 ![图 9.2-2　同一起点的全参微调和低秩微调](../images/figures/ablation-2.png)
 
-**图 9.2-2　同一起点的全参微调和低秩微调。** 种子 314159 训练 200 步后，全参微调在 250 道验证题中答对 199 道，低秩分支答对 0 道。这是在指定配方下观察到的差距，后面还要分别检查学习率和新增符号。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#ablation/setup)
+**图 9.2-2　同一起点的全参微调和低秩微调。** 种子 314159 训练 200 步后，全参微调在 250 道验证题中答对 199 道，低秩分支答对 0 道。这是在指定配方下观察到的差距，后面还要分别检查学习率和新增符号。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#ablation/setup)
 <!-- /book -->
 
 切换「新模板交叉熵」和「验证全对率」。交叉熵是在正确前缀下对所有目标词打分，全对率则要模型自己连写八个字符。前者下降不保证后者立刻摆脱零。第一种子下，LoRA 末步的验证交叉熵为 1.999，全参仅 0.069。
@@ -118,7 +118,7 @@ P_{\rm train}=6\times46\,080=276\,480
 <!-- book:widget:diagnose -->
 ![图 9.2-3　学习率和字元增量的四组对照](../images/figures/ablation-3.png)
 
-**图 9.2-3　学习率和字元增量的四组对照。** 在同一套验证题上，种子 314159 的四组末步结果依次为 0、24、1、214 道。两项一起改的提升远大于分别改动后的提升之和。其他种子的结果见本节表格。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#ablation/hypotheses)
+**图 9.2-3　学习率和字元增量的四组对照。** 在同一套验证题上，种子 314159 的四组末步结果依次为 0、24、1、214 道。两项一起改的提升远大于分别改动后的提升之和。其他种子的结果见本节表格。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#ablation/hypotheses)
 <!-- /book -->
 
 | 条件 | 314159 | 271828 | 161803 | 验证全对率均值 |
@@ -245,7 +245,7 @@ def solve(correct, n):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#ablation/ide/ablation)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#ablation/ide/ablation)
 
 **第一组验证记录**
 

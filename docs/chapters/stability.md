@@ -1,7 +1,7 @@
 # 8.5　Dr. GRPO、DAPO 与训练稳定性
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-stability)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#stability)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#stability/ide)
+[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-stability)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#stability)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#stability/ide)
 
 建议先读　[8.4 GRPO 与可验证奖励](grpo.md)
 
@@ -57,7 +57,7 @@ L_{\rm fixed}=\frac1{NC}\sum_{i,t}\ell_{it}
 <!-- book:widget:groups -->
 ![图 8.5-1　回答长度如何改变每个词元的系数](../images/figures/stability-1.png)
 
-**图 8.5-1　回答长度如何改变每个词元的系数。** B、C、D 的组内优势相同，长度分别为 3、2、1。先对每条回答取平均时，D 的每个词元承担的系数绝对值是 B 的三倍。改成全批逐词平均，三者每个词元的系数就会相同。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#stability/length)
+**图 8.5-1　回答长度如何改变每个词元的系数。** B、C、D 的组内优势相同，长度分别为 3、2、1。先对每条回答取平均时，D 的每个词元承担的系数绝对值是 B 的三倍。改成全批逐词平均，三者每个词元的系数就会相同。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#stability/length)
 <!-- /book -->
 
 <a name="dr"></a>
@@ -228,7 +228,7 @@ def solve(sums, lens, cap):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#stability/ide/stability)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#stability/ide/stability)
 
 **平均方向相反**
 

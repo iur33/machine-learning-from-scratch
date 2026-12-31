@@ -1,7 +1,7 @@
 # 5.6　读懂模型配置与混合专家网络
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-moe)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#moe)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#moe/ide)
+[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-moe)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#moe)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#moe/ide)
 
 建议先读　[4.5 Transformer Block](block.md)
 
@@ -111,7 +111,7 @@ y_i=\sum_{e\in A_i}g_{ie}f_e(x_i).
 <!-- book:widget:moe -->
 ![图 5.6-1　两个入选专家的输出如何合并](../images/figures/moe-1.png)
 
-**图 5.6-1　两个入选专家的输出如何合并。** 路由器选中专家 0 和 1，归一化后的权重约为 25% 和 75%。它们的输出分别为 2 和 6，加权后得到 5。专家 2 的输出再大也没有参与这次求和。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#moe/route)
+**图 5.6-1　两个入选专家的输出如何合并。** 路由器选中专家 0 和 1，归一化后的权重约为 25% 和 75%。它们的输出分别为 2 和 6，加权后得到 5。专家 2 的输出再大也没有参与这次求和。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#moe/route)
 <!-- /book -->
 
 <a name="numbers"></a>
@@ -261,7 +261,7 @@ def solve(s, v, k):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#moe/ide/moe)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#moe/ide/moe)
 
 **两个专家**
 

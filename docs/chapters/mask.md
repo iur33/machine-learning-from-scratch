@@ -1,7 +1,7 @@
 # 4.3　因果掩码、填充与全空行
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-mask)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#mask)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#mask/ide)
+[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-mask)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#mask)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#mask/ide)
 
 建议先读　[4.2 多头注意力](heads.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:visibility -->
 ![图 4.3-1　左填充和因果约束共同决定允许矩阵](../images/figures/mask-1.png)
 
-**图 4.3-1　左填充和因果约束共同决定允许矩阵。** 沿“喜欢”所在行看，只能读“我”和“喜欢”。左侧填充列和右侧未来词都被挡住。最上面是填充查询，需单独处理整行不可读的情形。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#mask)
+**图 4.3-1　左填充和因果约束共同决定允许矩阵。** 沿“喜欢”所在行看，只能读“我”和“喜欢”。左侧填充列和右侧未来词都被挡住。最上面是填充查询，需单独处理整行不可读的情形。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#mask)
 <!-- /book -->
 
 <a name="why"></a>
@@ -268,7 +268,7 @@ def solve(valid):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#mask/ide/mask)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#mask/ide/mask)
 
 **左填充**
 

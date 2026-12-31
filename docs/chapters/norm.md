@@ -1,7 +1,7 @@
 # 2.5　初始化、BatchNorm、LayerNorm 与 RMSNorm
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-norm)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#norm)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#norm/ide)
+[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-norm)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#norm)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#norm/ide)
 
 建议先读　[2.2 反向传播与计算图](bp.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:norm -->
 ![图 2.5-1　批归一化选取的统计范围](../images/figures/norm-1.png)
 
-**图 2.5-1　批归一化选取的统计范围。** 选中第一份样本的第二个通道，参与统计的是 3、0、7、2。它们的均值为 3，所以当前值减均值后刚好为零。换成层归一化时，同一位置要看这一行的三个特征。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#norm)
+**图 2.5-1　批归一化选取的统计范围。** 选中第一份样本的第二个通道，参与统计的是 3、0、7、2。它们的均值为 3，所以当前值减均值后刚好为零。换成层归一化时，同一位置要看这一行的三个特征。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#norm)
 <!-- /book -->
 
 <a name="init"></a>
@@ -249,7 +249,7 @@ def solve(x, gain):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#norm/ide/norm)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#norm/ide/norm)
 
 **正值、非零均值**
 

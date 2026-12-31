@@ -1,7 +1,7 @@
 # 4.5　拼出完整的 Transformer Block
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-block)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#block)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#block/ide)
+[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-block)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#block)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#block/ide)
 
 建议先读　[4.2 多头注意力](heads.md)　·　[4.3 因果与填充掩码](mask.md)　·　[4.4 位置编码与 RoPE](rope.md)　·　[2.5 初始化与归一化](norm.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:residual -->
 ![图 4.5-1　归一化与两条残差路径的先后次序](../images/figures/block-1.png)
 
-**图 4.5-1　归一化与两条残差路径的先后次序。** 顺着绿色路径走，输入直接加到注意力输出上，中间结果再加到前馈层输出上。在图示的 Pre-Norm 结构里，两个子层各自先读归一化后的表示。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#block)
+**图 4.5-1　归一化与两条残差路径的先后次序。** 顺着绿色路径走，输入直接加到注意力输出上，中间结果再加到前馈层输出上。在图示的 Pre-Norm 结构里，两个子层各自先读归一化后的表示。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#block)
 <!-- /book -->
 
 <a name="contract"></a>
@@ -307,7 +307,7 @@ def solve(x, a, b):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#block/ide/block)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#block/ide/block)
 
 **正同向**
 

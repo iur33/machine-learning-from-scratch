@@ -1,7 +1,7 @@
 # 4.6　FlashAttention 与分块计算
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-flash)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#flash)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#flash/ide)
+[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-flash)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#flash)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#flash/ide)
 
 建议先读　[4.1 Self-Attention](attention.md)　·　[4.3 因果与填充掩码](mask.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:flash -->
 ![图 4.6-1　分块计算注意力时保留的三个量](../images/figures/flash-1.png)
 
-**图 4.6-1　分块计算注意力时保留的三个量。** 读完第一项，最大分数为 1000，分母为 1，分子为 2。读到 1001 时，旧分子、分母都要乘以 exp(−1)，才能和按新最大值计算的项相加。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#flash)
+**图 4.6-1　分块计算注意力时保留的三个量。** 读完第一项，最大分数为 1000，分母为 1，分子为 2。读到 1001 时，旧分子、分母都要乘以 exp(−1)，才能和按新最大值计算的项相加。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#flash)
 <!-- /book -->
 
 <a name="space"></a>
@@ -256,7 +256,7 @@ def solve(scores, values):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#flash/ide/flash)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#flash/ide/flash)
 
 **递增大分数**
 

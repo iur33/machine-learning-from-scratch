@@ -1,7 +1,7 @@
 # 5.5　拼装并预训练 MiniGPT
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-minigpt)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#minigpt)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#minigpt/ide)
+[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-minigpt)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#minigpt)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#minigpt/ide)
 
 建议先读　[4.5 Transformer Block](block.md)　·　[5.2 词嵌入与困惑度](gpt.md)　·　[5.4 KV Cache 与 GQA](cache.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:windows -->
 ![图 5.5-1　把同一段字符错开一位形成监督信号](../images/figures/minigpt-1.png)
 
-**图 5.5-1　把同一段字符错开一位形成监督信号。** 蓝色窗口的最后一个输入是加号，它的目标是原文右边的 3。把下排向左平移一格，就能看出训练中每个位置的预测任务。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#minigpt)
+**图 5.5-1　把同一段字符错开一位形成监督信号。** 蓝色窗口的最后一个输入是加号，它的目标是原文右边的 3。把下排向左平移一格，就能看出训练中每个位置的预测任务。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#minigpt)
 <!-- /book -->
 
 <a name="window"></a>
@@ -269,7 +269,7 @@ def solve(ids, t, stride):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#minigpt/ide/minigpt)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#minigpt/ide/minigpt)
 
 **连续窗口**
 

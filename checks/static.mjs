@@ -18,6 +18,7 @@ const downloads='dist/site/downloads/'
 const old='dist/深度学习与大模型后训练.html'
 if(fs.existsSync(old))assert(read(old)===file,'Existing offline bookmark has stale content')
 assert(file.includes('<title>从零学机器学习</title>'))
+assert(file.includes('Machine Learning from Scratch')&&read('dist/site/index.html').includes('Machine Learning from Scratch'))
 assert(read(downloads+'handbook-offline.html')===file,'Different offline download')
 assert(fs.readFileSync(downloads+'pytorch-labs.zip').equals(zipped),'Different lab download')
 const offline=unzipSync(fs.readFileSync(downloads+'handbook-offline.zip'))

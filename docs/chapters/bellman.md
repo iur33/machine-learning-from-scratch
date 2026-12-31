@@ -1,7 +1,7 @@
 # 7.2　价值函数、Bellman 方程与动态规划
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-bellman)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#bellman)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#bellman/ide)
+[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-bellman)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#bellman)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#bellman/ide)
 
 建议先读　[7.1 MDP 与折扣回报](mdp.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:bellman -->
 ![图 7.2-1　先比较两个动作，再按策略求平均](../images/figures/bellman-1.png)
 
-**图 7.2-1　先比较两个动作，再按策略求平均。** 交卷的价值为 1，检查的价值为 1.3。若总选更好的动作，起点价值为 1.3。若只以 0.6 的概率检查，则起点价值为 0.4 × 1 + 0.6 × 1.3 = 1.18。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#bellman)
+**图 7.2-1　先比较两个动作，再按策略求平均。** 交卷的价值为 1，检查的价值为 1.3。若总选更好的动作，起点价值为 1.3。若只以 0.6 的概率检查，则起点价值为 0.4 × 1 + 0.6 × 1.3 = 1.18。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#bellman)
 <!-- /book -->
 
 <a name="values"></a>
@@ -276,7 +276,7 @@ def solve(p, r, pi, v, gamma):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#bellman/ide/bellman)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#bellman/ide/bellman)
 
 **两次期望**
 

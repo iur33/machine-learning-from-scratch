@@ -1,7 +1,7 @@
 # 7.4　策略梯度与 REINFORCE
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-pg)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#pg)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#pg/ide)
+[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-pg)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#pg)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#pg/ide)
 
 建议先读　[7.1 MDP 与折扣回报](mdp.md)　·　[1.3 Softmax 与交叉熵](softmax.md)
 
@@ -43,7 +43,7 @@ $`J`$ 是从起点出发的期望回报，目标是增大它。对 $`z`$ 求导�
 <!-- book:widget:bandit -->
 ![图 7.4-1　减去状态基线后的两种单次估计](../images/figures/pg-1.png)
 
-**图 7.4-1　减去状态基线后的两种单次估计。** 抽到交卷得到 0.108，抽到检查得到 0.048。分别乘以动作概率再相加，得到期望梯度 0.072。把基线改成另一个与动作无关的常数，两项会变，期望保持不变。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#pg/exact)
+**图 7.4-1　减去状态基线后的两种单次估计。** 抽到交卷得到 0.108，抽到检查得到 0.048。分别乘以动作概率再相加，得到期望梯度 0.072。把基线改成另一个与动作无关的常数，两项会变，期望保持不变。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#pg/exact)
 <!-- /book -->
 
 图中已经把检查后的随机结果取了期望，所以「单次估计」仅保留抽动作的随机性。横着改变基线，观察平均值和方差。实际 REINFORCE 还会抽到不同的最终分数，因此多一层波动。
@@ -284,7 +284,7 @@ def solve(p, returns, baseline, gamma):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#pg/ide/pg)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#pg/ide/pg)
 
 **时间折扣**
 

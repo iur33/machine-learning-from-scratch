@@ -1,7 +1,7 @@
 # 4.4　从正弦位置编码到 RoPE
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-rope)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#rope)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#rope/ide)
+[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-rope)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#rope)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#rope/ide)
 
 建议先读　[4.1 Self-Attention](attention.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:rope -->
 ![图 4.4-1　不同位置旋转后的查询与键](../images/figures/rope-1.png)
 
-**图 4.4-1　不同位置旋转后的查询与键。** 查询从 (1, 0) 旋转两次，键从 (0, 1) 旋转一次，每次 90°，两者都到达 (−1, 0)。再把两个位置同时加一，旋转后的内积仍为 1。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#rope)
+**图 4.4-1　不同位置旋转后的查询与键。** 查询从 (1, 0) 旋转两次，键从 (0, 1) 旋转一次，每次 90°，两者都到达 (−1, 0)。再把两个位置同时加一，旋转后的内积仍为 1。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#rope)
 <!-- /book -->
 
 <a name="order"></a>
@@ -277,7 +277,7 @@ def solve(x, m, degree):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#rope/ide/rope)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#rope/ide/rope)
 
 **直角**
 

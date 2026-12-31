@@ -1,7 +1,7 @@
 # 8.2　从成对偏好到奖励模型与 RLHF
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-rlhf)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#rlhf)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#rlhf/ide)
+[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-rlhf)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#rlhf)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#rlhf/ide)
 
 建议先读　[6.1 SFT 与多轮标签](sft.md)　·　[8.1 从 TRPO 到 PPO](ppo.md)
 
@@ -143,7 +143,7 @@ def pair_loss(chosen, rejected):
 <!-- book:widget:actors -->
 ![图 8.2-1　带价值模型的 RLHF 采样阶段](../images/figures/rlhf-1.png)
 
-**图 8.2-1　带价值模型的 RLHF 采样阶段。** 采样时记录旧策略给出的动作概率和当时的价值估计。参考策略用于度量偏离，奖励模型用于评价回答。区分这四种角色有助于判断更新阶段哪些量必须固定。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#rlhf/actors)
+**图 8.2-1　带价值模型的 RLHF 采样阶段。** 采样时记录旧策略给出的动作概率和当时的价值估计。参考策略用于度量偏离，奖励模型用于评价回答。区分这四种角色有助于判断更新阶段哪些量必须固定。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#rlhf/actors)
 <!-- /book -->
 
 四个角色的区别在**输入、输出、更新时间**。奖励模型通常先在比较数据上训练，此时它的参数会更新。进入下游的策略更新阶段，本例把这份打分规则冻结。价值模型则要追踪当前策略能获得的未来回报，需要持续学习。
@@ -249,7 +249,7 @@ def solve(good, bad):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#rlhf/ide/rlhf)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#rlhf/ide/rlhf)
 
 **两个回答同分**
 

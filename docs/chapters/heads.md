@@ -1,7 +1,7 @@
 # 4.2　多头注意力与张量拆分
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-heads)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#heads)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#heads/ide)
+[全书目录](../../README.md#contents)　·　[第 4 章　构建 Transformer](../../README.md#chapter-4)　·　[代码](#code-heads)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#heads)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#heads/ide)
 
 建议先读　[4.1 Self-Attention](attention.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:split -->
 ![图 4.2-1　两个词的特征如何分配给两个注意力头](../images/figures/heads-1.png)
 
-**图 4.2-1　两个词的特征如何分配给两个注意力头。** 编号 5 是第二个词的第一个特征，拆头后仍属于第二个词，落在第 0 个头。追踪这个数，可以检查换轴时有没有把词的位置当成头的编号。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#heads)
+**图 4.2-1　两个词的特征如何分配给两个注意力头。** 编号 5 是第二个词的第一个特征，拆头后仍属于第二个词，落在第 0 个头。追踪这个数，可以检查换轴时有没有把词的位置当成头的编号。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#heads)
 <!-- /book -->
 
 <a name="why"></a>
@@ -284,7 +284,7 @@ def solve(x, h):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#heads/ide/heads)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#heads/ide/heads)
 
 **两头各两维**
 

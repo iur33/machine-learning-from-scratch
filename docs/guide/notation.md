@@ -1,7 +1,7 @@
 # 符号、维度与常用运算
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[从第一节开始](../chapters/axes.md)　·　[打开互动版](https://iur33.github.io/dl-posttraining-handbook/#notation)　·　[练习包说明](../../labs/README.md)
+[全书目录](../../README.md#contents)　·　[从第一节开始](../chapters/axes.md)　·　[打开互动版](https://iur33.github.io/machine-learning-from-scratch/#notation)　·　[练习包说明](../../labs/README.md)
 
 <details>
 <summary>本页目录</summary>
@@ -93,5 +93,5 @@ $`P(Y=i\mid x)`$ 读作给定输入 $`x`$ 后随机类别 $`Y`$ 取 $`i`$ 的概
 <!-- book:footer -->
 ---
 
-[全书目录](../../README.md#contents)　·　[学习指南](index.md)　·　[环境与练习](setup.md)　·　[1.1 矩阵、转置与广播](../chapters/axes.md) →　·　[下载离线版](https://iur33.github.io/dl-posttraining-handbook/downloads/handbook-offline.zip)　·　[提交反馈](https://github.com/iur33/dl-posttraining-handbook/issues/new?template=reading.yml)
+[全书目录](../../README.md#contents)　·　[学习指南](index.md)　·　[环境与练习](setup.md)　·　[1.1 矩阵、转置与广播](../chapters/axes.md) →　·　[下载离线版](https://iur33.github.io/machine-learning-from-scratch/downloads/handbook-offline.zip)　·　[提交反馈](https://github.com/iur33/machine-learning-from-scratch/issues/new?template=reading.yml)
 <!-- /book -->

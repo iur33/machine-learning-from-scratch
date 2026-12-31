@@ -1,7 +1,7 @@
 # 从零学机器学习
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[从第一节开始](../chapters/axes.md)　·　[打开互动版](https://iur33.github.io/dl-posttraining-handbook/#guide)　·　[练习包说明](../../labs/README.md)
+[全书目录](../../README.md#contents)　·　[从第一节开始](../chapters/axes.md)　·　[打开互动版](https://iur33.github.io/machine-learning-from-scratch/#guide)　·　[练习包说明](../../labs/README.md)
 
 <details>
 <summary>本页目录</summary>
@@ -124,5 +124,5 @@
 <!-- book:footer -->
 ---
 
-[全书目录](../../README.md#contents)　·　[符号与维度](notation.md)　·　[环境与练习](setup.md)　·　[1.1 矩阵、转置与广播](../chapters/axes.md) →　·　[下载离线版](https://iur33.github.io/dl-posttraining-handbook/downloads/handbook-offline.zip)　·　[提交反馈](https://github.com/iur33/dl-posttraining-handbook/issues/new?template=reading.yml)
+[全书目录](../../README.md#contents)　·　[符号与维度](notation.md)　·　[环境与练习](setup.md)　·　[1.1 矩阵、转置与广播](../chapters/axes.md) →　·　[下载离线版](https://iur33.github.io/machine-learning-from-scratch/downloads/handbook-offline.zip)　·　[提交反馈](https://github.com/iur33/machine-learning-from-scratch/issues/new?template=reading.yml)
 <!-- /book -->

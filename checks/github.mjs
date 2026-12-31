@@ -6,7 +6,7 @@ import katex from 'katex'
 import MarkdownIt from 'markdown-it'
 import {catalog,guidePages,index} from '../src/catalog.js'
 import {exercises} from '../src/exercises.js'
-import {pageRoot,readChapter} from '../scripts/chapters.mjs'
+import {pageRoot,repository,readChapter} from '../scripts/chapters.mjs'
 import {syncGitHub} from '../scripts/github.mjs'
 
 syncGitHub()
@@ -14,8 +14,16 @@ const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n')
 const pages=[...catalog,...guidePages]
 const stripBlocks=md=>md.replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm,'')
 const root=read('README.md')
+const project=JSON.parse(read('package.json'))
+assert.equal(repository,'https://github.com/iur33/'+project.name)
+assert.equal(pageRoot,'https://iur33.github.io/'+project.name+'/')
+assert.equal(project.homepage,pageRoot)
+assert.equal(project.repository,'github:iur33/'+project.name)
+assert(read('.github/workflows/checks.yml').includes('HANDBOOK_BASE: /'+project.name+'/'))
+assert(read('src/Book.vue').includes(repository))
+assert(read('pyproject.toml').includes(pageRoot))
 const title=root.match(/<img src="docs\/images\/cover\.svg"[^>]+alt="([^"]+)"/)?.[1]
-assert.equal(title,'从零学机器学习','Check the cover title and its alternative text')
+assert.equal(title,'从零学机器学习 · Machine Learning from Scratch','Check the cover title and its alternative text')
 const opening=root.split('<a name="contents">')[0]
 assert.equal((opening.match(/<img\b|!\[/g)||[]).length,1,'Keep only the cover above the table of contents')
 assert(!/<(?:button|a)\b[^>]*>\s*<img\b|shields\.io/i.test(opening),'No badge links on the cover')
@@ -26,6 +34,7 @@ for(const name of ['cover','cover-compact']){
   const file='docs/images/'+name+'.svg'
   const svg=read(file)
   assert(root.includes('"'+file+'"')&&svg.includes('<title id="title">'+title+'</title>'),file)
+  for(const label of title.split(' · '))assert(svg.includes('>'+label+'</text>'),file+' visible title '+label)
   assert(!/<script|<foreignObject|\b(?:on\w+|href)=/i.test(svg),file+' must stand alone')
 }
 const contents=[...root.matchAll(/^\| \[(\d+\.\d+)　[^\]]+\]\((docs\/chapters\/[\w-]+\.md)\) \| .+? \| \[[^\]]+\]\(([^)]+)\) \|$/gm)]

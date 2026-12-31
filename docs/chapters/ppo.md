@@ -1,7 +1,7 @@
 # 8.1　从 TRPO 到 PPO：为什么要取较小值
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-ppo)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#ppo)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#ppo/ide)
+[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-ppo)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#ppo)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#ppo/ide)
 
 建议先读　[7.5 Actor-Critic 与 GAE](gae.md)　·　[1.4 熵、KL 与知识蒸馏](kl.md)
 
@@ -24,7 +24,7 @@
 <!-- book:widget:clip -->
 ![图 8.1-1　同一概率比下正、负优势的两种斜率](../images/figures/ppo-1.png)
 
-**图 8.1-1　同一概率比下正、负优势的两种斜率。** 概率比取 1.5，超过上界 1.2。正优势对应的收益已经变平，负优势对应的收益仍在下降。判断梯度是否为零，还要看优势的符号。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#ppo)
+**图 8.1-1　同一概率比下正、负优势的两种斜率。** 概率比取 1.5，超过上界 1.2。正优势对应的收益已经变平，负优势对应的收益仍在下降。判断梯度是否为零，还要看优势的符号。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#ppo)
 <!-- /book -->
 
 <a name="why"></a>
@@ -268,7 +268,7 @@ def solve(ratio, adv, eps):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#ppo/ide/ppo)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#ppo/ide/ppo)
 
 **同一比值，两种符号**
 

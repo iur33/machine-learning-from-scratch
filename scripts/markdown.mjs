@@ -30,7 +30,7 @@ const internal=(id,section,sub)=>{
   return posix.basename(name(id))+(section?'#'+section:'')
 }
 const linkFor=(id,prefix='')=>'['+(index[id].no==='00'?'':index[id].no+'　')+index[id].short+']('+prefix+posix.basename(name(id))+')'
-let toc='# 从零学机器学习\n\n**Markdown 阅读版 · 审阅稿**　'+
+let toc='# 从零学机器学习\n\nMachine Learning from Scratch\n\n**Markdown 阅读版 · 审阅稿**　'+
   '从 [1.1 矩阵、转置与广播]('+name('axes')+') 开始，按目录读到 9.5。先手算，再独立写代码核对。\n\n'+
   '正文、公式、图、代码、练习与测试随包提供。交互图在这里展示初始状态，文中的滑动、切换、导出和即时判题操作可在配套单文件 HTML 里使用。请使用支持数学公式的 Markdown 阅读器，或在 GitHub 上浏览。遵循[练习说明](practice/README.md)在自己的环境中做张量练习。\n\n'+
   guidePages.map(t=>linkFor(t.id,'chapters/')).join(' · ')+' · [全部来源](SOURCES.md)\n'
@@ -44,7 +44,7 @@ put('README.md',toc)
 for(const path of ['COPYING.md','LICENSE','LICENSE-DOCS'])put(path,readFileSync(path))
 put('THIRD_PARTY_NOTICES.md',read('THIRD_PARTY_NOTICES.md').replace('](projects/','](practice/projects/'))
 put('VERIFICATION.md','> 这是随书完整源码的验证记录。这里的模块和项目均在 `practice/` 内。构建脚本和浏览器测试请使用源码包。\n\n'+
-   read('VERIFICATION.md').replace('](README.md#contents)','](README.md)').replace('](CONTRIBUTING.md)','](https://github.com/iur33/dl-posttraining-handbook/blob/main/CONTRIBUTING.md)')
+   read('VERIFICATION.md').replace('](README.md#contents)','](README.md)').replace('](CONTRIBUTING.md)','](https://github.com/iur33/machine-learning-from-scratch/blob/main/CONTRIBUTING.md)')
      .replace(/\]\(docs\/chapters\/([a-z]+)\.md\)/g,(_,id)=>']('+name(id)+')').replace(/\]\((labs|projects)\//g,(_,dir)=>'](practice/'+dir+'/'))
 put('SOURCES.md',read('SOURCES.md').replace(/\]\((docs\/(?:chapters|guide)\/[^)]+)\)/g,(_,file)=>']('+name(pages.find(c=>c.file===file).id)+')'))
 for(const [rel,data] of Object.entries(unzipSync(readFileSync('dist/pytorch-labs.zip'))))put('practice/'+rel,data)

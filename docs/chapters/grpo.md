@@ -1,7 +1,7 @@
 # 8.4　GRPO 与可验证奖励
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-grpo)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#grpo)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#grpo/ide)
+[全书目录](../../README.md#contents)　·　[第 8 章　后训练与对齐](../../README.md#chapter-8)　·　[代码](#code-grpo)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#grpo)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#grpo/ide)
 
 建议先读　[8.1 从 TRPO 到 PPO](ppo.md)　·　[8.2 奖励模型与 RLHF](rlhf.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:groups -->
 ![图 8.4-1　组内标准化与不同回答长度](../images/figures/grpo-1.png)
 
-**图 8.4-1　组内标准化与不同回答长度。** 四条回答中只有 A 得 1 分。按图中的总体标准差归一化，A 的优势约为 1.732，其余三条约为 −0.577。逐回答平均时，较长的 B 分到每个词元的系数绝对值更小。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#grpo)
+**图 8.4-1　组内标准化与不同回答长度。** 四条回答中只有 A 得 1 分。按图中的总体标准差归一化，A 的优势约为 1.732，其余三条约为 −0.577。逐回答平均时，较长的 B 分到每个词元的系数绝对值更小。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#grpo)
 <!-- /book -->
 
 <a name="group"></a>
@@ -258,7 +258,7 @@ def solve(rewards):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#grpo/ide/grpo)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#grpo/ide/grpo)
 
 **两题独立处理**
 

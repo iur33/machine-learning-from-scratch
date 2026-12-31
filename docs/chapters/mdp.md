@@ -1,7 +1,7 @@
 # 7.1　MDP、轨迹与折扣回报
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-mdp)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#mdp)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#mdp/ide)
+[全书目录](../../README.md#contents)　·　[第 7 章　强化学习基础](../../README.md#chapter-7)　·　[代码](#code-mdp)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#mdp)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#mdp/ide)
 
 建议先读　[1.2 概率、似然与 MAP](prob.md)
 
@@ -24,7 +24,7 @@
 <!-- book:widget:route -->
 ![图 7.1-1　选择检查且通过的路径](../images/figures/mdp-1.png)
 
-**图 7.1-1　选择检查且通过的路径。** 先以 0.6 的概率选择检查，再以 0.75 的概率通过，所以这条路径的概率是 0.45。回报为 −0.5 + 0.9 × 3 = 2.2。考虑所有路径后，当前策略的期望回报为 1.18。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#mdp)
+**图 7.1-1　选择检查且通过的路径。** 先以 0.6 的概率选择检查，再以 0.75 的概率通过，所以这条路径的概率是 0.45。回报为 −0.5 + 0.9 × 3 = 2.2。考虑所有路径后，当前策略的期望回报为 1.18。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#mdp)
 <!-- /book -->
 
 <a name="step"></a>
@@ -241,7 +241,7 @@ def solve(r, done, gamma):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#mdp/ide/mdp)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#mdp/ide/mdp)
 
 **两段回合**
 

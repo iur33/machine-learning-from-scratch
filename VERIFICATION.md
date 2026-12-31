@@ -1,6 +1,6 @@
 # 验证记录
 
-检查日期为 2026 年 12 月 31 日。下文分别记录 GitHub 直读版和 v0.9.0-rc 首发时的检查。每次提交的结果见 [GitHub Actions](https://github.com/iur33/dl-posttraining-handbook/actions/workflows/checks.yml)。本书使用 AI 辅助写作和编程，尚待独立同行审校和读者盲测。
+检查日期为 2026 年 12 月 31 日。下文分别记录 GitHub 直读版和 v0.9.0-rc 首发时的检查。每次提交的结果见 [GitHub Actions](https://github.com/iur33/machine-learning-from-scratch/actions/workflows/checks.yml)。本书使用 AI 辅助写作和编程，尚待独立同行审校和读者盲测。
 
 ## GitHub 直读版
 

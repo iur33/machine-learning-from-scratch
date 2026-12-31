@@ -1,7 +1,7 @@
 # 2.3　从梯度下降到 AdamW
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-adam)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#adam)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#adam/ide)
+[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-adam)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#adam)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#adam/ide)
 
 建议先读　[2.2 反向传播与计算图](bp.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:canyon -->
 ![图 2.3-1　等高线上三种参数更新轨迹](../images/figures/adam-1.png)
 
-**图 2.3-1　等高线上三种参数更新轨迹。** 椭圆在纵向更窄，同样的位移会让目标值变化得更快。观察蓝线在谷底两侧来回跨越的幅度，再看动量怎样改变换向的时机。终点只对应这组步长和七次更新。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#adam)
+**图 2.3-1　等高线上三种参数更新轨迹。** 椭圆在纵向更窄，同样的位移会让目标值变化得更快。观察蓝线在谷底两侧来回跨越的幅度，再看动量怎样改变换向的时机。终点只对应这组步长和七次更新。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#adam)
 <!-- /book -->
 
 <a name="sgd"></a>
@@ -265,7 +265,7 @@ def solve(w, g, m, v, t):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#adam/ide/adam)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#adam/ide/adam)
 
 **第一步偏差修正**
 

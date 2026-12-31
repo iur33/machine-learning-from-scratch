@@ -1,7 +1,7 @@
 # 5.2　词嵌入、自回归建模与困惑度
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-gpt)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#gpt)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#gpt/ide)
+[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-gpt)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#gpt)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#gpt/ide)
 
 建议先读　[5.1 BPE 与对话模板](tokenizer.md)　·　[1.3 Softmax 与交叉熵](softmax.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:embedding -->
 ![图 5.2-1　重复词元读取同一行嵌入表](../images/figures/gpt-1.png)
 
-**图 5.2-1　重复词元读取同一行嵌入表。** “猫”在第一个和第三个位置出现，两次都读编号 2 对应的向量 (2, 3)。反传到这张表时，两个位置对同一行的梯度要相加。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#gpt)
+**图 5.2-1　重复词元读取同一行嵌入表。** “猫”在第一个和第三个位置出现，两次都读编号 2 对应的向量 (2, 3)。反传到这张表时，两个位置对同一行的梯度要相加。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#gpt)
 <!-- /book -->
 
 <a name="lookup"></a>
@@ -272,7 +272,7 @@ def solve(ids, g, vocab):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#gpt/ide/gpt)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#gpt/ide/gpt)
 
 **重复词**
 

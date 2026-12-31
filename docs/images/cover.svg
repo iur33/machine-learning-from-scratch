@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 352" width="1440" height="352" role="img" aria-labelledby="title description">
-  <title id="title">从零学机器学习</title>
+  <title id="title">从零学机器学习 · Machine Learning from Scratch</title>
   <desc id="description">机器学习、深度学习与强化学习。等高线表示损失水平，橙色折线示意参数经过多次更新，逐步靠近低点。</desc>
   <defs>
     <linearGradient id="paper" x2="100%" y2="28%">
@@ -69,9 +69,10 @@
       <g fill="#ffc370" stroke="#0b1831" stroke-width="2.6"><circle cx="1370" cy="88" r="7.5"/><circle cx="1282" cy="101" r="7.5"/><circle cx="1266" cy="172" r="7.5"/><circle cx="1209" cy="161" r="6.5"/><circle cx="1178" cy="202" r="6.5"/><circle cx="1151" cy="187" r="6.5"/><circle cx="1122" cy="209" r="9"/></g>
     </g>
     <g font-family="system-ui,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
-    <path d="M75 100h47" stroke="#ffc370" stroke-width="5"/>
-    <text x="146" y="108" font-size="27" xml:space="preserve" font-weight="600" letter-spacing="1.6" fill="#a9c4e8">机器学习  ML    /    深度学习  DL    /    强化学习  RL</text>
-    <text x="69" y="238" font-size="97" font-weight="700" letter-spacing="2" fill="#f6f9ff">从零学机器学习</text>
+    <path d="M75 74h47" stroke="#ffc370" stroke-width="5"/>
+    <text x="146" y="82" font-size="27" xml:space="preserve" font-weight="600" letter-spacing="1.6" fill="#a9c4e8">机器学习  ML    /    深度学习  DL    /    强化学习  RL</text>
+    <text x="69" y="208" font-size="97" font-weight="700" letter-spacing="2" fill="#f6f9ff">从零学机器学习</text>
+    <text x="75" y="281" font-size="38" letter-spacing="1.5" font-weight="500" fill="#b4d8ef" xml:lang="en">Machine Learning from Scratch</text>
     </g>
   </g>
 </svg>

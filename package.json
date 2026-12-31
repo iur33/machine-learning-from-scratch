@@ -1,9 +1,10 @@
 {
-  "name": "dl-posttraining-handbook",
+  "name": "machine-learning-from-scratch",
+  "description": "Machine Learning from Scratch · 从零学机器学习",
   "version": "0.9.0-rc",
   "license": "MIT",
-  "homepage": "https://iur33.github.io/dl-posttraining-handbook/",
-  "repository": "github:iur33/dl-posttraining-handbook",
+  "homepage": "https://iur33.github.io/machine-learning-from-scratch/",
+  "repository": "github:iur33/machine-learning-from-scratch",
   "private": true,
   "type": "module",
   "engines": {

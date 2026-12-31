@@ -5,8 +5,8 @@ import {readFileSync} from 'node:fs'
 import {posix} from 'node:path'
 import {catalog,guidePages,index} from '../src/catalog.js'
 
-export const pageRoot='https://iur33.github.io/dl-posttraining-handbook/'
-export const repository='https://github.com/iur33/dl-posttraining-handbook'
+export const pageRoot='https://iur33.github.io/machine-learning-from-scratch/'
+export const repository='https://github.com/iur33/machine-learning-from-scratch'
 const byFile=new Map([...catalog,...guidePages].map(c=>[c.file,c]))
 export function relative(from,to){
   return posix.relative(posix.dirname(from),to)

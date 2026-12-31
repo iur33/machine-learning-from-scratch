@@ -1,7 +1,7 @@
 # 1.5　分类评估、阈值与数据泄漏
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-metric)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#metric)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#metric/ide)
+[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-metric)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#metric)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#metric/ide)
 
 建议先读　[1.2 概率、似然与 MAP](prob.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:roc -->
 ![图 1.5-1　分类阈值、混淆矩阵与 ROC 曲线](../images/figures/metric-1.png)
 
-**图 1.5-1　分类阈值、混淆矩阵与 ROC 曲线。** 阈值取 0.5，四种判定各有一例，精确率、召回率和 F1 都是 0.5。右图的一个点对应一个阈值，AUC 0.75 描述整条曲线下的面积。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#metric)
+**图 1.5-1　分类阈值、混淆矩阵与 ROC 曲线。** 阈值取 0.5，四种判定各有一例，精确率、召回率和 F1 都是 0.5。右图的一个点对应一个阈值，AUC 0.75 描述整条曲线下的面积。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#metric)
 <!-- /book -->
 
 <a name="matrix"></a>
@@ -260,7 +260,7 @@ def solve(y, scores, t):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#metric/ide/metric)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#metric/ide/metric)
 
 **边界召回**
 

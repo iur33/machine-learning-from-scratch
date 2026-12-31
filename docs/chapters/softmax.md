@@ -1,7 +1,7 @@
 # 1.3　Softmax 与多分类交叉熵
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-softmax)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#softmax)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#softmax/ide)
+[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-softmax)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#softmax)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#softmax/ide)
 
 建议先读　[1.2 概率、似然与 MAP](prob.md)　·　[1.1 矩阵、转置与广播](axes.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:softmax -->
 ![图 1.3-1　三分类的概率、目标和梯度](../images/figures/softmax-1.png)
 
-**图 1.3-1　三分类的概率、目标和梯度。** 真实类别是 1，模型给它的概率只有 0.25。取温度 1、不做标签平滑时，这一类的分数梯度是 0.25 − 1 = −0.75，另两项相加恰好抵消它。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#softmax)
+**图 1.3-1　三分类的概率、目标和梯度。** 真实类别是 1，模型给它的概率只有 0.25。取温度 1、不做标签平滑时，这一类的分数梯度是 0.25 − 1 = −0.75，另两项相加恰好抵消它。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#softmax)
 <!-- /book -->
 
 <a name="scores"></a>
@@ -299,7 +299,7 @@ def solve(z, t):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#softmax/ide/softmax)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#softmax/ide/softmax)
 
 **均匀三类**
 

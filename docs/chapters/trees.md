@@ -1,7 +1,7 @@
 # 1.6　从一个切点到随机森林与 GBDT
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-trees)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#trees)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#trees/ide)
+[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-trees)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#trees)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#trees/ide)
 
 建议先读　[1.5 分类评估与数据泄漏](metric.md)
 
@@ -26,7 +26,7 @@
 <!-- book:widget:tree -->
 ![图 1.6-1　在相邻样本之间选择切分点](../images/figures/trees-1.png)
 
-**图 1.6-1　在相邻样本之间选择切分点。** 在 2.5 处切分后，左边两个标签全为 0，右边三个标签中有两个 1。按两边的样本数加权，基尼不纯度从 0.48 降到约 0.267。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#trees)
+**图 1.6-1　在相邻样本之间选择切分点。** 在 2.5 处切分后，左边两个标签全为 0，右边三个标签中有两个 1。按两边的样本数加权，基尼不纯度从 0.48 降到约 0.267。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#trees)
 <!-- /book -->
 
 <a name="leaf"></a>
@@ -249,7 +249,7 @@ def solve(x, y, c):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#trees/ide/trees)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#trees/ide/trees)
 
 **纯叶**
 

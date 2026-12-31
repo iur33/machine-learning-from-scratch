@@ -1,7 +1,7 @@
 # 1.4　熵、KL 散度与知识蒸馏
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-kl)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#kl)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#kl/ide)
+[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-kl)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#kl)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#kl/ide)
 
 建议先读　[1.3 Softmax 与交叉熵](softmax.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:divergence -->
 ![图 1.4-1　交换两份分布后的 KL 散度](../images/figures/kl-1.png)
 
-**图 1.4-1　交换两份分布后的 KL 散度。** 第二类在 P 中占 10%，在 Q 中只占 1%。以 P 为权重时，低估这一类的代价很高。交换方向，KL 从约 0.1445 变成 0.0713。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#kl)
+**图 1.4-1　交换两份分布后的 KL 散度。** 第二类在 P 中占 10%，在 Q 中只占 1%。以 P 为权重时，低估这一类的代价很高。交换方向，KL 从约 0.1445 变成 0.0713。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#kl)
 <!-- /book -->
 
 <a name="surprise"></a>
@@ -250,7 +250,7 @@ def solve(p, q):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#kl/ide/kl)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#kl/ide/kl)
 
 **小概率低估**
 

@@ -1,7 +1,7 @@
 # 2.2　反向传播与计算图
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-bp)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#bp)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#bp/ide)
+[全书目录](../../README.md#contents)　·　[第 2 章　神经网络与训练](../../README.md#chapter-2)　·　[代码](#code-bp)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#bp)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#bp/ide)
 
 建议先读　[2.1 MLP 与激活函数](activations.md)　·　[1.3 Softmax 与交叉熵](softmax.md)
 
@@ -27,7 +27,7 @@
 <!-- book:widget:graph -->
 ![图 2.2-1　一个输入分到两条路径](../images/figures/bp-1.png)
 
-**图 2.2-1　一个输入分到两条路径。** 输入为 2 时，两条支路分别输出 2 和 1，加权后得到 7。若把输入增大一点，上路按 2 倍增加，下路按 3 倍减少，合起来的局部斜率是 −1。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#bp)
+**图 2.2-1　一个输入分到两条路径。** 输入为 2 时，两条支路分别输出 2 和 1，加权后得到 7。若把输入增大一点，上路按 2 倍增加，下路按 3 倍减少，合起来的局部斜率是 −1。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#bp)
 <!-- /book -->
 
 <a name="fork"></a>
@@ -369,7 +369,7 @@ def solve(x, w, b, v, y):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#bp/ide/bp)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#bp/ide/bp)
 
 **两支汇合**
 

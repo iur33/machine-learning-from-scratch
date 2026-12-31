@@ -1,7 +1,7 @@
 # 5.3　温度、Top-k、Top-p 与束搜索
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-decode)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#decode)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#decode/ide)
+[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-decode)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#decode)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#decode/ide)
 
 建议先读　[5.2 词嵌入与困惑度](gpt.md)
 
@@ -25,7 +25,7 @@
 <!-- book:widget:decode -->
 ![图 5.3-1　Top-k 与 Top-p 筛选后的候选范围](../images/figures/decode-1.png)
 
-**图 5.3-1　Top-k 与 Top-p 筛选后的候选范围。** 前两个候选的累计概率为 0.8，还没达到 0.85。按图中的并列顺序保留第三项后，累计概率变成 0.9。重新归一化后，第一项的概率从 60% 提高到约 66.7%。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#decode)
+**图 5.3-1　Top-k 与 Top-p 筛选后的候选范围。** 前两个候选的累计概率为 0.8，还没达到 0.85。按图中的并列顺序保留第三项后，累计概率变成 0.9。重新归一化后，第一项的概率从 60% 提高到约 66.7%。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#decode)
 <!-- /book -->
 
 <a name="position"></a>
@@ -248,7 +248,7 @@ def solve(p, t):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#decode/ide/decode)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#decode/ide/decode)
 
 **跨过阈值**
 

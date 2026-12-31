@@ -1,7 +1,7 @@
 # 1.2　从一次观测推回模型参数
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-prob)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#prob)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#prob/ide)
+[全书目录](../../README.md#contents)　·　[第 1 章　数学与机器学习](../../README.md#chapter-1)　·　[代码](#code-prob)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#prob)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#prob/ide)
 
 建议先读　[1.1 矩阵、转置与广播](axes.md)
 
@@ -24,7 +24,7 @@
 <!-- book:widget:likelihood -->
 ![图 1.2-1　同一批投掷结果对应的两个最优点](../images/figures/prob-1.png)
 
-**图 1.2-1　同一批投掷结果对应的两个最优点。** 三次投掷出现两次正面，蓝线在 2/3 处最高。加入 Beta(2, 2) 先验后，绿线的峰值回到 0.6，更接近 0.5。两条曲线各自缩放过，只比较峰的位置。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#prob)
+**图 1.2-1　同一批投掷结果对应的两个最优点。** 三次投掷出现两次正面，蓝线在 2/3 处最高。加入 Beta(2, 2) 先验后，绿线的峰值回到 0.6，更接近 0.5。两条曲线各自缩放过，只比较峰的位置。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#prob)
 <!-- /book -->
 
 <a name="meaning"></a>
@@ -257,7 +257,7 @@ def solve(y):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#prob/ide/prob)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#prob/ide/prob)
 
 **两次成功**
 

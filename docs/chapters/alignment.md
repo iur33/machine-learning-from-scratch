@@ -1,7 +1,7 @@
 # 9.3　DPO 与 GRPO 的实测对照
 
 <!-- book:header -->
-[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-alignment)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#alignment)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#alignment/ide)
+[全书目录](../../README.md#contents)　·　[第 9 章　项目、诊断与面试](../../README.md#chapter-9)　·　[代码](#code-alignment)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/machine-learning-from-scratch/#alignment)　·　[网页判题](https://iur33.github.io/machine-learning-from-scratch/#alignment/ide)
 
 建议先读　[9.1 算术推理项目](design.md)　·　[8.3 DPO 与偏好数据](dpo.md)　·　[8.4 GRPO 与可验证奖励](grpo.md)
 
@@ -65,7 +65,7 @@ d_3&=573-543=30\\[0pt]
 <!-- book:widget:preferences -->
 ![图 9.3-1　DPO 的优选和拒选回答一起掉概率](../images/figures/alignment-1.png)
 
-**图 9.3-1　DPO 的优选和拒选回答一起掉概率。** 图中两条线记录对数概率。虚线下降得更多，因而两者的间隔可以扩大。读到第 120 步时，再对照同一种子的验证全对率 55.6%，两类指标描述的是不同问题。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#alignment/negative)
+**图 9.3-1　DPO 的优选和拒选回答一起掉概率。** 图中两条线记录对数概率。虚线下降得更多，因而两者的间隔可以扩大。读到第 120 步时，再对照同一种子的验证全对率 55.6%，两类指标描述的是不同问题。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#alignment/negative)
 <!-- /book -->
 
 选种子 314159，把步数从 0 拉到 120。优选的平均对数概率从 −0.5513 降到 −1.7143，拒选从 −6.7323 降到 −11.6919。优选下降 1.1630，拒选下降约 4.9596。因为间隔是线性组合，能用这四个平均值复核平均间隔。
@@ -115,7 +115,7 @@ d_3&=573-543=30\\[0pt]
 <!-- book:widget:sampling -->
 ![图 9.3-2　两种组大小下的奖励、KL、熵和生成长度](../images/figures/alignment-2.png)
 
-**图 9.3-2　两种组大小下的奖励、KL、熵和生成长度。** 固定每次更新的回答总数为 128。每题采 4 条可以覆盖 32 个问题，每题采 8 条只能覆盖 16 个。比较曲线时，必须同时考虑每题可比较的样本数和覆盖的问题数。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#alignment/group)
+**图 9.3-2　两种组大小下的奖励、KL、熵和生成长度。** 固定每次更新的回答总数为 128。每题采 4 条可以覆盖 32 个问题，每题采 8 条只能覆盖 16 个。比较曲线时，必须同时考虑每题可比较的样本数和覆盖的问题数。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#alignment/group)
 <!-- /book -->
 
 每个点表示刚结束的 10 轮的均值。训练奖励来自随机采样的部分分，验证全对率来自单独的贪心生成。切换指标能看到组内同分率和有效截平率。它们的分母分别是问题组数与有效生成词数。
@@ -133,7 +133,7 @@ d_3&=573-543=30\\[0pt]
 <!-- book:widget:results -->
 ![图 9.3-3　同一道加法题在六个训练分支下的输出](../images/figures/alignment-3.png)
 
-**图 9.3-3　同一道加法题在六个训练分支下的输出。** 题目是 16 加 41。全参微调输出的总和为 057，四样本组的 GRPO 分支却写成 047。这是同一训练种子下从对变错的 13 道之一。读总分时还要看另外 59 道从错变对的题。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#alignment/cases)
+**图 9.3-3　同一道加法题在六个训练分支下的输出。** 题目是 16 加 41。全参微调输出的总和为 057，四样本组的 GRPO 分支却写成 047。这是同一训练种子下从对变错的 13 道之一。读总分时还要看另外 59 道从错变对的题。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#alignment/cases)
 <!-- /book -->
 
 试着选第一个种子，对比 GRPO 每题四条。选「原本答对，后来答错」，搜索 `16+41`。SFT 给出 `7/0=057$`，四条组改成 `7/0=047$`。个位与进位都对，十位却少了 1。换到「原本答错，后来答对」，搜索 `65+19`，SFT 的 `4/1=074$` 被纠正为 `4/1=084$`。
@@ -243,7 +243,7 @@ def solve(before, after):
     raise NotImplementedError()
 ```
 
-[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#alignment/ide/alignment)
+[打开本题，运行或提交代码](https://iur33.github.io/machine-learning-from-scratch/#alignment/ide/alignment)
 
 **净值掩盖了退步**
 
