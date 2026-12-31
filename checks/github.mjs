@@ -38,7 +38,7 @@ for(const name of ['cover','cover-compact']){
   assert(!/<script|<foreignObject|\b(?:on\w+|href)=/i.test(svg),file+' must stand alone')
 }
 const contents=[...root.matchAll(/^\| \[(\d+\.\d+)　[^\]]+\]\((docs\/chapters\/[\w-]+\.md)\) \| .+? \| \[[^\]]+\]\(([^)]+)\) \|$/gm)]
-assert.deepEqual(contents.map(m=>m.slice(1)),catalog.map(c=>[c.no,c.file,c.file+'#exercises']),'Missing, duplicated or out-of-order README entry')
+assert.deepEqual(contents.map(m=>m.slice(1)),catalog.map(c=>[c.no,c.file,pageRoot+'#'+c.id+'/ide']),'Missing, duplicated or out-of-order README entry')
 const groups=[...new Set(catalog.map(c=>c.group))]
 assert.equal(groups.length,9)
 assert.deepEqual([...root.matchAll(/^### 第 (\d+) 章　(.+)$/gm)].map(m=>m.slice(1)),groups.map((title,i)=>[String(i+1),title]))
@@ -111,6 +111,7 @@ for(const c of pages){
   assert(outline,file+' missing section navigation')
   assert.deepEqual([...outline[1].matchAll(/\]\(#([\w-]+)\)/g)].map(m=>m[1]),[...sections.get(id)],file+' outline')
   if(no==='00')continue
+  assert(anchors.get(file).has('exercises')&&t.includes('[手写练习](#exercises)'),file+' missing in-chapter worksheets')
   const count=exercises[id].length
   assert(md.startsWith('# '+no+'　')&&formulas.length&&spans.length,file+' title or formulas')
   const figures=[...t.matchAll(/^!\[图 ([^\]]+)\]\(\.\.\/images\/figures\/([\w-]+)\.png\)$/gm)]
