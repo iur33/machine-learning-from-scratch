@@ -82,7 +82,7 @@ export function githubChapter(c,plain=readChapter(c.file)){
 }
 function syncFigures(copy){
   const names=Object.keys(notes).map(n=>n+'.png').sort()
-  assert.equal(names.length,59)
+  assert.equal(names.length,60)
   if(copy){
     assert.deepEqual(readdirSync('dist/markdown/figures').filter(f=>f.endsWith('.png')).sort(),names)
     mkdirSync(figureDir,{recursive:true})

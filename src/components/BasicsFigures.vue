@@ -3,18 +3,6 @@ import {ref,computed} from 'vue'
 import measurements from '../../projects/grouped-table/oof.json'
 import Icon from './Icon.vue'
 defineProps({name:String})
-const x=[[1,2,-1],[3,0,1]],w=[[2,-1],[1,3],[-1,2]],g=[[1,-2],[3,1]]
-const tr=a=>a[0].map((_,j)=>a.map(r=>r[j]))
-const mul=(a,b)=>a.map(r=>tr(b).map(c=>r.reduce((s,v,h)=>s+v*c[h],0)))
-const rows=[
- [['X','N × D',x],['W','D × K',w],['XW','N × K',mul(x,w)],'输入特征 D','输入中的一行样本，配上某个输出通道的一列权重。'],
- [['Xᵀ','D × N',tr(x)],['G','N × K',g],['∂L/∂W','D × K',mul(tr(x),g)],'样本 N','每列特征的贡献，要在所有样本上加起来。'],
- [['G','N × K',g],['Wᵀ','K × D',tr(w)],['∂L/∂X','N × D',mul(g,tr(w))],'输出通道 K','一个输入特征影响多个输出，反向时要汇总它们。']
-]
-const tab=ref(0),ri=ref(0),ci=ref(0)
-const part=computed(()=>rows[tab.value])
-function choose(m,i,j){if(m!==1)ri.value=i;if(m!==0)ci.value=j}
-const calc=computed(()=>part.value[0][2][ri.value].map((v,k)=>[v,part.value[1][2][k][ci.value]].map(n=>n<0?'('+n+')':n).join(' × ')).join(' + '))
 const trials=ref(3),hits=ref(2)
 const like=(p,a)=>Math.pow(p,hits.value+a)*Math.pow(1-p,trials.value-hits.value+a)
 const peak=a=>(hits.value+a)/(trials.value+2*a)
@@ -53,28 +41,7 @@ const branches=computed(()=>[treeY.slice(0,cut.value),treeY.slice(cut.value)])
 const gain=computed(()=>impurity(treeY)-branches.value.reduce((s,b)=>s+b.length*impurity(b)/5,0))
 </script>
 <template>
-<figure class="lesson-figure tfig" v-if="name==='affine'">
- <figcaption><div><Icon name="layers"/>点一个数，追踪它的来源</div>
- <div class="switcher"><button v-for="(s,k) in ['前向','求权重梯度','求输入梯度']" :key="k" :aria-pressed="tab===k" @click="tab=k;ri=ci=0">{{s}}</button></div>
- </figcaption>
- <div class="axes-chart dotted">
-  <template v-for="([title,shape,nums],m) in part.slice(0,3)" :key="m">
-   <span v-if="m" class="axes-op">{{m===1?'×':'='}}</span>
-   <div class="axes-term" :class="'ax'+m">
-    <strong>{{title}}</strong>
-    <div class="axes-numbers" :style="{'--cols':nums[0].length}">
-      <template v-for="(row,i) in nums" :key="i">
-       <button v-for="(v,j) in row" :key="j" :class="{marked:m===0?i===ri:m===1?j===ci:i===ri&&j===ci}" @click="choose(m,i,j)" :aria-label="title+'，第 '+(i+1)+' 行第 '+(j+1)+' 列，值 '+v">{{v}}</button>
-      </template>
-    </div>
-    <small>{{shape}}</small>
-   </div>
-  </template>
- </div>
- <div class="tf-foot"><span>沿 <b>{{part[3]}}</b> 求和</span><b class="axes-calc" aria-live="polite">{{calc}} = {{part[2][2][ri][ci]}}</b></div>
- <div class="figure-readout"><span>{{part[4]}}</span></div>
-</figure>
-<figure v-else-if="name==='likelihood'" class="lesson-figure tfig">
+<figure v-if="name==='likelihood'" class="lesson-figure tfig">
  <figcaption><div><Icon name="progress"/>同一批观测，两个最优点</div><button class="mini" @click="trials=3;hits=2"><Icon name="reset" :size="14"/>复位</button></figcaption>
  <div class="like-chart dotted">
   <svg viewBox="0 0 520 190" role="img" aria-label="抛硬币数据的相对似然曲线与 Beta 先验下的相对后验密度曲线">

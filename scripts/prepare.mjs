@@ -24,7 +24,7 @@ function write(p,data){
 const meta=[...catalog,...guidePages].filter(v=>!process.env.HANDBOOK_PARTIAL||fs.existsSync(v.file))
 const home=meta.find(c=>c.id==='guide')||meta[0]
 const widgets=new Set(['references','map','flow','branch','budget','steps','matrix','heat','questions','actions','transfer',
-  'route','affine','graph','canyon','norm','conv','embedding','windows','targets','field','schedule','learncurve','memorypath','split','visibility','rope','residual','cache','shift','memory','clip','actors','paths','softmax','groups','workflow','diagnose','checkpoints','results','flash','bpe','moe','bellman','gae','roc','rnn','decode','quant','tree','activations','precision','bandit','passk','margin','tunechart','preferences','sampling','triage','viva','likelihood','divergence'])
+  'route','affine','affine-grad','graph','canyon','norm','conv','embedding','windows','targets','field','schedule','learncurve','memorypath','split','visibility','rope','residual','cache','shift','memory','clip','actors','paths','softmax','groups','workflow','diagnose','checkpoints','results','flash','bpe','moe','bellman','gae','roc','rnn','decode','quant','tree','activations','precision','bandit','passk','margin','tunechart','preferences','sampling','triage','viva','likelihood','divergence'])
 let displayCount=0,inlineCount=0
 function display(tex){
   // Keep TeX intact for copying. Independent expressions separated by an

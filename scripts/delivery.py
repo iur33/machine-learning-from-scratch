@@ -72,7 +72,10 @@ def main():
         for key in book.namelist():
             assert key.startswith("handbook/")
             assert book.read(key) == contents(OUT / "markdown" / key.split("/", 1)[1]), key
-        assert len([k for k in book.namelist() if k.startswith("handbook/figures/")]) == 59
+        figures = json.loads(contents(ROOT / "scripts/figure-notes.json"))
+        assert {k for k in book.namelist() if k.startswith("handbook/figures/")} == {
+            f"handbook/figures/{key}.png" for key in figures
+        }
         assert len([k for k in book.namelist() if k.startswith("handbook/chapters/")]) == 51
     assert base64.b64encode(contents(OUT / LABS)) in contents(OUT / BOOK)
     site = {}

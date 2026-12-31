@@ -8,6 +8,7 @@ import PolicyFigures from './PolicyFigures.vue'
 import AlignFigures from './AlignFigures.vue'
 import ProjectFigures from './ProjectFigures.vue'
 import CaseFigures from './CaseFigures.vue'
+import AffineFigure from './AffineFigure.vue'
 import BasicsFigures from './BasicsFigures.vue'
 import DeepFigures from './DeepFigures.vue'
 import TrainingFigures from './TrainingFigures.vue'
@@ -36,7 +37,8 @@ defineProps({topic:String,name:String})
   <AlignFigures v-else-if="['clip','actors','paths','groups','passk','margin'].includes(name)" :name="name"/>
   <ProjectFigures v-else-if="['workflow','checkpoints','tunechart','diagnose','preferences','sampling','results'].includes(name)" :name="name"/>
   <CaseFigures v-else-if="['triage','viva'].includes(name)" :name="name"/>
-  <BasicsFigures v-else-if="['affine','likelihood','softmax','divergence','roc','tree'].includes(name)" :name="name"/>
+  <AffineFigure v-else-if="name==='affine'||name==='affine-grad'" :key="name" :name="name"/>
+  <BasicsFigures v-else-if="['likelihood','softmax','divergence','roc','tree'].includes(name)" :name="name"/>
   <DeepFigures v-else-if="['activations','graph','canyon','norm','conv','rnn','memorypath'].includes(name)" :name="name"/>
   <TrainingFigures v-else-if="['schedule','learncurve'].includes(name)" :name="name"/>
   <SkipFigures v-else-if="['field'].includes(name)" :name="name"/>

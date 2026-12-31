@@ -24,7 +24,7 @@ skip = {".work", "dist", "node_modules", "cache", ".generated", "__pycache__", "
 root_files = {".gitignore","README.md","ERRATA.md","THIRD_PARTY_NOTICES.md","CONTRIBUTING.md","SOURCES.md","VERIFICATION.md","COPYING.md","package.json","pnpm-lock.yaml","pnpm-workspace.yaml","pyproject.toml","LICENSE","LICENSE-DOCS"}
 approved = {Path(p) for p in json.loads(Path("scripts/bundle.json").read_text(encoding="utf-8"))}
 figures = json.loads(Path("scripts/figure-notes.json").read_text(encoding="utf-8"))
-assert len(figures)==59 and all(re.fullmatch(r"[a-z]+-[1-9][0-9]*", key) for key in figures)
+assert len(figures)==60 and all(re.fullmatch(r"[a-z]+-[1-9][0-9]*", key) for key in figures)
 approved_images = {Path("docs/images/attention.png")} | {
     Path("docs/images/figures") / (key+".png") for key in figures
 }

@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {workerSource,wasm} from '../.generated/worker.js'
 import {exercises,validate,difference,parameters} from '../src/exercises.js'
+import {readChapter} from '../scripts/chapters.mjs'
 const tmp=mkdtempSync(join(tmpdir(),'book-worker-'))
 const dest=join(tmp,'test.mjs')
 writeFileSync(dest,'process.argv[1]="handbook-host.cjs";import {parentPort} from "node:worker_threads";globalThis.postMessage=x=>parentPort.postMessage(x);parentPort.on("message",data=>globalThis.onmessage({data}));\n'+workerSource)
@@ -22,6 +23,13 @@ async function invoke(args){
   }finally{clearTimeout(timeout);await worker.terminate()}
 }
 try{
+  // Run the exact first-lesson listing with the same interpreter as the free editor.
+  const demo=readChapter('docs/chapters/axes.md').match(/^```python\n(features = [\s\S]*?)^```/m)?.[1]
+  assert(demo?.startsWith('features = [1, 2, -1]'))
+  for(const [code,want] of [[demo,'3 1 4100'],[demo.replace('[1, 2, -1]','[1, 2, 0]'),'5 3 4300']]){
+    const [out]=await invoke({inputs:[''],code,free:true})
+    assert.equal(out.actual,want,out.error)
+  }
   let count=0
   for(const ex of Object.values(exercises).flat()){
     const inputs=ex.cases.map(x=>x[1])

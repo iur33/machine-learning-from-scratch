@@ -289,19 +289,79 @@
 
 /* Basics */
 
-.axes-chart{display:flex;align-items:center;gap:10px;justify-content:space-evenly;padding:25px 15px}
-.axes-term{text-align:center;display:grid;justify-items:center;gap:12px;font:600 16px var(--mono);min-width:0}
-.axes-term.ax0{--ax-color:var(--blue);--ax-bg:var(--pale-blue)}
-.axes-term.ax1{--ax-color:var(--green);--ax-bg:var(--tint)}
-.axes-term.ax2{--ax-color:var(--amber);--ax-bg:var(--pale-orange)}
-.axes-term strong{color:var(--ax-color)}
-.axes-term small{font-size:13px;color:var(--muted)}
-.axes-numbers{display:grid;grid-template-columns:repeat(var(--cols),clamp(29px,3.28vw,46px));gap:4px;align-content:center;min-height:135px}
-.axes-numbers button{aspect-ratio:1;background:var(--panel);border:1px solid var(--line2);box-shadow:0 2px 4px #0c3a5305;border-radius:7px;color:var(--sub);font:500 16px var(--mono)}
-.axes-numbers .marked{background:var(--ax-bg);border-color:var(--ax-color);color:var(--ax-color);font-weight:680}
-.axes-numbers button:hover{border-color:var(--ax-color)}
-.axes-op{font:500 24px var(--mono);color:var(--muted)}
-.axes-calc{font:540 14px/1.6 var(--mono);overflow-wrap:anywhere}
+.affine{container-type:inline-size}
+.ax-stage{padding:16px 12px 12px}
+.ax-basis{color:var(--muted);font-size:13px;text-align:center;margin:5px 6px 0;text-wrap:pretty}
+.ax-guide{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:3px 14px;text-align:center;font-size:13.5px}
+.ax-guide strong{font-size:15px;color:var(--ink);font-weight:660}
+.ax-chart{
+  --cell:clamp(35px,6.25cqi,48px);
+  display:grid;grid-template-columns:auto min-content auto min-content auto;
+  align-items:center;justify-content:space-evenly;gap:4px;margin:18px auto 10px;
+}
+.ax-term{display:grid;justify-items:center;gap:7px;min-width:0;align-content:space-between;align-self:stretch}
+.ax0{--accent:var(--blue);--fill:var(--pale-blue)}
+.ax1{--accent:var(--green);--fill:var(--tint)}
+.ax2{--accent:var(--amber);--fill:var(--pale-orange)}
+.ax-title{color:var(--accent);font-size:14px;font-weight:640;white-space:nowrap}
+.ax-title b{font:650 16px var(--mono)}
+.ax-term small,.ax-hint{font-size:12px;color:var(--muted)}
+.ax-hint{text-align:center;margin-top:15px}
+.ax-grid{display:grid;grid-template-columns:max-content repeat(var(--cols),var(--cell));gap:4px;align-items:center;text-align:center;color:var(--muted);font-size:13px;line-height:1.4}
+.ax-grid .active{font-weight:650;color:var(--accent)}
+.ax-grid button{width:var(--cell);height:var(--cell);background:var(--panel);border:1px solid var(--line2);border-radius:7px;color:var(--fg);font:500 16px var(--mono)}
+.ax-grid button[aria-pressed=true]{background:var(--fill);border-color:var(--accent);color:var(--accent);font-weight:690}
+.ax-grid button:hover,.ax-grid button:focus-visible{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ax-op{font:500 22px var(--mono);color:var(--muted);text-align:center}
+.ax-detail{border-top:1px solid var(--line);padding:12px var(--pad) 14px}
+.ax-terms{display:flex;flex-wrap:wrap;gap:5px 0;margin:2px 0 9px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.ax-terms>div{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 0;min-width:0;color:var(--muted);font-size:13px}
+.ax-terms>div+div{border-left:1px solid var(--line)}
+.ax-terms b,.ax-line b{font:560 14px/1.6 var(--mono);color:var(--ink)}
+.ax-terms b span:first-child{color:var(--blue)}
+.ax-terms b span+span{color:var(--green)}
+.ax-line{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;padding:4px 0;font-size:14px}
+.ax-line b{margin-left:auto}
+.ax-emphasis b{color:var(--amber);font-weight:680}
+.ax-price{padding:12px var(--pad);margin:10px calc(-1 * var(--pad)) -14px;background:var(--tint);color:var(--green);font-weight:640}
+.ax-price b{color:inherit;font-size:15px;font-weight:680}
+.ax-change{background:var(--rail);color:var(--fg);padding-block:12px}
+.ax-change label{cursor:pointer}
+@container (max-width:575px){
+  .ax-basis{font-size:12px;margin-top:2px}
+  .ax-stage{padding-block:10px 8px}
+  .ax-change{font-size:13px;padding-block:9px;gap:4px 12px}
+  .ax-change input{width:15px;height:15px}
+  .ax-guide{flex-direction:column;align-items:center;gap:2px;font-size:13px}
+  .ax-chart{
+    --cell:clamp(29px,11cqi - 1px,44px);
+    grid-template-columns:max-content auto max-content;gap:5px 4px;margin-block:10px 5px;justify-items:center;justify-content:space-evenly;
+  }
+  .ax-equals{grid-column:1/-1;line-height:1}
+  .ax2{grid-column:1/-1}
+  .ax-term{gap:3px;min-width:max-content}
+  .ax-title,.ax-grid{font-size:12px}
+  .ax-title b,.ax-grid button{font-size:14px}
+  .ax-grid{gap:3px}
+  .ax-grid button{border-radius:6px}
+  .ax-op{font-size:18px}
+  .ax-terms>div{flex-direction:row;justify-content:space-between;flex:1 1 100%}
+  .ax-terms>div+div{border-left:0}
+  .ax-price b,.ax-line b,.ax-terms b{font-size:13px}
+  .ax-line{font-size:13px}
+  .ax-hint{margin-top:6px}
+  .ax-detail{padding-top:8px}
+  .ax-terms{gap:3px;margin-bottom:6px;padding-bottom:8px}
+  .ax-price{margin-top:5px;padding-block:9px}
+}
+@container (max-width:375px){
+  .ax-stage{padding-inline:6px}
+  .ax-grid{gap:2px}
+  .ax-op{font-size:15px}
+  .ax-title b{font-size:13px}
+  .ax-term small{font-size:11.5px}
+  .ax-line{gap:2px 4px}
+}
 .like-chart{padding:17px var(--pad) 6px}
 .like-chart svg{display:block;max-width:560px;margin:auto;width:100%}
 .like-chart text,.roc-chart text{fill:var(--muted);font:500 15px var(--mono)}
@@ -339,13 +399,6 @@
 .branch-rows>div{flex:1;background:var(--panel);border:1px solid var(--line);padding:10px 4px;border-radius:9px;font-size:14px}
 .point-row small,.branch-rows small{color:var(--muted);font-size:13px}
 @media(max-width:600px){
- .axes-chart{gap:4px;padding:16px 6px}
- .axes-op{font-size:14px}
- .axes-term{gap:9px;font-size:13px}
- .axes-term small{font-size:11px}
- .axes-numbers{grid-template-columns:repeat(var(--cols),clamp(22px,7.2vw,34px));gap:2px;min-height:98px}
- .axes-numbers button{font-size:13px;border-radius:4px}
- .axes-calc{font-size:12px}
  .like-chart text{font-size:19px}
  .sm-chart{padding-inline:6px;gap:7px 4px}
  .sm-chart span,.sm-chart b{font-size:11px}

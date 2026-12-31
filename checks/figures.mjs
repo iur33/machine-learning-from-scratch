@@ -3,6 +3,7 @@ import {chromium,webkit} from 'playwright-core'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {catalog} from '../src/catalog.js'
+import {checkAffine} from './affine.mjs'
 
 const quizzes=JSON.parse(readFileSync('.generated/quiz.json','utf8'))
 const browser=process.env.BOOK_BROWSER==='chrome'?await chromium.launch({channel:'chrome',headless:true}):await webkit.launch()
@@ -21,6 +22,7 @@ try{
   await page.goto(url)
   for(const {id} of catalog){
     await route(id)
+    if(id==='axes')await checkAffine(page)
     const result=await page.evaluate(async({questions})=>{
       const select=(el,query)=>[...el.querySelectorAll(query)]
       const errors=new Set()
@@ -113,6 +115,6 @@ try{
 }
 console.log('Figure tests:',charts,'interactive figures,',changes,'control actions,',explanations,'quiz items with all choices. Issues:',errors.length)
 if(errors.length)console.log(errors.slice(0,12))
-assert.equal(charts,59)
+assert.equal(charts,Object.keys(JSON.parse(readFileSync('scripts/figure-notes.json','utf8'))).length)
 assert.equal(explanations,144)
 assert.equal(errors.length,0)

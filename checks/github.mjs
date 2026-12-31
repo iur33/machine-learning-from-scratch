@@ -156,7 +156,7 @@ for(const c of pages){
     answers++
   }
 }
-assert.equal(illustrations.size,59)
+assert.equal(illustrations.size,Object.keys(JSON.parse(read('scripts/figure-notes.json'))).length)
 assert.equal(answers,50)
 assert.equal(tests,196)
 console.log('GitHub OK:',links,'local links,',interactive,'interactive links,',inline,'inline formulas,',

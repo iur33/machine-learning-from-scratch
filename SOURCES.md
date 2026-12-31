@@ -8,9 +8,10 @@ PyTorch API 链接采用稳定版入口，2026 年 12 月 31 日核对时指向 
 
 ### [1.1　矩阵、转置与广播](docs/chapters/axes.md)
 
-- [《动手学深度学习》线性代数](https://zh.d2l.ai/chapter_preliminaries/linear-algebra.html) 用行列内积解释乘法，并展示按轴求和、保留维度。这里沿用它的轴分析方法，再把同一组数据用到反传。
-- [PyTorch 广播语义](https://docs.pytorch.org/docs/stable/notes/broadcasting.html) 给出从末轴对齐的条件。上面的回归反例可以用两行张量复核。
-- [PyTorch Linear](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) 标明权重存储顺序以及允许任意多个前导输入轴。
+- [《动手学深度学习》线性代数](https://zh.d2l.ai/chapter_preliminaries/linear-algebra.html) 介绍了行与列的内积、转置和按轴求和。可以对照本节先算一个位置、再写整张表的过程。
+- [《动手学深度学习》线性回归](https://zh.d2l.ai/chapter_linear-regression/linear-regression.html) 介绍了房价预测、权重、偏置和平方损失。本节自编了两套房的数据，同时算售价和月租，方便区分样本和任务。
+- [PyTorch Linear](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) 给出每个输出占一行的权重存储方式，以及输入、输出的形状。
+- [PyTorch 广播语义](https://docs.pytorch.org/docs/stable/notes/broadcasting.html) 说明怎样从最后一维开始对齐。可以用本节两种偏置形状对照检查。
 
 ### [1.2　概率、似然与 MAP](docs/chapters/prob.md)
 

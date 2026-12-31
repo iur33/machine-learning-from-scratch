@@ -95,7 +95,7 @@ try{
   }
 }finally{await browser.close()}
 assert.deepEqual(errors,[])
-assert.equal(total,59)
+assert.equal(total,Object.keys(figureNotes).length)
 let routes=0
 for(const [rel,data] of Object.entries(zip)){
   if(!rel.endsWith('.md'))continue
