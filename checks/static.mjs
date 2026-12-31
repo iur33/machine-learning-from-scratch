@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {unzipSync} from 'fflate'
 import {catalog,guidePages} from '../src/catalog.js'
-import {marker,navFor,readChapter,pageRoot} from '../scripts/chapters.mjs'
+import {readChapter,pageRoot} from '../scripts/chapters.mjs'
 import {exercises} from '../src/exercises.js'
 const read=p=>fs.readFileSync(p,'utf8')
 const chapters=JSON.parse(read('.generated/chapters.json'))
@@ -21,14 +21,8 @@ for (const [name,data] of Object.entries(entries)){
 }
 for(const name of ['LICENSE','LICENSE-DOCS','COPYING.md','pyproject.toml']) assert(name in entries,name)
 for(const c of [...catalog,...guidePages]){
-  const source=read(c.file).replaceAll('\r\n','\n')
-  assert.equal(source.split('\n')[2],navFor(c),c.file+' navigation')
   const clean=readChapter(c.file)
-  assert(!clean.includes(marker) && !clean.includes(pageRoot+'#'),c.file+' link in offline text')
-  for(const link of source.matchAll(/\]\(\.\.\/\.\.\/([^\s)]+)\)/g)){
-    assert(fs.existsSync(link[1]),c.file+' '+link[1])
-  }
-  for(const link of source.matchAll(/\]\(#/g))assert.fail(c.file+' unconverted GitHub anchor at '+link.index)
+  assert(!clean.includes('<!-- book:')&&!clean.includes(pageRoot+'#'),c.file+' link in offline text')
 }
 const ids=Object.values(exercises).flat().map(x=>x.id)
 assert.equal(ids.length,new Set(ids).size)
@@ -44,7 +38,7 @@ assert.equal(Object.keys(exercises).length,48)
 assert.equal(Object.values(exercises).flat().reduce((s,t)=>s+t.cases.length,0),196)
 assert.equal(Object.values(quizzes).flat().length,144)
 for(const s of topics){
-  const id=s.id, raw=read('docs/chapters/'+id+'.md')
+  const id=s.id, raw=readChapter('docs/chapters/'+id+'.md')
   const parts=[...s.intro,...s.sections.flatMap(x=>x.parts)]
   for(const section of ['practice','sources'])assert(s.sections.some(x=>x.id===section),id+' '+section)
   const notes=s.sections.find(x=>x.id==='sources')

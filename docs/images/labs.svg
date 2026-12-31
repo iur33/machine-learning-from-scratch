@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="24" viewBox="0 0 148 24" role="img" aria-label="PyTorch 48 个模块">
+  <title>PyTorch 48 个模块</title>
+  <rect width="148" height="24" rx="4" fill="#364656"/>
+  <path d="M68 0h76q4 0 4 4v16q0 4 -4 4H68Z" fill="#6e519c"/>
+  <g font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <text x="34" y="16.2" fill="#fff" font-weight="500">PyTorch</text>
+    <text x="108" y="16.2" fill="#fff" font-weight="600">48 个模块</text>
+  </g>
+</svg>

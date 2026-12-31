@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -22,6 +23,11 @@ extensions = {".py",".js",".swift",".json",".yml",".yaml",".toml",".md",".txt","
 skip = {".work", "dist", "node_modules", "cache", ".generated", "__pycache__", ".pytest_cache", ".venv", ".git", ".DS_Store", "runs", "outputs"}
 root_files = {".gitignore","README.md","ERRATA.md","THIRD_PARTY_NOTICES.md","CONTRIBUTING.md","SOURCES.md","VERIFICATION.md","COPYING.md","package.json","pnpm-lock.yaml","pnpm-workspace.yaml","pyproject.toml","LICENSE","LICENSE-DOCS"}
 approved = {Path(p) for p in json.loads(Path("scripts/bundle.json").read_text(encoding="utf-8"))}
+figures = json.loads(Path("scripts/figure-notes.json").read_text(encoding="utf-8"))
+assert len(figures)==59 and all(re.fullmatch(r"[a-z]+-[1-9][0-9]*", key) for key in figures)
+approved_images = {Path("docs/images/attention.png")} | {
+    Path("docs/images/figures") / (key+".png") for key in figures
+}
 payload = [Path(f) for f in root_files if Path(f).is_file()]
 for tree in sorted(whitelist):
     for base,folders,files in os.walk(tree):
@@ -32,9 +38,10 @@ for tree in sorted(whitelist):
                 continue
             if tree in {"labs","projects"} and f not in approved:
                 continue
-            if f.is_symlink() or f.resolve()!=root / f or (f.suffix not in extensions and f.name!="LICENSE" and f!=Path("docs/images/attention.png")):
+            if f.is_symlink() or f.resolve()!=root / f or (f.suffix not in extensions and f.name!="LICENSE" and f not in approved_images):
                 raise ValueError(f"Review before packaging: {f}")
             payload.append(f)
+assert approved_images<=set(payload), "Missing book illustrations"
 assert approved<=set(payload), "Missing exercise files"
 with ZipFile(dest,"w") as z:
     for f in sorted(payload):

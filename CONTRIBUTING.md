@@ -1,6 +1,6 @@
 # 参与编写与复核
 
-最有帮助的反馈是一个能重复算出差异的最小例子。章节号、出错的输入、你预期的结果、实际结果、复现步骤各写一行即可。公式右侧可以展开 TeX。浏览器问题请说明打开方式、窗口宽度、字号和浏览器版本。请遮住个人信息，不上传学习记录、学校课件、真实对话、训练环境信息或凭据。
+最有帮助的反馈是一个能重复算出差异的最小例子。章节号、出错的输入、你预期的结果、实际结果、复现步骤各写一行即可。在互动版的公式右侧可以展开 TeX。在 GitHub 上点文件顶部的 Code 可查看原文。浏览器问题请说明打开方式、窗口宽度、字号和浏览器版本。请遮住个人信息，不上传学习记录、学校课件、真实对话、训练环境信息或凭据。
 
 ## 一节课怎样从初稿走到可用
 
@@ -21,7 +21,42 @@
 | 手写模块 | `labs/unit/`、`labs/mini_projects/`、`labs/solutions/` | 用框架函数、有限差分或独立实现做对照，加入会被拦下的真实错法 |
 | 实验 | `projects/`、`src/experiment.js` | 先从逐题记录复核，再更新图表。只把已审查的练习和项目文件加入 `scripts/bundle.json` |
 
-正文二级标题保留稳定标识，例如 `## 从输入算起 {#forward}`。行内公式使用一对美元符号，块公式的两行分隔符各写两个美元符号。`<!-- code:lora -->` 引用随书的实现，`<!-- widget:questions -->` 引入本节自检。插图和练习也通过标记插入。构建时自动生成内容，请勿手改 `.generated/`、`docs/.generated/` 或 `dist/`。
+## 在一份稿子上维护三种读法
+
+读者从[全书目录](README.md#contents)点进来的 Markdown 文件就是正文。请直接改 `docs/chapters/` 或 `docs/guide/` 中的段落。构建程序从同一份稿子生成互动网页和单文件 HTML，保留原来的章节标识、跳转和学习进度。
+
+- 标题前单独放一行 `<a name="forward"></a>`，空一行再写 `## 从输入算起`。章内、跨章跳转均指向已有的具名位置。指向其他节时写相对文件路径，例如 `[矩阵的秩](lora.md#rank)`。另见 [GitHub 相对链接说明](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links)。
+- 按 [GitHub 数学表达式说明](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)书写 LaTeX。行内写 `` $`x_i^2`$ ``，独立公式使用标为 `math` 的围栏代码块。含对齐符的多行算式放进独立公式。同步工具会保护行内比较符和矩阵换行符，避免 Markdown 提前解释它们。
+- `<!-- book:… -->` 到 `<!-- /book -->` 之间是自动生成的内容。页首、页尾取自目录，代码来自 `labs/solutions/`，自检来自 `docs/checks/`，网页题来自 `src/tasks/`。改来源后运行 `pnpm run book:sync`，不要直接修改生成区。插入新的引用时，可单独写一行 `<!-- code:lora -->` 或 `<!-- widget:questions -->`，再运行同一条命令。
+- 图片使用页面初始状态。图注在 `scripts/figure-notes.json`，应指明输入、读图方法和能验证的结论。改动交互图后先构建，再用 `pnpm run book:figures` 让 WebKit 截图并同步到 `docs/images/figures/`。核对图号、标签、刻度、数值和图注后，连同修改的 Markdown 一并提交。只修文字时无需重拍插图。
+
+`pnpm run test:github` 只读检查 GitHub 版的目录、站内链接、数学排版、图文、代码和答案。它不需要 GitHub 账号。若要修改互动版，请在源码上操作，`.generated/`、`docs/.generated/` 和 `dist/` 会在构建时重建。
+
+## 从源码构建
+
+源码包包含构建所需的教材和配套程序。先检查本机环境，本版使用 Node.js 24 和 pnpm 11.25.0 验证。第一次安装按锁文件获取依赖，以后可以复用本地依赖缓存。
+
+```bash
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm test
+```
+
+`--frozen-lockfile` 防止安装时改写依赖版本。`build` 从同一份 Markdown、LaTeX 和代码生成离线文件、静态站点及练习包。`test` 检查引用、公式、章节链接、实验记录和判题用例。日常预览用 `pnpm dev`，修改引用后用 `pnpm run sources` 更新索引。
+
+| 交付物 | 用法 |
+|---|---|
+| `dist/深度学习与大模型后训练.html` | 双击打开，可单独复制。搜索 `4.1` 或 `6.2` 可直达样章 |
+| `dist/pytorch-labs.zip` | 和网页内的下载内容相同。解压到新目录，保留自己的旧练习 |
+| `dist/site/` | 交给静态服务器使用。`pnpm run preview` 预览。如放在子目录，构建前将 `HANDBOOK_BASE` 设为对应路径，例如 `/book/` |
+| `dist/handbook-markdown.zip` | 另运行 `pnpm run export:markdown`，借助 WebKit 把图示、答案、导航和练习一并导出 |
+| `dist/dl-posttraining-handbook-source.zip` | 另运行 `python3 -B scripts/source.py --verify`，用本地依赖缓存从压缩包重新构建并比较文件 |
+
+如需一起保存，在生成上述文件后运行 `python3 -B scripts/delivery.py`。它将检查源码与练习包、整理静态站点，并生成 `dist/handbook-complete.zip`。完整包解压后直接双击其中的 HTML 即可。
+
+[自动检查与发布](https://github.com/iur33/dl-posttraining-handbook/actions/workflows/checks.yml)使用 `HANDBOOK_BASE=/dl-posttraining-handbook/` 构建，验证项目子路径上的 51 个入口。主分支检查通过后部署到 GitHub Pages。拉取请求只做检查。可在本地用同样的路径构建后执行 `pnpm run test:site`。完整流程见[验证环境与命令](VERIFICATION.md)。
 
 ## 提交审阅前
 

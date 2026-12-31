@@ -1,21 +1,88 @@
-/** A chapter remains useful on GitHub. Strip only its link bar and turn
- *  public, same-book links back into local hashes for both offline formats. */
+/** The tracked chapters double as the GitHub book. The interactive reader
+ *  replaces generated regions with live components and uses local routes. */
+import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {posix} from 'node:path'
+import {catalog,guidePages,index} from '../src/catalog.js'
+
 export const pageRoot='https://iur33.github.io/dl-posttraining-handbook/'
 export const repository='https://github.com/iur33/dl-posttraining-handbook'
-export const marker='<!-- handbook-navigation -->'
-export function navFor(c){
-  const links=['[打开互动版]('+pageRoot+'#'+c.id+')']
-  if(c.no!=='00'){
-    links.push('[网页判题]('+pageRoot+'#'+c.id+'/ide)')
-    links.push('[手写接口](../../labs/unit/'+c.id+'.py)')
-    links.push('[参考实现](../../labs/solutions/'+c.id+'.py)')
-  }else links.push('[手写练习](../../labs/README.md)')
-  return '> '+links.join(' · ')+' '+marker
+const byFile=new Map([...catalog,...guidePages].map(c=>[c.file,c]))
+export function relative(from,to){
+  return posix.relative(posix.dirname(from),to)
+}
+export function toGitHubLinks(file,text){
+  return text.replace(/\]\(#([\w-]+)(?:\/([\w-]+))?(?:\/([\w-]+))?\)/g,(_,id,section,task)=>{
+    assert(index[id],file+' unknown destination '+id)
+    const anchor=section==='ide'?(task?'exercise-'+task:'exercises'):section
+    return ']('+relative(file,index[id].file)+(anchor?'#'+anchor:'')+')'
+  })
+}
+function toLocalLinks(file,text){
+  return text.replace(/\]\(([^)\s#]+\.md)(?:#([\w-]+))?\)/g,(whole,path,key)=>{
+    if(path.startsWith('https://'))return whole
+    const other=byFile.get(posix.join(posix.dirname(file),path))
+    assert(other,file+' not a chapter: '+path)
+    const section=key==='exercises'?'ide':key?.replace(/^exercise-/,'ide/')
+    return '](#'+other.id+(section?'/'+section:'')+')'
+  })
+}
+// GitHub's backtick-delimited math form survives punctuation, subscripts,
+// and Markdown formatting. Never rewrite Python, shell or literal dollars.
+// The GitHub browser renderer rejects \operatorname and treats a literal
+// "<j" as markup even inside a math fence. Keep these substitutions
+// reversible so a GitHub edit and a site rebuild share the same math.
+function githubTex(tex){
+  return tex.replaceAll('<','\\lt{}').replaceAll('>','\\gt{}')
+    .replace(/\\operatorname\{([A-Za-z0-9@]+)\}/g,'{\\mathrm{$1}}')
+}
+function localTex(tex){
+  return tex.replaceAll('\\lt{}','<').replaceAll('\\gt{}','>')
+    .replace(/\{\\mathrm\{([A-Za-z0-9@]+)\}\}/g,'\\operatorname{$1}')
+}
+function githubInline(tex){
+  // Inline code spans double-escape HTML entities on GitHub. Spell out
+  // comparisons in TeX. For a 2 × 2 inline matrix, put the same columns
+  // side by side inside a single pair of brackets. Blocks keep their '&'.
+  const clean=githubTex(tex)
+    .replace(/\\begin\{bmatrix\}(-?\d+)&(-?\d+)\\\\(-?\d+)&(-?\d+)\\end\{bmatrix\}/g,
+      (_,a,b,c,d)=>'\\left[\\begin{matrix}'+a+'\\\\'+c+'\\end{matrix}\\quad\\begin{matrix}'+b+'\\\\'+d+'\\end{matrix}\\right]')
+  assert(!clean.includes('&'),'Use a display block for an aligned expression: '+tex)
+  return clean
+}
+function localInline(tex){
+  return localTex(tex)
+    .replace(/\\left\[\\begin\{matrix\}(-?\d+)\\\\(-?\d+)\\end\{matrix\}\\quad\\begin\{matrix\}(-?\d+)\\\\(-?\d+)\\end\{matrix\}\\right\]/g,
+      (_,a,c,b,d)=>'\\begin{bmatrix}'+a+'&'+b+'\\\\'+c+'&'+d+'\\end{bmatrix}')
+}
+export function toGitHubMath(text){
+  return text.replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$|^\$\$\n[\s\S]*?^\$\$[ \t]*$|`[^`\n]+`|\$([^$\n]+)\$/gm,
+    (whole,tex)=>{
+      if(tex!==undefined)return '$`'+githubInline(tex)+'`$'
+      if(!whole.startsWith('$$\n'))return whole
+      // Fences protect matrix rows and TeX punctuation from GFM escapes.
+      // Explicit zero extra line spacing avoids a trailing backslash at EOL.
+      const body=githubTex(whole.trimEnd().slice(3,-3)).replaceAll('\\\\\n','\\\\[0pt]\n')
+      return '```math\n'+body+'\n```'
+    })
+}
+export function chapterText(file,source){
+  const c=byFile.get(file)
+  assert(c,'Unknown chapter '+file)
+  let raw=source.replace(/\r\n/g,'\n')
+  raw=raw.replace(/^<!-- book:header -->\n[\s\S]*?^<!-- \/book -->\n\n/m,'')
+    .replace(/\n\n<!-- book:footer -->\n[\s\S]*?<!-- \/book -->\s*$/,'\n')
+    .replace(/^<!-- book:(code|widget):([\w-]+) -->\n[\s\S]*?^<!-- \/book -->$/gm,
+      (_,kind,key)=>'<!-- '+kind+':'+key+' -->')
+  assert(!/<!-- (?:book:|\/book)/.test(raw),file+' malformed generated region')
+  const prefix='# '+c.no+'　'
+  if(c.no!=='00'&&raw.startsWith(prefix))raw='# '+raw.slice(prefix.length)
+  raw=raw.replace(/^```math\n([\s\S]*?)\n```$/gm,
+      (_,tex)=>'$$\n'+localTex(tex).replaceAll('\\\\[0pt]\n','\\\\\n')+'\n$$')
+    .replace(/^<a name="([\w-]+)"><\/a>\n\n## (.+)$/gm,(_,id,title)=>'## '+title+' {#'+id+'}')
+    .replace(/\$`([^`\n]+)`\$/g,(_,tex)=>'$'+localInline(tex)+'$')
+  return toLocalLinks(file,raw)
 }
 export function readChapter(file){
-  const raw=readFileSync(file,'utf8').replace(/\r\n/g,'\n')
-  const lines=raw.split('\n')
-  if(lines[2]?.endsWith(marker)&&lines[3]==='')lines.splice(2,2)
-  return lines.join('\n').replaceAll(']('+pageRoot+'#','](#')
+  return chapterText(file,readFileSync(file,'utf8'))
 }

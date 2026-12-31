@@ -1,6 +1,16 @@
-# v0.9.0-rc 验证记录
+# 验证记录
 
-检查日期为 2026 年 12 月 31 日。这份记录说明发布前的脚本和浏览器检查。每次提交的结果见 [GitHub Actions](https://github.com/iur33/dl-posttraining-handbook/actions/workflows/checks.yml)。本书使用 AI 辅助写作和编程，尚待独立同行审校和读者盲测。
+检查日期为 2026 年 12 月 31 日。下文分别记录 GitHub 直读版和 v0.9.0-rc 首发时的检查。每次提交的结果见 [GitHub Actions](https://github.com/iur33/dl-posttraining-handbook/actions/workflows/checks.yml)。本书使用 AI 辅助写作和编程，尚待独立同行审校和读者盲测。
+
+## GitHub 直读版
+
+[仓库首页](README.md#contents)的目录直接链接到 48 节。检查覆盖正文和 3 页指南，包括 2,684 处行内公式、394 处独立公式、59 幅带图注的插图、162 个 Python 代码块、144 道自检题和 50 个编程练习。后者附 196 组输入输出。代码块统计包含讲解片段、完整模块、练习起始代码和参考解。
+
+- `pnpm run test:github` 在本地检查目录顺序、章节锚点、题目入口、图片路径、公式语法，并把正文中的代码、样例和答案与源文件比较。`pnpm test` 包含这项检查。
+- 本次迁移还用 [GitHub Markdown 渲染接口](https://docs.github.com/en/rest/markdown/markdown)逐页核对了公式原文、代码块和折叠答案，在浏览器中复查了 3,078 处公式的实际排版。旧写法中的 43 处运算名和 3 处下标曾在这一环节报错。改为直立字体和显式比较符后，复测均正常。另查了仓库首页的桌面和手机宽度。这些在线检查不在离线自动测试中。
+- 同一环境重新构建后，互动版的章节数据、单文件 HTML 和 PyTorch 练习包与首发版逐字节一致。首发标签与下载包保留当时的内容。当前 GitHub 版请从主分支阅读。
+
+排版检查能发现公式转义、链接失效和代码遗漏。数学结论仍需结合例子、测试和引用逐项复核。
 
 ## 如何先查一条自己拿不准的结论
 
@@ -48,7 +58,7 @@ python -m labs.check lora
 
 ### 环境与复查命令
 
-前端使用 Node.js 24.24.0、pnpm 11.25.0、Playwright Core 1.66.0，浏览器另测 Chrome 159 及系统 WebKit。先按 [README](README.md) 安装依赖并构建。机器上还没有与测试工具匹配的 WebKit 时，`pnpm exec playwright-core install webkit` 会下载对应引擎。按顺序运行可以减少同时占用的内存。
+前端使用 Node.js 24.24.0、pnpm 11.25.0、Playwright Core 1.66.0，浏览器另测 Chrome 159 及系统 WebKit。先按[构建说明](CONTRIBUTING.md)安装依赖并构建。机器上还没有与测试工具匹配的 WebKit 时，`pnpm exec playwright-core install webkit` 会下载对应引擎。按顺序运行可以减少同时占用的内存。
 
 ```bash
 pnpm test

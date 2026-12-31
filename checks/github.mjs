@@ -1,0 +1,117 @@
+/** Offline regression checks for the tracked GitHub edition. No token or remote renderer required. */
+import assert from 'node:assert/strict'
+import {readFileSync,readdirSync,lstatSync} from 'node:fs'
+import {posix as path} from 'node:path'
+import katex from 'katex'
+import MarkdownIt from 'markdown-it'
+import {catalog,guidePages,index} from '../src/catalog.js'
+import {exercises} from '../src/exercises.js'
+import {pageRoot,readChapter} from '../scripts/chapters.mjs'
+import {syncGitHub} from '../scripts/github.mjs'
+
+syncGitHub()
+const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n')
+const pages=[...catalog,...guidePages]
+const stripBlocks=md=>md.replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm,'')
+const root=read('README.md')
+const contents=[...root.matchAll(/^\| \[(\d+\.\d+)　[^\]]+\]\((docs\/chapters\/[\w-]+\.md)\) \| .+? \| \[[^\]]+\]\(([^)]+)\) \|$/gm)]
+assert.deepEqual(contents.map(m=>m.slice(1)),catalog.map(c=>[c.no,c.file,c.file+'#exercises']),'Missing, duplicated or out-of-order README entry')
+const groups=[...new Set(catalog.map(c=>c.group))]
+assert.equal(groups.length,9)
+assert.deepEqual([...root.matchAll(/^### 第 (\d+) 章　(.+)$/gm)].map(m=>m.slice(1)),groups.map((title,i)=>[String(i+1),title]))
+assert.equal(catalog.length,48)
+for(const dir of ['chapters','guide']){
+  const files=readdirSync('docs/'+dir).filter(f=>f.endsWith('.md')).map(f=>'docs/'+dir+'/'+f)
+  assert.deepEqual(files.sort(),pages.map(c=>c.file).filter(file=>file.startsWith('docs/'+dir+'/')).sort())
+}
+const files=['README.md','CONTRIBUTING.md','SOURCES.md','VERIFICATION.md','ERRATA.md','COPYING.md',
+  'THIRD_PARTY_NOTICES.md','labs/README.md',...['grouped-table','toy-mlp','tiny-reasoner'].map(n=>'projects/'+n+'/README.md'),
+  ...pages.map(c=>c.file)]
+const anchors=new Map(), sections=new Map()
+for(const file of files){
+  const html=stripBlocks(read(file))
+  const ids=[...html.matchAll(/^<a name="([\w-]+)"><\/a>$/gm)].map(m=>m[1])
+  assert.equal(new Set(ids).size,ids.length,file+' duplicate anchors')
+  anchors.set(file,new Set(ids))
+}
+for(const c of pages){
+  sections.set(c.id,new Set([...readChapter(c.file).matchAll(/^## .+ \{#([\w-]+)\}$/gm)].map(m=>m[1])))
+}
+let links=0,interactive=0,inline=0,display=0,python=0,answers=0,tests=0
+const illustrations=new Set()
+const markdown=new MarkdownIt({html:true})
+for(const file of files){
+  const html=markdown.render(read(file))
+  for(const [,url] of html.matchAll(/<(?:a|img)\b[^>]*?\s(?:href|src)="([^"]+)"/g)){
+    const context=file+' → '+url
+    if(url.startsWith(pageRoot+'#')){
+      const [id,key,task,...extra]=url.slice(pageRoot.length+1).split('/')
+      assert(Object.hasOwn(index,id)&&!extra.length,context)
+      if(key==='ide')assert(exercises[id]?.some(t=>!task||task===t.id),context)
+      else assert(!task&&(!key||sections.get(id).has(key)),context)
+      interactive++
+      continue
+    }
+    if(url.startsWith('https://'))continue
+    const [target,hash]=url.split('#')
+    const dest=target?path.join(path.dirname(file),target):file
+    assert(!path.isAbsolute(target)&&!dest.startsWith('..')&&lstatSync(dest).isFile(),context)
+    if(hash)assert(anchors.get(dest)?.has(hash),context)
+    links++
+  }
+}
+for(const c of pages){
+  const {id,file,no}=c
+  const md=read(file)
+  const t=stripBlocks(md)
+  assert(!/<!-- (?:widget|code):|^## .+ \{#[\w-]+\}|\$\$/m.test(t),file+' unconverted notation')
+  const formulas=[...md.matchAll(/^```math\n([\s\S]*?)\n```$/gm)]
+  const spans=[...t.matchAll(/\$`([^`\n]+)`\$/g)]
+  for(const [rows,block] of [[formulas,true],[spans,false]]){
+    for(const [,tex] of rows){
+      assert(tex.trim()&&!/\\\\\n/.test(tex),file+' Markdown line ending in '+tex)
+      assert(!/[<>]|\\operatorname\b/.test(tex),file+' expression unsupported by the GitHub browser renderer')
+      if(!block)assert(!tex.includes('&'),file+' double-escaped math entity')
+      katex.renderToString(tex,{displayMode:block,trust:false,throwOnError:true,strict:'error'})
+    }
+  }
+  inline+=spans.length
+  display+=formulas.length
+  python+=(md.match(/^```python$/gm)||[]).length
+  const outline=md.match(/<summary>本[节页]目录<\/summary>([\s\S]*?)<\/details>/)
+  assert(outline,file+' missing section navigation')
+  assert.deepEqual([...outline[1].matchAll(/\]\(#([\w-]+)\)/g)].map(m=>m[1]),[...sections.get(id)],file+' outline')
+  if(no==='00')continue
+  const count=exercises[id].length
+  assert(md.startsWith('# '+no+'　')&&formulas.length&&spans.length,file+' title or formulas')
+  const figures=[...t.matchAll(/^!\[图 ([^\]]+)\]\(\.\.\/images\/figures\/([\w-]+)\.png\)$/gm)]
+  assert(figures.length>0,file+' no illustration')
+  for(const [i,[,label,name]] of figures.entries()){
+    assert.equal(name,id+'-'+(i+1))
+    assert(label.startsWith(no+'-'+(i+1)+'　')&&t.includes('**图 '+label+'。** '),name)
+    illustrations.add(name)
+  }
+  const modules=[...readChapter(file).matchAll(/^<!-- code:([\w-]+) -->$/gm)].map(m=>m[1])
+  assert(modules.includes(id),file)
+  for(const key of modules){
+    assert(md.includes('```python\n'+read('labs/solutions/'+key+'.py').trimEnd()+'\n```'),file+' '+key+'.py')
+  }
+  assert.equal((md.match(/^<summary>核对答案与理由<\/summary>/gm)||[]).length,3,file)
+  assert.equal((md.match(/^<details>/gm)||[]).length,4+3*count,file)
+  assert.equal((md.match(/^<\/details>/gm)||[]).length,4+3*count,file)
+  assert(t.includes('(' +pageRoot+'#'+id+'/ide)')&&t.includes('../../labs/unit/'+id+'.py'),file)
+  for(const task of exercises[id]){
+    assert(anchors.get(file).has('exercise-'+task.id)&&t.includes('('+pageRoot+'#'+id+'/ide/'+task.id+')'),file)
+    for(const body of [task.starter,task.ref])assert(md.includes('```python\n'+body.trimEnd()+'\n```'),task.id)
+    for(const [,input,expected] of task.cases){
+      assert(md.includes('```json\n'+JSON.stringify({input,expected})+'\n```'),task.id)
+      tests++
+    }
+    answers++
+  }
+}
+assert.equal(illustrations.size,59)
+assert.equal(answers,50)
+assert.equal(tests,196)
+console.log('GitHub OK:',links,'local links,',interactive,'interactive links,',inline,'inline formulas,',
+  display,'display formulas,',python,'Python blocks,',illustrations.size,'illustrations,',answers,'exercises,',tests,'examples.')

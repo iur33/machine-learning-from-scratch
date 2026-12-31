@@ -1,12 +1,37 @@
-# 从字节对编码到对话模板
+# 5.1　从字节对编码到对话模板
 
-> [打开互动版](https://iur33.github.io/dl-posttraining-handbook/#tokenizer) · [网页判题](https://iur33.github.io/dl-posttraining-handbook/#tokenizer/ide) · [手写接口](../../labs/unit/tokenizer.py) · [参考实现](../../labs/solutions/tokenizer.py) <!-- handbook-navigation -->
+<!-- book:header -->
+[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-tokenizer)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#tokenizer)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#tokenizer/ide)
+
+建议先读　[1.2 概率、似然与 MAP](prob.md)
+
+<details>
+<summary>本节目录</summary>
+
+- [01　第一层转换发生在神经网络之前](#units)
+- [02　把一份小语料的合并规则学出来](#count)
+- [03　计数时可以重叠，替换时不能](#overlap)
+- [04　编码时只重放规则](#implementation)
+- [05　一个汉字为什么可能拆成三个词元](#unicode)
+- [06　词表越大越划算吗](#cost)
+- [07　给一段对话加上可复查的边界](#chat)
+- [08　给分词器写三类测试](#practice)
+- [09　参考与阅读建议](#sources)
+
+</details>
+<!-- /book -->
 
 给同一个模型两次输入“明天去北京”，只在其中一次前面加个空格，词元数量和编号都可能改变。模型究竟看到了什么？用两个短字符串训练一套小分词器，就能把原文、词元、编号和向量分开。
 
-<!-- widget:bpe -->
+<!-- book:widget:bpe -->
+![图 5.1-1　两个片段里的相邻词元对](../images/figures/tokenizer-1.png)
 
-## 第一层转换发生在神经网络之前 {#units}
+**图 5.1-1　两个片段里的相邻词元对。** 只在各片段内部计数。第一个片段贡献两次 ab，第二个贡献一次，所以第一轮优先合并 ab。跨越片段边界的 b 和 a 不算一对。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#tokenizer)
+<!-- /book -->
+
+<a name="units"></a>
+
+## 第一层转换发生在神经网络之前
 
 词元（token）是模型一次接收或预测的离散单位。它可以是字、词的一部分、空格和单词的组合，也可以是控制对话边界的特殊符号。分词器（tokenizer）把文本变成编号序列，嵌入层才把编号变成可微的向量。
 
@@ -14,14 +39,16 @@
 |---|---|---|
 | 文本 | `banana` | 6 个英文字母 |
 | 分词 | `b · an · an · a` | 4 个词元 |
-| 编号 | $[98,256,256,97]$ | 长度 4 的整数序列 |
-| 嵌入输出 | $[E_{98},E_{256},E_{256},E_{97}]$ | $4\times D$ |
+| 编号 | $`[98,256,256,97]`$ | 长度 4 的整数序列 |
+| 嵌入输出 | $`[E_{98},E_{256},E_{256},E_{97}]`$ | $`4\times D`$ |
 
-假设词表里已把 `an` 分配到新编号 256，上表才成立。编号 256 比 98 大，不代表词元更重要、语义更强或更接近别的高编号词。训练产生的语义关系体现在矩阵 $E$ 的行向量中。
+假设词表里已把 `an` 分配到新编号 256，上表才成立。编号 256 比 98 大，不代表词元更重要、语义更强或更接近别的高编号词。训练产生的语义关系体现在矩阵 $`E`$ 的行向量中。
 
 只收录完整单词会遇到生僻词、拼写变体和未见组合。拆成很小的单位，又会让序列变长。字节对编码（Byte Pair Encoding，BPE）在这两端之间作了一种具体取舍。保留小单位用来组成新片段，给常常相邻的组合单独分配编号。
 
-## 把一份小语料的合并规则学出来 {#count}
+<a name="count"></a>
+
+## 把一份小语料的合并规则学出来
 
 用两个彼此独立的片段 `abab` 和 `aba`。教学版直接从 UTF-8 字节出发，字节编号是 0 到 255。英文字母 `a` 是 97，`b` 是 98。符号之间的竖线表示切分边界。
 
@@ -30,12 +57,12 @@
 | `abab` | 97 · 98 · 97 · 98 | `ab` 两次，`ba` 一次 |
 | `aba` | 97 · 98 · 97 | `ab` 一次，`ba` 一次 |
 
-设第 $s$ 个片段里当前有 $T_s$ 个符号，$x_{s,i}$ 是位置 $i$ 的编号。对相邻对 $(a,b)$，它的频数是
+设第 $`s`$ 个片段里当前有 $`T_s`$ 个符号，$`x_{s,i}`$ 是位置 $`i`$ 的编号。对相邻对 $`(a,b)`$，它的频数是
 
-$$
+```math
 C(a,b)=\sum_s\sum_{i=0}^{T_s-2}
 \mathbf 1[x_{s,i}=a,\ x_{s,i+1}=b].
-$$
+```
 
 上式按片段单独求和，所以前一段的尾字节和后一段的首字节不相邻。若用词频表压缩相同片段，每个片段贡献的计数还要乘出现次数。
 
@@ -43,7 +70,9 @@ $$
 
 第一轮一共减少 3 个位置，第二轮减少 1 个，第三轮又减少 1 个。从原来 7 个字节变成两个符号。这里我们特意让规则学到可以记住整个语料，真实分词器需要用未参与学习的文本检验压缩效果。
 
-## 计数时可以重叠，替换时不能 {#overlap}
+<a name="overlap"></a>
+
+## 计数时可以重叠，替换时不能
 
 把语料换成 `aaaaa`。从相邻位置看，`aa` 出现 4 次，分别从下标 0、1、2、3 开始。若已经把第 0 和第 1 项合成一个新符号，就不能再用第 1 项和第 2 项合并。
 
@@ -51,37 +80,97 @@ $$
 
 再考虑 `abc`，已有规则先合并 `bc`，再合并 `ab`。第一步后只剩 `a · bc`，第二条规则已没有匹配对象。若从左开始永远找最长词，可能变成 `ab · c`。因此要保留合并的优先级。
 
-## 编码时只重放规则 {#implementation}
+<a name="implementation"></a>
+
+## 编码时只重放规则
 
 训练时统计频数、挑选规则，得到固定的词表和合并顺序。使用模型时，新句子到来，沿用已经学到的规则。如果对每个新句都重新编号，模型就会用同一行嵌入表示不同的东西。
 
-<!-- code:tokenizer -->
+<!-- book:code:tokenizer -->
+<a name="code-tokenizer"></a>
 
-`merge` 中的游标命中时前进两格，否则前进一格。`learn` 里的 `zip(row,row[1:])` 把第 $i$ 项和第 $i+1$ 项并排交给计数器。`min` 的比较键先放负计数，频数越高越靠前，再比较原始编号对。这条并列约定只属于当前实现。
+[查看源文件 `tokenizer.py`](../../labs/solutions/tokenizer.py)
+
+```python
+"""5.1 字节级 BPE 教具。词边界由调用方指定，不引入正则预切分。"""
+from collections import Counter
+
+
+def merge(seq, pair, code):
+    """自左向右，不重叠地替换整数对，返回新列表。"""
+    out, i = [], 0
+    while i < len(seq):
+        if i+1 < len(seq) and (seq[i], seq[i+1]) == pair:
+            out.append(code)
+            i += 2
+        else:
+            out.append(seq[i])
+            i += 1
+    return out
+
+
+def learn(words, steps):
+    """每个字符串单独作为一个片段，等频取编号对中字典序最小者。"""
+    rows = [list(w.encode("utf-8")) for w in words]
+    rules = []
+    for code in range(256, 256+steps):
+        counts = Counter((a,b) for row in rows for a,b in zip(row,row[1:]))
+        if not counts:
+            break
+        pair = min(counts, key=lambda p:(-counts[p],p))
+        rules.append(pair)
+        rows = [merge(row, pair, code) for row in rows]
+    return rules
+
+
+def encode(text, rules):
+    """单片段。按训练次序重放规则，不在新输入上学习新规则。"""
+    ids = list(text.encode("utf-8"))
+    for code,pair in enumerate(rules,256):
+        ids = merge(ids,tuple(pair),code)
+    return ids
+
+
+def decode(ids, rules):
+    """先拼接字节，最后一次性解码。"""
+    vocab = [bytes([i]) for i in range(256)]
+    for a,b in rules:
+        vocab.append(vocab[a]+vocab[b])
+    return b"".join(vocab[i] for i in ids).decode("utf-8")
+```
+<!-- /book -->
+
+`merge` 中的游标命中时前进两格，否则前进一格。`learn` 里的 `zip(row,row[1:])` 把第 $`i`$ 项和第 $`i+1`$ 项并排交给计数器。`min` 的比较键先放负计数，频数越高越靠前，再比较原始编号对。这条并列约定只属于当前实现。
 
 `encode` 依次应用训练规则。因为新编号只可能从更早的编号合并而来，本例只需按序走一遍规则清单。工业实现会加速查找和更新受影响的相邻对，还会处理规范化、预切分和特殊词元。教学版主要给你一个可以逐行追踪的版本。
 
-## 一个汉字为什么可能拆成三个词元 {#unicode}
+<a name="unicode"></a>
 
-字符串 `猫` 在 UTF-8 中由十六进制字节 `E7 8C AB` 组成，即十进制 $[231,140,171]$。若没有任何相关合并规则，就保留三个编号。若已学到 `(231,140)` 和 `(256,171)` 两条规则，在这套小词表里整个汉字只需一个新编号 257。
+## 一个汉字为什么可能拆成三个词元
+
+字符串 `猫` 在 UTF-8 中由十六进制字节 `E7 8C AB` 组成，即十进制 $`[231,140,171]`$。若没有任何相关合并规则，就保留三个编号。若已学到 `(231,140)` 和 `(256,171)` 两条规则，在这套小词表里整个汉字只需一个新编号 257。
 
 一个字节可能只是某个字符的中间部分，单独解码会失败。先把每个编号还原成字节片段，把所有片段拼好，再整体按 UTF-8 解码。你可以拿 `猫喜欢鱼`、换行、前导空格和表情做一次往返检查。
 
-$$
-\operatorname{decode}(\operatorname{encode}(s))=s.
-$$
+```math
+{\mathrm{decode}}({\mathrm{encode}}(s))=s.
+```
 
 这条式子适用于本节没有不可逆规范化、保留所有字节、没有截断、也没有跳过特殊词的实现。若另一个分词器提前统一了大小写、空白或 Unicode 形式，应先明确要还原的是哪一个版本的输入。
 
-## 词表越大越划算吗 {#cost}
+<a name="cost"></a>
 
-令词表大小为 $V$，向量宽度为 $D$。输入嵌入矩阵有 $VD$ 个参数。把词表增加 10,000 项，若 $D=1024$，只算输入表就增加 10,240,000 个参数。每个数占 2 字节时约为 19.53 MiB。若输出层与输入表不共享权重，还有一份同量级开销。
+## 词表越大越划算吗
 
-另一方面，假设一批相同文本的序列长度从 1000 变成 800。显式注意力分数表的元素比例是 $(800/1000)^2=0.64$。这是减少了 36% 的配对项，整机运行时间还受词表投影、缓存和实际内核影响。
+令词表大小为 $`V`$，向量宽度为 $`D`$。输入嵌入矩阵有 $`VD`$ 个参数。把词表增加 10,000 项，若 $`D=1024`$，只算输入表就增加 10,240,000 个参数。每个数占 2 字节时约为 19.53 MiB。若输出层与输入表不共享权重，还有一份同量级开销。
+
+另一方面，假设一批相同文本的序列长度从 1000 变成 800。显式注意力分数表的元素比例是 $`(800/1000)^2=0.64`$。这是减少了 36% 的配对项，整机运行时间还受词表投影、缓存和实际内核影响。
 
 分析分词器时，可以对同一份未参与学习的文本记录总字节数、词元数、长样本分位数和是否无损还原。若甲模型把同一句话分成 5 个词元，乙模型分成 20 个，下一节的每词元困惑度也无法直接当成同一单位比较。
 
-## 给一段对话加上可复查的边界 {#chat}
+<a name="chat"></a>
+
+## 给一段对话加上可复查的边界
 
 对话模板（chat template）决定系统说明、用户输入和助手输出怎样排列成模型实际接收的一串词。下面自定义一套可读符号，不能直接拿去替换某个现成模型的模板。
 
@@ -113,18 +202,169 @@ assert ids1 == ids2
 
 `repr` 让多余的换行和空格显形。第二条路径已经从模板拿到控制符，所以再次分词时关闭自动加特殊符号。若模型的模板不支持某个角色，先按该模型的说明检查。不要只靠生成内容看上去正常就认定边界正确。
 
-## 给分词器写三类测试 {#practice}
+<a name="practice"></a>
+
+## 给分词器写三类测试
 
 第一类测规则。输入五个相同字节，检查能否保留最后一个。第二类测往返。输入含多字节字符和连续空格的文本，要求按原样还原。第三类测对话。逐个打印编号对应的词元，确认助手回答前后各出现几次起始符和结束符。
 
-<!-- widget:questions -->
+<!-- book:widget:questions -->
+### 合上笔记，试着回答
+
+**1. aaaaa 里相邻的 aa 有四个。从左向右一次合并后剩几个符号？**
+
+- A. 1
+- B. 2
+- C. 3
+
+<details>
+<summary>核对答案与理由</summary>
+
+**C**　前两项合成一项，中间两项再合成一项，还剩最后一个 a。
+
+</details>
+
+**2. 一份词表里同时有 ab、bc。编码 abc 时谁先合并？**
+
+- A. 取决于学到的合并顺序
+- B. 永远先 ab
+- C. 永远先 bc
+
+<details>
+<summary>核对答案与理由</summary>
+
+**A**　这两个相邻对共享中间符号，先执行的规则会消掉另一个候选。
+
+</details>
+
+**3. 模板已含起始符，二次分词后出现了两个起始符，先查什么？**
+
+- A. 模型隐藏宽度
+- B. 有没有重复自动添加特殊符号
+- C. 采样温度
+
+<details>
+<summary>核对答案与理由</summary>
+
+**B**　把模板直接产生的编号与不自动加特殊符号的二次编码逐项对照。
+
+</details>
+<!-- /book -->
 
 网页里独立实现一条合并规则。在 `labs/unit/tokenizer.py` 补完训练、编码与解码，运行 `python -m labs.check tokenizer`。第 9 章的算术模型会使用明列的字符词表，方便你把一次错误追到特定符号。
 
-<!-- widget:actions -->
+<!-- book:widget:actions -->
+<a name="exercises"></a>
 
-## 参考与阅读建议 {#sources}
+### 从一组数写到一个模块
+
+每道题把输入写成 JSON 数组，每一项对应 `solve` 的一个参数。先独立实现，再用样例核对输出。可以在网页判题，也可以在本地调用 `solve(*args)`。
+
+<a name="exercise-tokenizer"></a>
+
+#### 执行一条不重叠合并规则
+
+给定整数词元序列、相邻编号对和新编号。按原序列从左到右替换，刚合成的编号不再参与本轮匹配。
+
+- seq　非负整数序列。
+- pair　恰好两个非负整数。
+- code　非负整数，表示生成的新词元。
+
+合并后的整数列表，保留未匹配符号的相对顺序。
+
+```python
+def solve(seq, pair, code):
+    # 逐项读取，只有当还能读下一项时才比较编号对。
+    raise NotImplementedError()
+```
+
+[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#tokenizer/ide/tokenizer)
+
+**相邻出现**
+
+输入　`[[1,2,1,2],[1,2],4]`
+
+输出　`[4,4]`
+
+两次替换互不重叠。
+
+<details>
+<summary>逐步提示</summary>
+
+1. 逐项读取，只有当还能读下一项时才比较编号对。
+2. 成功合并前进两格，未匹配前进一格。
+
+</details>
+
+<details>
+<summary>查看本题 4 组测试</summary>
+
+**相邻出现**
+
+```json
+{"input":[[1,2,1,2],[1,2],4],"expected":[4,4]}
+```
+
+两次替换互不重叠。
+
+**重叠对**
+
+```json
+{"input":[[1,1,1],[1,1],9],"expected":[9,1]}
+```
+
+从最左边开始，第三项保留。
+
+**单个符号**
+
+```json
+{"input":[[4],[4,5],6],"expected":[4]}
+```
+
+不能越界读取下一项。
+
+**不能再合并**
+
+```json
+{"input":[[1,2,2],[1,2],1],"expected":[1,2]}
+```
+
+本轮不扫描刚写入的新编号。
+
+</details>
+
+<details>
+<summary>核对参考实现</summary>
+
+```python
+def solve(seq, pair, code):
+    result = []
+    i = 0
+    while i < len(seq):
+        if seq[i:i+2] == pair:
+            result.append(code)
+            i += 2
+        else:
+            result.append(seq[i])
+            i += 1
+    return result
+```
+
+</details>
+
+**完整手写任务**　补全 [labs/unit/tokenizer.py](../../labs/unit/tokenizer.py)，从 仓库或练习包根目录运行 `python -m labs.check tokenizer`。参见[练习包说明](../../labs/README.md)。
+<!-- /book -->
+
+<a name="sources"></a>
+
+## 参考与阅读建议
 
 - [Sennrich 等，子词单元与稀有词](https://arxiv.org/pdf/1508.07909) 解释用相邻合并学习子词的动机。字节起点和并列约定由本节明确指定。
 - [Hugging Face LLM Course，BPE](https://huggingface.co/learn/llm-course/chapter6/5) 参考了频数统计、学习和应用合并规则的分步顺序。
 - [Transformers 对话模板指南](https://huggingface.co/docs/transformers/en/chat_templating) 用于核对生成提示、特殊符号和重复添加的问题。实际语料的边界仍须用选定模型的分词器检查。
+
+<!-- book:footer -->
+---
+
+← 上一节 [4.6 FlashAttention](flash.md)　·　[全书目录](../../README.md#contents)　·　下一节 [5.2 词嵌入与困惑度](gpt.md) →
+<!-- /book -->

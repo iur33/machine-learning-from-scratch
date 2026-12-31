@@ -9,11 +9,12 @@ import {posix,dirname} from 'node:path'
 import {webkit} from 'playwright-core'
 import {zipSync,unzipSync,strToU8} from 'fflate'
 import {readChapter} from './chapters.mjs'
+import {anchor,code,details,questions,workshop} from './reading.mjs'
 import {catalog,guidePages,index} from '../src/catalog.js'
 import {exercises} from '../src/exercises.js'
 const pages=[...guidePages,...catalog],read=f=>readFileSync(f,'utf8')
 const records=JSON.parse(read('.generated/chapters.json'))
-const quiz=JSON.parse(read('.generated/quiz.json'))
+const figureNotes=JSON.parse(read('scripts/figure-notes.json'))
 const name=k=>'chapters/'+(index[k].no==='00'?'':index[k].no+'-')+k+'.md'
 const zip={}
 function put(path,value){
@@ -29,29 +30,6 @@ const internal=(id,section,sub)=>{
   return posix.basename(name(id))+(section?'#'+section:'')
 }
 const linkFor=(id,prefix='')=>'['+(index[id].no==='00'?'':index[id].no+'　')+index[id].short+']('+prefix+posix.basename(name(id))+')'
-const code=(lang,body)=>'```'+lang+'\n'+body.trimEnd()+'\n```'
-const details=(title,body)=>'<details>\n<summary>'+title+'</summary>\n\n'+body+'\n\n</details>'
-const anchor=id=>'<a name="'+id+'"></a>\n\n'
-function questions(id){
-  return '### 合上笔记，试着回答\n\n'+quiz[id].map(([q,answers,key,explain],i)=>
-    '**'+(i+1)+'. '+q+'**\n\n'+answers.map((a,j)=>'- '+('ABC'[j])+'. '+a).join('\n')+'\n\n'+
-    details('核对答案与理由','**'+('ABC'[key])+'**　'+explain)).join('\n\n')
-}
-function workshop(id){
-  if(!exercises[id])return '参见[配套练习说明](../practice/README.md)。'
-  let body='### 从一组数写到一个模块\n\n输入框里的 JSON 外层是参数列表。可在单文件 HTML 的编程练习里运行和判题，也可在 Python 里用 `solve(*args)` 验算。先独立实现，遇到困难再看提示。\n\n'
-  body+=exercises[id].map(t=>{
-    const [key,args,expected,why]=t.cases[0]
-    const demo='输入　`'+JSON.stringify(args)+'`\n\n输出　`'+JSON.stringify(expected)+'`\n\n'+why
-    return anchor('exercise-'+t.id)+'#### '+t.label+'\n\n'+t.goal+'\n\n'+t.inputs.map(x=>'- '+x).join('\n')+'\n\n'+t.output+
-      '\n\n'+code('python',t.starter)+'\n\n**'+key+'**\n\n'+demo+
-      '\n\n'+details('逐步提示',t.hints.map((v,i)=>(i+1)+'. '+v).join('\n'))+
-      '\n\n'+details('核对参考实现',code('python',t.ref))+
-      '\n\n'+details('查看本题 '+t.cases.length+' 组测试',t.cases.map(([title,x,y,s])=>'**'+title+'**\n\n'+
-      code('json',JSON.stringify({input:x,expected:y}))+'\n\n'+(s||'')).join('\n\n'))
-  }).join('\n\n')
-  return body+'\n\n**完整手写任务**　补全 [labs/unit/'+id+'.py](../practice/labs/unit/'+id+'.py)，从 `practice/` 目录运行 `python -m labs.check '+id+'`。参见[练习包说明](../practice/README.md)。'
-}
 let toc='# 从零手写深度学习与大模型后训练\n\n**Markdown 阅读版 · 审阅稿**　'+
   '从 [6.2 LoRA]('+name('lora')+') 或 [4.1 自注意力]('+name('attention')+') 开始。先写出第一步的形状和梯度，再看参考实现。\n\n'+
   '正文、公式、图、代码、练习与测试随包提供。交互图在这里展示初始状态，文中的滑动、切换、导出和即时判题操作可在配套单文件 HTML 里使用。请使用支持数学公式的 Markdown 阅读器，或在 GitHub 上浏览。遵循[练习说明](practice/README.md)在自己的环境中做张量练习。\n\n'+
@@ -66,7 +44,8 @@ put('README.md',toc)
 for(const path of ['COPYING.md','LICENSE','LICENSE-DOCS'])put(path,readFileSync(path))
 put('THIRD_PARTY_NOTICES.md',read('THIRD_PARTY_NOTICES.md').replace('](projects/','](practice/projects/'))
 put('VERIFICATION.md','> 这是随书完整源码的验证记录。这里的模块和项目均在 `practice/` 内。构建脚本和浏览器测试请使用源码包。\n\n'+
-   read('VERIFICATION.md').replace(/\]\(docs\/chapters\/([a-z]+)\.md\)/g,(_,id)=>']('+name(id)+')').replace(/\]\((labs|projects)\//g,(_,dir)=>'](practice/'+dir+'/'))
+   read('VERIFICATION.md').replace('](README.md#contents)','](README.md)').replace('](CONTRIBUTING.md)','](https://github.com/iur33/dl-posttraining-handbook/blob/main/CONTRIBUTING.md)')
+     .replace(/\]\(docs\/chapters\/([a-z]+)\.md\)/g,(_,id)=>']('+name(id)+')').replace(/\]\((labs|projects)\//g,(_,dir)=>'](practice/'+dir+'/'))
 put('SOURCES.md',read('SOURCES.md').replace(/\]\((docs\/(?:chapters|guide)\/[^)]+)\)/g,(_,file)=>']('+name(pages.find(c=>c.file===file).id)+')'))
 for(const [rel,data] of Object.entries(unzipSync(readFileSync('dist/pytorch-labs.zip'))))put('practice/'+rel,data)
 const browser=await webkit.launch()
@@ -90,13 +69,13 @@ try{
       await page.evaluate(async()=>{await document.fonts.ready;await new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(f)))})
       const figures=await page.locator('article .lesson-figure').all()
       for(const [idx,f] of figures.entries()){
-        const label=(await f.locator('figcaption').first().innerText()).split('\n')[0].trim().replace(/[[\]]/g,'')
+        const [label,note]=figureNotes[id+'-'+(idx+1)]
         const file='figures/'+id+'-'+(idx+1)+'.png'
         await f.evaluate(el=>el.scrollIntoView({block:'center'}))
         const bytes=await f.screenshot({animations:'disabled'})
         assert(bytes.length>1300,file)
         put(file,bytes);total++
-        figs.push('!['+info.no+' '+label+'](../'+file+')')
+        figs.push('!['+info.no+' '+label+'](../'+file+')\n\n**图 '+info.no+'-'+(idx+1)+'　'+label+'。** '+note)
       }
     }
     body=body.replace(/^# (.+)$/m,(_,title)=>'# '+(no==='00'?'':no+'　')+title+'\n\n'+intro.trimEnd())

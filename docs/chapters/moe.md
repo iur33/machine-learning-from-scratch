@@ -1,10 +1,31 @@
-# 读懂模型配置与混合专家网络
+# 5.6　读懂模型配置与混合专家网络
 
-> [打开互动版](https://iur33.github.io/dl-posttraining-handbook/#moe) · [网页判题](https://iur33.github.io/dl-posttraining-handbook/#moe/ide) · [手写接口](../../labs/unit/moe.py) · [参考实现](../../labs/solutions/moe.py) <!-- handbook-navigation -->
+<!-- book:header -->
+[全书目录](../../README.md#contents)　·　[第 5 章　语言模型与推理](../../README.md#chapter-5)　·　[代码](#code-moe)　·　[手写练习](#exercises)　·　[互动版（可操作图示）](https://iur33.github.io/dl-posttraining-handbook/#moe)　·　[网页判题](https://iur33.github.io/dl-posttraining-handbook/#moe/ide)
+
+建议先读　[4.5 Transformer Block](block.md)
+
+<details>
+<summary>本节目录</summary>
+
+- [01　先分清架构、权重和模板](#files)
+- [02　按轴推算一层权重与缓存](#budget)
+- [03　怎样比较不同解码器](#families)
+- [04　把一个前馈层改成一组专家](#route)
+- [05　手算一条路由和它的梯度](#numbers)
+- [06　参数可用量、激活量和通信量](#cost)
+- [07　先按专家收集，再按原位置加回](#torch)
+- [08　把配置和算子连起来](#practice)
+- [09　参考与阅读建议](#sources)
+
+</details>
+<!-- /book -->
 
 拿到一份模型配置，看到隐藏宽度是 1024，注意力有 16 个头。能直接断言每头宽度是 64 吗？先读两份真实配置，看看哪一步会算错。随后我们用三个小函数替换解码器里的前馈网络，理解混合专家怎样为每个词挑选计算路径。
 
-## 先分清架构、权重和模板 {#files}
+<a name="files"></a>
+
+## 先分清架构、权重和模板
 
 架构配置说明创建多少层、每层有哪些计算。权重文件保存训练出来的数字。分词器和对话模板规定字符串怎样变成这些层所接受的编号。使用同系列的名字，不能保证三个部分可以任意交换。
 
@@ -22,30 +43,34 @@
 
 你可以用 [Qwen2.5-0.5B 的配置](https://huggingface.co/Qwen/Qwen2.5-0.5B/blob/main/config.json) 和 [Qwen3-0.6B 的配置](https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/config.json) 逐项复核。上表只描述这两个具体版本，训练复现还应记录仓库修订号。
 
-第 4 章要求各头宽度加起来等于 $D$，这是教学模型的设计选择。第二份配置明确给出 $d=128$。查询宽度是 $16\times128=2048$，与残差通道的 1024 不同。查询投影先扩大宽度，输出投影再把各头的结果映射回 1024，残差仍可以相加。
+第 4 章要求各头宽度加起来等于 $`D`$，这是教学模型的设计选择。第二份配置明确给出 $`d=128`$。查询宽度是 $`16\times128=2048`$，与残差通道的 1024 不同。查询投影先扩大宽度，输出投影再把各头的结果映射回 1024，残差仍可以相加。
 
-## 按轴推算一层权重与缓存 {#budget}
+<a name="budget"></a>
 
-设每个值头也有 $d$ 个特征。每个词的输入是一个长度 $D$ 的行向量。以下写数学右乘形状，转成 `nn.Linear.weight` 时再交换两轴。
+## 按轴推算一层权重与缓存
+
+设每个值头也有 $`d`$ 个特征。每个词的输入是一个长度 $`D`$ 的行向量。以下写数学右乘形状，转成 `nn.Linear.weight` 时再交换两轴。
 
 | 变换 | 权重形状 | 第二份配置中的尺寸 |
 |---|---|---|
-| 查询 | $D\times H_qd$ | $1024\times2048$ |
-| 键 | $D\times H_{kv}d$ | $1024\times1024$ |
-| 值 | $D\times H_{kv}d$ | $1024\times1024$ |
-| 输出 | $H_qd\times D$ | $2048\times1024$ |
+| 查询 | $`D\times H_qd`$ | $`1024\times2048`$ |
+| 键 | $`D\times H_{kv}d`$ | $`1024\times1024`$ |
+| 值 | $`D\times H_{kv}d`$ | $`1024\times1024`$ |
+| 输出 | $`H_qd\times D`$ | $`2048\times1024`$ |
 
-只数四张矩阵的元素，忽略偏置、额外归一化和其他模块。两张矩阵使用 $H_q$，两张使用 $H_{kv}$，所以总数为
+只数四张矩阵的元素，忽略偏置、额外归一化和其他模块。两张矩阵使用 $`H_q`$，两张使用 $`H_{kv}`$，所以总数为
 
-$$
+```math
 P_{\rm att}=2Dd(H_q+H_{kv}).
-$$
+```
 
-代入第二份配置得到 $2\times1024\times128\times24=6\,291\,456$。若套用第 4.2 节固定宽度、各头独立键值的 $4D^2$，只会得到 4,194,304。
+代入第二份配置得到 $`2\times1024\times128\times24=6\,291\,456`$。若套用第 4.2 节固定宽度、各头独立键值的 $`4D^2`$，只会得到 4,194,304。
 
-再看每新增一个词的 KV 缓存，所有层都按相同布局、单样本、每元素两字节。第一份配置为 $2\times24\times2\times64\times2=12288$ 字节。第二份为 $2\times28\times8\times128\times2=114688$ 字节。换成二进制单位，分别是 12 KiB 和 112 KiB。模型名称中的参数量只差一个小档，缓存增长速度却可能相差很大。
+再看每新增一个词的 KV 缓存，所有层都按相同布局、单样本、每元素两字节。第一份配置为 $`2\times24\times2\times64\times2=12288`$ 字节。第二份为 $`2\times28\times8\times128\times2=114688`$ 字节。换成二进制单位，分别是 12 KiB 和 112 KiB。模型名称中的参数量只差一个小档，缓存增长速度却可能相差很大。
 
-## 怎样比较不同解码器 {#families}
+<a name="families"></a>
+
+## 怎样比较不同解码器
 
 从结构上读一个新模型时，可以拿熟悉的 Block 做对照，依次检查位置、归一化、注意力头、前馈网络和权重共享。
 
@@ -58,82 +83,259 @@ $$
 
 表中每一行只挑了一个或几个有辨识度的差异。具体实现还可能有滑动窗口、门控注意力、共享专家或混合层。以对应版本的配置和模型代码为准。
 
-## 把一个前馈层改成一组专家 {#route}
+<a name="route"></a>
 
-混合专家（Mixture of Experts，MoE）在这里指一个稀疏前馈层。把一批有效位置展平成 $N$ 行，每行是 $D$ 维特征。准备 $E$ 个专家 $f_e$，每个专家都能把一行 $D$ 维输入映射回 $D$ 维。另有一个小型路由器，决定每行调用哪几个专家。
+## 把一个前馈层改成一组专家
 
-$$
+混合专家（Mixture of Experts，MoE）在这里指一个稀疏前馈层。把一批有效位置展平成 $`N`$ 行，每行是 $`D`$ 维特征。准备 $`E`$ 个专家 $`f_e`$，每个专家都能把一行 $`D`$ 维输入映射回 $`D`$ 维。另有一个小型路由器，决定每行调用哪几个专家。
+
+```math
 S=XW_r,\qquad
 X\in\mathbb R^{N\times D},\qquad
 W_r\in\mathbb R^{D\times E}.
-$$
+```
 
-第 $i$ 行有 $E$ 个路由分数，保留最大的 $k$ 项，索引集合记为 $A_i$。本节在入选的项上重新归一化。每个词都有自己的入选集合。
+第 $`i`$ 行有 $`E`$ 个路由分数，保留最大的 $`k`$ 项，索引集合记为 $`A_i`$。本节在入选的项上重新归一化。每个词都有自己的入选集合。
 
-$$
+```math
 g_{ie}=\frac{\exp S_{ie}}{\sum_{j\in A_i}\exp S_{ij}},
 \quad e\in A_i.
-$$
+```
 
-$$
+```math
 y_i=\sum_{e\in A_i}g_{ie}f_e(x_i).
-$$
+```
 
 归一化只沿入选专家轴。它和自注意力的权重有相似之处，但两次读取的对象不同。注意力读取其他位置的值，专家层把同一个位置交给不同非线性函数计算。
 
-<!-- widget:moe -->
+<!-- book:widget:moe -->
+![图 5.6-1　两个入选专家的输出如何合并](../images/figures/moe-1.png)
 
-## 手算一条路由和它的梯度 {#numbers}
+**图 5.6-1　两个入选专家的输出如何合并。** 路由器选中专家 0 和 1，归一化后的权重约为 25% 和 75%。它们的输出分别为 2 和 6，加权后得到 5。专家 2 的输出再大也没有参与这次求和。 [打开交互图](https://iur33.github.io/dl-posttraining-handbook/#moe/route)
+<!-- /book -->
 
-给一个词的三个专家打分 $[0,\ln3,-1]$，取 $k=2$。选中编号 1 和 0，按这个顺序得到门值 $[3/4,1/4]$。设三个专家对当前词的标量输出分别是 2、6、100。
+<a name="numbers"></a>
 
-$$
+## 手算一条路由和它的梯度
+
+给一个词的三个专家打分 $`[0,\ln3,-1]`$，取 $`k=2`$。选中编号 1 和 0，按这个顺序得到门值 $`[3/4,1/4]`$。设三个专家对当前词的标量输出分别是 2、6、100。
+
+```math
 y=\tfrac34\cdot6+\tfrac14\cdot2=5.
-$$
+```
 
 第三个专家的输出再大，这个词也没有使用它。假设入选集合固定，且上游标量梯度为 1。把第 1.3 节的 Softmax 导数代入，任一入选分数的局部导数为
 
-$$
+```math
 \frac{\partial y}{\partial S_j}
 =\sum_{e\in A}f_e(x)g_e(\mathbf1[e=j]-g_j)
 =g_j(f_j(x)-y).
-$$
+```
 
-对编号 1 的导数是 $0.75(6-5)=0.75$，对编号 0 的导数是 $0.25(2-5)=-0.75$。这两项相加为 0，与所有分数同时平移不改变权重一致。
+对编号 1 的导数是 $`0.75(6-5)=0.75`$，对编号 0 的导数是 $`0.25(2-5)=-0.75`$。这两项相加为 0，与所有分数同时平移不改变权重一致。
 
 如果只选一个专家并且在这一项上重新归一化，门值恒为 1。固定选择时，主损失沿这条归一化门值路径给出的路由梯度是 0。实际的 Top-1 路由可以采用保留全体 Softmax 中被选项的概率、辅助损失等设计。求导时先写清具体定义。两个分数交换入选次序的边界上，离散选择本身也没有普通光滑导数。
 
-## 参数可用量、激活量和通信量 {#cost}
+<a name="cost"></a>
 
-假设一个门控专家含 $3DF$ 个权重，忽略偏置。每层存放 $E$ 份专家，另外还有 $DE$ 个路由参数。单个词只使用 $k$ 份专家的主要矩阵计算。
+## 参数可用量、激活量和通信量
 
-$$
+假设一个门控专家含 $`3DF`$ 个权重，忽略偏置。每层存放 $`E`$ 份专家，另外还有 $`DE`$ 个路由参数。单个词只使用 $`k`$ 份专家的主要矩阵计算。
+
+```math
 P_{\rm store}=3EDF+DE,\qquad
 P_{\rm token}=3kDF+DE.
-$$
+```
 
-取 $D=4,F=8,E=3,k=2$。每个专家有 96 个参数，路由器有 12 个，合计存放 300 个。单个词主要经过 204 个。若同一批不同的词选到了不同的专家，整个批次可能需要访问全部 300 个数。
+取 $`D=4,F=8,E=3,k=2`$。每个专家有 96 个参数，路由器有 12 个，合计存放 300 个。单个词主要经过 204 个。若同一批不同的词选到了不同的专家，整个批次可能需要访问全部 300 个数。
 
 把专家分别放在不同显卡上，还需要把每个词的向量送给入选专家，再把输出拿回来。假如 100 个词都选了同两个专家，其他设备就可能等待。观察每个专家接到的词数、实际耗时和丢弃率，往往比只看平均激活参数更有用。
 
-## 先按专家收集，再按原位置加回 {#torch}
+<a name="torch"></a>
 
-<!-- code:moe -->
+## 先按专家收集，再按原位置加回
 
-`ids` 的形状是 $[N,k]$，每行存一个词选中的编号。对专家 $i$，`nonzero` 同时给出两列索引。`row` 是原词所在的行，`slot` 是这个专家在本行的第几个入选项。拿权重需要两个索引，返回结果只按原行号加回。
+<!-- book:code:moe -->
+<a name="code-moe"></a>
 
-如果写成 `out[row] = y`，后处理的专家会盖掉前一个专家的贡献。小心另一种漏测方式。用 $k=1$ 时根本没有重叠，覆盖和相加正好等价。至少要有两个输出不同的专家同时选中。
+[查看源文件 `moe.py`](../../labs/solutions/moe.py)
 
-## 把配置和算子连起来 {#practice}
+```python
+"""5.6 教学用稀疏路由。每个专家都是从 D 到 D 的函数。"""
+import torch
 
-<!-- widget:questions -->
+
+def route(x, logits, experts, k):
+    """x: [N,D]，logits: [N,E]。返回输出、各专家接收次数、归一化门值。"""
+    if logits.size(1) != len(experts) or not 1 <= k <= len(experts):
+        raise ValueError("专家数量或 k 不合法")
+    ids = torch.argsort(logits,dim=1,descending=True,stable=True)[:,:k]
+    weight = logits.gather(1,ids).softmax(-1)
+    out = torch.zeros_like(x)
+    for i,expert in enumerate(experts):
+        row,slot = (ids == i).nonzero(as_tuple=True)
+        if row.numel():
+            y = expert(x[row]) * weight[row,slot,None]
+            out = out.index_add(0,row,y)
+    count = torch.bincount(ids.flatten(),minlength=len(experts))
+    return out,count,weight
+```
+<!-- /book -->
+
+`ids` 的形状是 $`[N,k]`$，每行存一个词选中的编号。对专家 $`i`$，`nonzero` 同时给出两列索引。`row` 是原词所在的行，`slot` 是这个专家在本行的第几个入选项。拿权重需要两个索引，返回结果只按原行号加回。
+
+如果写成 `out[row] = y`，后处理的专家会盖掉前一个专家的贡献。小心另一种漏测方式。用 $`k=1`$ 时根本没有重叠，覆盖和相加正好等价。至少要有两个输出不同的专家同时选中。
+
+<a name="practice"></a>
+
+## 把配置和算子连起来
+
+<!-- book:widget:questions -->
+### 合上笔记，试着回答
+
+**1. 模型宽度 1024，有 16 个查询头，配置另给每头 128 维。查询投影宽度是多少？**
+
+- A. 64
+- B. 1024
+- C. 2048
+
+<details>
+<summary>核对答案与理由</summary>
+
+**C**　16 × 128 = 2048，输出投影再映射回残差宽度。
+
+</details>
+
+**2. 三个专家输出 2、6、100，只选前两个，权重 1/4、3/4。结果是多少？**
+
+- A. 5
+- B. 6
+- C. 27
+
+<details>
+<summary>核对答案与理由</summary>
+
+**A**　只按入选专家的权重求和。100 对这一词没有贡献。
+
+</details>
+
+**3. 4 个有效词，每词选 2 个专家，不丢词。所有专家接收次数之和是多少？**
+
+- A. 4
+- B. 8
+- C. 由专家输出决定
+
+<details>
+<summary>核对答案与理由</summary>
+
+**B**　每个词恰好产生两次分发。负载均衡改变各专家的份额，合计次数不变。
+
+</details>
+<!-- /book -->
 
 网页题练习一个词经过三个标量专家。PyTorch 练习在 `labs/unit/moe.py`，运行 `python -m labs.check moe`。测试用一条独立的稠密计算路线作对照，分别检查输出、路由分数梯度、每个专家收到的词数和同分时的次序。完成后，再从两份小模型配置手算一次 LoRA 加在查询投影上的参数量。
 
-<!-- widget:actions -->
+<!-- book:widget:actions -->
+<a name="exercises"></a>
 
-## 参考与阅读建议 {#sources}
+### 从一组数写到一个模块
+
+每道题把输入写成 JSON 数组，每一项对应 `solve` 的一个参数。先独立实现，再用样例核对输出。可以在网页判题，也可以在本地调用 `solve(*args)`。
+
+<a name="exercise-moe"></a>
+
+#### 按门控分数合并专家输出
+
+单个词元有 E 个候选专家。选分数最高的 k 个，对选中者做稳定 Softmax，返回标量加权和及入选编号。并列时编号小者优先。
+
+- s　路由分数，v　对应的专家标量输出。
+- k　介于 1 和专家数之间。
+
+返回 [加权和, 入选编号列表]，编号按分数降序。
+
+```python
+import math
+
+def solve(s, v, k):
+    # 把负分数和编号组成排序键。
+    raise NotImplementedError()
+```
+
+[打开本题，运行或提交代码](https://iur33.github.io/dl-posttraining-handbook/#moe/ide/moe)
+
+**两个专家**
+
+输入　`[[0,1.0986122886681098,-1],[2,6,100],2]`
+
+输出　`[5,[1,0]]`
+
+选中者的概率为 3/4 与 1/4。
+
+<details>
+<summary>逐步提示</summary>
+
+1. 把负分数和编号组成排序键。
+2. 只对入选分数求归一化。
+
+</details>
+
+<details>
+<summary>查看本题 3 组测试</summary>
+
+**两个专家**
+
+```json
+{"input":[[0,1.0986122886681098,-1],[2,6,100],2],"expected":[5,[1,0]]}
+```
+
+选中者的概率为 3/4 与 1/4。
+
+**并列**
+
+```json
+{"input":[[2,2,2],[1,2,3],1],"expected":[1,[0]]}
+```
+
+同分优先第 0 个。
+
+**极大分数**
+
+```json
+{"input":[[1000,0,1000],[2,6,4],2],"expected":[3,[0,2]]}
+```
+
+先减最大值。
+
+</details>
+
+<details>
+<summary>核对参考实现</summary>
+
+```python
+import math
+
+def solve(s, v, k):
+    pick = sorted(range(len(s)), key=lambda i:(-s[i],i))[:k]
+    w = [math.exp(s[i]-s[pick[0]]) for i in pick]
+    y = sum(a*v[i] for a,i in zip(w,pick))/sum(w)
+    return [y,pick]
+```
+
+</details>
+
+**完整手写任务**　补全 [labs/unit/moe.py](../../labs/unit/moe.py)，从 仓库或练习包根目录运行 `python -m labs.check moe`。参见[练习包说明](../../labs/README.md)。
+<!-- /book -->
+
+<a name="sources"></a>
+
+## 参考与阅读建议
 
 - [GPT-2 文档](https://huggingface.co/docs/transformers/en/model_doc/gpt2) 与 [LLaMA 论文](https://arxiv.org/pdf/2302.13971) 用于对照位置处理和解码器块的差异。
 - [Mixtral of Experts](https://arxiv.org/pdf/2401.04088) 说明稀疏前馈专家及每词路由。本节的三个标量专家是为求导而设的例子。
 - [Switch Transformers](https://arxiv.org/abs/2101.03961) 讨论单专家路由和负载平衡。阅读时注意其门值定义与本节入选后归一化的区别。
+
+<!-- book:footer -->
+---
+
+← 上一节 [5.5 从头训练 MiniGPT](minigpt.md)　·　[全书目录](../../README.md#contents)　·　下一节 [6.1 SFT 与多轮标签](sft.md) →
+<!-- /book -->
