@@ -129,6 +129,6 @@ const x=computed(()=>2*(1-weight.value)+(v.value?2:0)*weight.value)
     <Icon name="arrow" :size="22"/>
     <div><span>第 2 行输出</span><b>[{{x.toFixed(2)}}, {{(4*weight).toFixed(2)}}]</b></div>
   </div>
-  <div class="figure-foot">沿用 4.1 的单位输入及键。每次只变一个投影的第二行，两种改变均能使用秩 1 增量实现。</div>
+  <div class="figure-foot">沿用 4.1 两词算例的输入与键。两个开关分别改变查询、值投影的第二行，各自只需秩 1 的增量。</div>
 </figure>
 </template>

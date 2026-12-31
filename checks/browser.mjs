@@ -112,6 +112,21 @@ async function workflow(){
  await wrap.click()
  assert(await fits(),'gradient command did not wrap')
  assert.equal(await shell.textContent(),raw)
+ // The shortcut appears only after scrolling. A page at the top cannot catch text covered by it.
+ for(const width of [320,344,345,384,385,390,680,681,920,921,1119,1120,1320]){
+   await page.setViewportSize({width,height:820})
+   await page.evaluate(()=>scrollTo(0,900))
+   await visible('.to-top')
+   const fitsBar=await loc('.to-top').evaluate(el=>{
+     const box=el.getBoundingClientRect(), bar=el.closest('.bar')
+     const inside=box.bottom<=bar.getBoundingClientRect().bottom+1
+     const beside=box.left>=document.querySelector('#reading').getBoundingClientRect().right
+     return (inside||beside)&&bar.scrollWidth<=bar.clientWidth+1&&box.right<=innerWidth
+   })
+   assert(fitsBar,'scroll shortcut overlaps the reader at '+width)
+   await btn('回到顶部').click()
+   await page.waitForFunction(()=>scrollY===0&&!document.querySelector('.to-top'))
+ }
  await page.setViewportSize({width:1320,height:860})
  await follow('guide/sources')
  await visible('#source-topic')
@@ -135,8 +150,10 @@ async function workflow(){
  assert.equal(await loc('.token-grid button.blocked').count(),2)
  await click('.outline a[href="#attention/shapes"]')
  await page.waitForFunction(()=>Math.abs(document.querySelector('#attention-shapes').getBoundingClientRect().top-93)<15)
+ assert.match(await text('.matrices+.figure-readout'),/“它” × 第 1 列“小猫”[\s\S]*2 × 2 \+ 0.2 × 0 = 4/)
  await click('.last-matrix button')
- assert.match(await text('.matrices+.figure-readout'),/= 1/)
+ assert.match(await text('.matrices+.figure-readout'),/1 × 2 \+ 0 × 0 = 2/)
+ assert.equal(await text('.grid-heat button[aria-pressed=true]'),'0.679')
  await click('.tex summary')
  assert((await loc('.tex[open] code').first().textContent()).length>8)
  await click('.heat-options input')

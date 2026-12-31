@@ -7,6 +7,7 @@ const trials=ref(3),hits=ref(2)
 const like=(p,a)=>Math.pow(p,hits.value+a)*Math.pow(1-p,trials.value-hits.value+a)
 const peak=a=>(hits.value+a)/(trials.value+2*a)
 const coords=a=>Array.from({length:101},(_,i)=>[26+4.68*i,156-136*like(i/100,a)/like(peak(a),a)].join(',')).join(' ')
+const categories=['猫','狗','车']
 const z=ref([Math.log(2),0,0]),t=ref(1),target=ref(1),smooth=ref(0)
 function softmax(z,T){
  const top=Math.max(...z),u=z.map(v=>Math.exp((v-top)/T))
@@ -67,8 +68,8 @@ const gain=computed(()=>impurity(treeY)-branches.value.reduce((s,b)=>s+b.length*
  <div class="sm-chart">
    <small>类别</small><small>分数 z</small><small>预测概率</small><small>目标</small><small>分数梯度</small>
    <template v-for="(v,i) of probs" :key="i">
-    <button :aria-pressed="target===i" :aria-label="'真实类别 '+i" @click="target=i">{{i}}</button>
-    <label><input type="range" :aria-label="'类别 '+i+' 的分数'" min="-3" max="3" step="any" v-model.number="z[i]">{{f(z[i])}}</label>
+    <button :aria-pressed="target===i" :aria-label="'真实类别 '+categories[i]+'，编号 '+i" @click="target=i">{{categories[i]}} {{i}}</button>
+    <label><input type="range" :aria-label="categories[i]+'的分数'" min="-3" max="3" step="any" v-model.number="z[i]">{{f(z[i])}}</label>
     <div><i :style="{width:100*v+'%'}"></i><span>{{f(v)}}</span></div>
     <span>{{f(label[i])}}</span>
     <b :class="{minus:v<label[i]}">{{f((v-label[i])/t)}}</b>
@@ -78,16 +79,16 @@ const gain=computed(()=>impurity(treeY)-branches.value.reduce((s,b)=>s+b.length*
   <label>温度 T <b>{{t.toFixed(2)}}</b><input type="range" min=".25" max="3" step=".05" v-model.number="t"></label>
   <label>标签平滑 ε <b>{{smooth.toFixed(2)}}</b><input type="range" min="0" max=".6" step=".05" v-model.number="smooth"></label>
  </div>
- <div class="figure-readout"><span>点类别选真实标签，拖动分数。负梯度表示下降一步会提高该分数。</span><strong>交叉熵 {{loss.toFixed(4)}}</strong></div>
+ <div class="figure-readout"><span>当前标签是{{categories[target]}}。点类别换标签，拖动分数看概率怎样分配。</span><strong>交叉熵 {{loss.toFixed(4)}}</strong></div>
 </figure>
 <figure v-else-if="name==='divergence'" class="lesson-figure tfig">
-  <figcaption><div><Icon name="sliders"/>把两份分布交换方向</div><button class="mini" @click="swap">交换 P 与 Q</button></figcaption>
-  <div class="dist-box"><div v-for="(v,i) in [p,q]" :key="i"><b>{{i?'Q':'P'}}</b><div><span :style="{width:v*100+'%'}"></span></div><small>{{v.toFixed(2)}} / {{(1-v).toFixed(2)}}</small></div></div>
+  <figcaption><div><Icon name="sliders"/>猫与狗的概率</div><button class="mini" @click="swap">交换 P 与 Q</button></figcaption>
+  <div class="dist-box"><div v-for="(v,i) in [p,q]" :key="i"><b>{{i?'Q':'P'}}</b><div><span :style="{width:v*100+'%'}"></span></div><small>猫 {{v.toFixed(2)}}　狗 {{(1-v).toFixed(2)}}</small></div></div>
   <div class="lab-sliders">
-    <label>第一类 P <b>{{p.toFixed(2)}}</b><input type="range" min=".01" max=".99" step=".01" v-model.number="p"></label>
-    <label>第一类 Q <b>{{q.toFixed(2)}}</b><input type="range" min=".01" max=".99" step=".01" v-model.number="q"></label>
+    <label>P 中猫的概率 <b>{{p.toFixed(2)}}</b><input type="range" min=".01" max=".99" step=".01" v-model.number="p"></label>
+    <label>Q 中猫的概率 <b>{{q.toFixed(2)}}</b><input type="range" min=".01" max=".99" step=".01" v-model.number="q"></label>
   </div>
-  <div class="tf-foot"><span>H(P) <b>{{f(ent(p,p))}}</b></span><span>H(P,Q) <b>{{f(ent(p,q))}}</b></span></div>
+  <div class="tf-foot"><span>熵 H(P) <b>{{f(ent(p,p))}}</b></span><span>交叉熵 H(P,Q) <b>{{f(ent(p,q))}}</b></span></div>
   <div class="figure-readout"><strong>KL(P ‖ Q)　{{div(p,q).toFixed(5)}}</strong><span>KL(Q ‖ P)　{{div(q,p).toFixed(5)}}</span></div>
 </figure>
 <figure v-else-if="name==='roc'" class="lesson-figure tfig">

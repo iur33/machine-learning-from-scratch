@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {catalog} from '../src/catalog.js'
 import {checkAffine} from './affine.mjs'
+import {checkExamples} from './examples.mjs'
 
 const quizzes=JSON.parse(readFileSync('.generated/quiz.json','utf8'))
 const browser=process.env.BOOK_BROWSER==='chrome'?await chromium.launch({channel:'chrome',headless:true}):await webkit.launch()
@@ -20,8 +21,9 @@ async function route(id){
 }
 try{
   await page.goto(url)
-  for(const {id} of catalog){
+  for(const {id,no} of catalog){
     await route(id)
+    await checkExamples(page,{id,no})
     if(id==='axes')await checkAffine(page)
     const result=await page.evaluate(async({questions})=>{
       const select=(el,query)=>[...el.querySelectorAll(query)]

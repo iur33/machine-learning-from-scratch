@@ -213,6 +213,8 @@ kbd,code,pre{font-family:var(--mono);font-variant-ligatures:none}
   :root{--left:224px}
   .page{grid-template-columns:var(--left) minmax(0,1fr)}
   .outline{display:none}
+  /* Keep the scroll shortcut out of the text and figure controls. */
+  .to-top{position:static;border:none;box-shadow:none;background:none}
   .mobile-outline{display:flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;margin-left:auto;color:var(--green)}
   .mobile-outline svg{color:inherit}
   .bar{gap:20px}
@@ -265,7 +267,6 @@ kbd,code,pre{font-family:var(--mono);font-variant-ligatures:none}
   .menu-title{font-size:14px}
   .pop-head{margin-bottom:11px}
   .menu-title a:last-child{font-size:12px;gap:4px}
-  .to-top{right:12px;bottom:15px}
   .pop-body .chapter-actions{gap:9px}
   .chapter-actions .btn{padding-inline:11px}
 }
@@ -276,6 +277,11 @@ kbd,code,pre{font-family:var(--mono);font-variant-ligatures:none}
   .crumb{font-size:11px}
   .pop-body{padding-inline:12px}
   .pop-body .btn{font-size:13px;padding-inline:7px}
+}
+@media(max-width:344px){
+  .brand{font-size:16px;gap:3px}
+  .brand svg{width:23px}
+  .bar{padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{

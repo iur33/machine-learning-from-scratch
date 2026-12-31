@@ -14,9 +14,9 @@ const adj=computed(()=>(skip.value?1:0)+deriv.value)
    <button v-for="j in 9" :key="j" :class="{used:Math.abs(j-1-index)<=count+1-k,middle:index===j-1&&k===count+1}" :aria-label="'追踪第 '+j+' 个输出'" @click="index=j-1">{{j}}</button>
   </div>
  </div>
- <div class="tf-caption">核宽 3，步幅 1，两边各补 1 个零。点位置更换输出。绿色覆盖实际输入，理论感受野宽 {{1+2*count}}。</div>
+ <div class="tf-caption">格内是位置编号。核宽 3、步幅 1，两端各补一个零。绿色覆盖实际输入，理论感受野宽 {{1+2*count}}。</div>
  <div class="tf-foot"><span>局部支路 F′ = <b>{{deriv}}</b></span><label><input type="checkbox" v-model="skip">保留恒等跳连</label></div>
- <div class="lab-sliders"><label>一维导数示例 <input type="range" v-model.number="deriv" min="-1" max="1" step=".1"></label></div>
+ <div class="lab-sliders"><label>每层支路的导数 <input type="range" v-model.number="deriv" min="-1" max="1" step=".1"></label></div>
  <div class="figure-readout"><span>每层相同局部导数，沿 {{count}} 层回传</span><strong>({{skip?1:0}} + {{deriv}}) ^ {{count}} = {{(adj**count).toFixed(3)}}</strong></div>
 </figure>
 </template>

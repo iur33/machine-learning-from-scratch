@@ -5,6 +5,9 @@
   overflow:clip;box-shadow:0 3px 10px #101c2b03;
 }
 .intro .lesson-figure{margin-top:23px}
+.figure-notes{margin:-14px 0 24px;color:var(--muted);font-size:calc(14px * var(--reading-size));line-height:1.85;overflow-wrap:anywhere;text-wrap:pretty}
+.figure-notes strong{margin-right:.7em;font-weight:630;color:var(--green);white-space:nowrap}
+@media(max-width:680px){.figure-notes{margin:-11px 0 21px;font-size:calc(13.5px * var(--reading-size))}}
 .lesson-figure figcaption,.lesson-figure figcaption>div,.switcher,.figure-readout,.check-title,.rankbar,.rankbar label,.heat-options label,.ranger span,.transfer-controls,.transfer-controls label,.transfer-result,.step-tabs,.comparison label,.choices{display:flex;align-items:center}
 .lesson-figure figcaption{padding:14px var(--pad);gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);min-height:56px}
 .lesson-figure figcaption>div:first-child{font-weight:640;gap:9px;font-size:15px;color:var(--ink)}
@@ -44,12 +47,13 @@
 .figure-readout span{flex:1 1 auto}
 .figure-readout code,.figure-readout b{font-size:13px}
 .figure-readout .mini{margin-left:auto}
+.matrix-key{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.5em;color:var(--sub);font-size:13px;padding:15px 10px 0}
 .matrices{display:flex;justify-content:space-evenly;align-items:center;gap:7px;padding:20px 12px;flex-wrap:wrap}
 .matrices>div{text-align:center}
 .matrices b{font-weight:630;font-size:15px}
 .matrices b small{margin-left:4px;font:12px var(--mono);color:var(--sub)}
-.mat{display:grid;grid-template-columns:repeat(var(--cols),clamp(22px,2vw,29px));gap:2px;position:relative;border-left:1.5px solid var(--muted);border-right:1.5px solid var(--muted);border-radius:3px;padding:1px 5px;margin-top:7px}
-.mat button{height:29px;border-radius:4px;font:13px var(--mono);background:var(--soft)}
+.mat{display:grid;grid-template-columns:repeat(var(--cols),clamp(36px,3vw,43px));gap:2px;position:relative;border-left:1.5px solid var(--muted);border-right:1.5px solid var(--muted);border-radius:3px;padding:1px 5px;margin-top:7px}
+.mat button{height:34px;padding:0 1px;border-radius:4px;font:13px var(--mono);background:var(--soft)}
 .mat button.hl{color:var(--blue);background:var(--pale-blue);font-weight:bold}
 .mat button.hl2{color:var(--amber);background:var(--pale-orange);font-weight:bold}
 .mat button.lit,.mat button:hover{color:var(--bg);background:var(--green)}
@@ -112,8 +116,8 @@
   .grid-heat{grid-template-columns:36px repeat(4,minmax(0,1fr))}
   .grid-heat button{font-size:12px}
   .budget-input{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-  .mat{grid-template-columns:repeat(var(--cols),22px)}
-  .mat button{height:25px}
+  .mat{grid-template-columns:repeat(var(--cols),34px)}
+  .mat button{height:31px;font-size:12px}
   .transfer-result{gap:6px;padding-top:0}
   .transfer-result>div{padding:12px 5px}
   .transfer-result b{font-size:13px}
@@ -131,7 +135,10 @@
   .schema-label{font-size:19px}
   .key,.lesson-figure figcaption>.key{display:none}
   .portion{display:none}
-  .matrices{gap:14px 7px}
+  .matrix-key{gap:6px 12px;font-size:12px}
+  .matrices{gap:14px 6px;padding-inline:5px}
+  .matrices>div:not(.last-matrix) .mat{grid-template-columns:repeat(var(--cols),min(8.75vw,35px));padding-inline:2px}
+  .matrices .last-matrix .mat{grid-template-columns:repeat(var(--cols),min(13vw,46px))}
   .matrices>span:nth-child(4){display:none}
   .last-matrix{flex-basis:100%}
   .last-matrix .mat{width:max-content;margin:6px auto 0}
@@ -144,7 +151,8 @@
   .figure-foot strong{margin-left:0}
 }
 @media(max-width:365px){
-  .mat{grid-template-columns:repeat(var(--cols),20px)}
+  .matrices>div:not(.last-matrix) .mat button{font-size:11px}
+  .matrix-key{gap:5px 8px;font-size:11px}
   .lesson-figure figcaption>div:first-child svg{display:none}
   .grid-heat button{font-size:10.5px}
   .transfer-result b{font-size:11px}

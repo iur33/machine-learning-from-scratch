@@ -3,10 +3,14 @@ import {ref,computed,watch} from 'vue'
 import Icon from './Icon.vue'
 defineProps({name:String})
 const ratio=ref(1.5), eps=ref(.2), move=ref(0), method=ref(0)
-const factor=a=>a===1?Math.min(ratio.value,1+eps.value):Math.max(ratio.value,1-eps.value)
+// The worked example and its test batch use advantages +2 and −2.
+const knee=a=>1+Math.sign(a)*eps.value
+const atKnee=a=>Math.abs(ratio.value-knee(a))<1e-9
+const clipped=a=>a>0?ratio.value>knee(a)+1e-9:ratio.value<knee(a)-1e-9
+const factor=a=>clipped(a)?knee(a):ratio.value
 const x=r=>36+210*r
-const y=(r,a)=>a===1?178-78*r:22+78*r
-const opt=(r,a)=>a===1?Math.min(r,1+eps.value):Math.max(r,1-eps.value)
+const y=(r,a)=>a>0?178-39*a*r:22-39*a*r
+const opt=(r,a)=>a>0?Math.min(r,knee(a)):Math.max(r,knee(a))
 const fmt=x=>(Math.abs(x)<1e-8?0:x).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')
 const roles=[
  ['策略','生成回答，保存旧动作概率。','取出已生成的词，不再抽样。','重算这批动作的概率并更新。'],
@@ -42,25 +46,25 @@ const prob=computed(()=>{
 <figure v-if="name==='clip'" class="lesson-figure tfig">
  <figcaption><div><Icon name="progress"/>PPO 在哪一侧停下</div><button class="mini" @click="ratio=1.5;eps=.2"><Icon name="reset" :size="14"/>复位</button></figcaption>
  <div class="clip-grid">
-   <div v-for="a in [1,-1]" :key="a" :class="{flat:factor(a)!==ratio}">
+   <div v-for="a in [2,-2]" :key="a" :class="{flat:clipped(a)}">
      <b>优势 A = {{a}}</b>
      <svg viewBox="0 0 478 214" role="img" :aria-label="a>0?'正优势在上界右侧截平':'负优势在下界左侧截平'">
        <rect :x="x(1-eps)" y="16" :width="420*eps" height="167" fill="var(--tint)"/>
        <path d="M36 16V183H456" fill="none" stroke="var(--line2)" stroke-width="2"/>
        <path :d="'M36 '+y(0,a)+' L456 '+y(2,a)" fill="none" stroke="var(--faint)" stroke-dasharray="7 6" stroke-width="3"/>
-       <path :d="'M36 '+y(opt(0,a),a)+' L'+x(1+a*eps)+' '+y(1+a*eps,a)+' L456 '+y(opt(2,a),a)" fill="none" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/>
+       <path :d="'M36 '+y(opt(0,a),a)+' L'+x(knee(a))+' '+y(knee(a),a)+' L456 '+y(opt(2,a),a)" fill="none" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/>
        <line :x1="x(ratio)" :x2="x(ratio)" y1="15" y2="183" stroke="var(--amber)" stroke-width="2"/>
        <circle :cx="x(ratio)" :cy="y(factor(a),a)" r="8" fill="var(--amber)" stroke="var(--panel)" stroke-width="2"/>
        <text x="36" y="208">0</text><text x="246" y="208">1</text><text x="455" y="208">2</text>
-       <text x="15" y="30">{{a>0?'2':'0'}}</text><text x="16" y="183">{{a>0?'0':'−2'}}</text>
+       <text x="15" y="30">{{a>0?'4':'0'}}</text><text x="16" y="183">{{a>0?'0':'−4'}}</text>
      </svg>
-     <span>收益 {{fmt(a*factor(a))}} · {{ratio===1+a*eps?'折点':factor(a)!==ratio?'斜率 0':'斜率 '+a}}</span>
+     <span>收益 {{fmt(a*factor(a))}} · {{atKnee(a)?'折点':clipped(a)?'斜率 0':'斜率 '+a}}</span>
    </div>
  </div>
  <div class="tf-caption">横轴是新旧概率比，纵轴是最大化的收益。虚线为原收益，实线为取较小值后的结果。浅绿区域是裁剪区间。</div>
  <div class="lab-sliders"><label>概率比 r <b>{{fmt(ratio)}}</b><input type="range" min="0" max="2" step=".01" v-model.number="ratio"></label>
  <label>宽度 ε <b>{{fmt(eps)}}</b><input type="range" min=".05" max=".5" step=".05" v-model.number="eps"></label></div>
- <div class="figure-readout"><strong>区间 [{{fmt(1-eps)}}, {{fmt(1+eps)}}]</strong><span>{{ratio>1+eps?'只截平正优势。':ratio<1-eps?'只截平负优势。':'两个方向都跟随原收益。'}}</span></div>
+ <div class="figure-readout"><strong>区间 [{{fmt(1-eps)}}, {{fmt(1+eps)}}]</strong><span>{{atKnee(2)?'正优势恰在上界折点。':atKnee(-2)?'负优势恰在下界折点。':clipped(2)?'只截平正优势。':clipped(-2)?'只截平负优势。':'两个方向都跟随原收益。'}}</span></div>
 </figure>
 <figure v-else-if="name==='actors'" class="lesson-figure tfig">
  <figcaption><div><Icon name="layers"/>这轮谁在更新</div>
@@ -81,9 +85,10 @@ const prob=computed(()=>{
  <div class="figure-readout"><span>{{methods[method][5]}}</span></div>
 </figure>
 <figure v-else-if="name==='margin'" class="lesson-figure tfig">
- <figcaption><div><Icon name="sliders"/>两条回答都变少了</div>
+ <figcaption><div><Icon name="sliders"/>比较优选与拒选的生成概率</div>
    <button class="mini" @click="good=.2;bad=.1;beta=1">回到参考策略</button>
  </figcaption>
+ <div class="tf-caption">每行上条是参考策略，下条是当前策略。长度按同一比例表示整条回答的生成概率。</div>
  <div class="pref-chart">
    <template v-for="(score,j) in [good,bad]" :key="j">
      <b>{{j?'拒选':'优选'}}</b>
@@ -96,7 +101,7 @@ const prob=computed(()=>{
   <label>拒选概率 <b>{{fmt(bad)}}</b><input v-model.number="bad" type="range" min=".005" max=".4" step=".005"></label>
   <label>β <b>{{fmt(beta)}}</b><input v-model.number="beta" type="range" min=".1" max="2" step=".1"></label>
  </div>
- <div class="figure-readout"><span>带 β 的间隔 <b>{{fmt(gap)}}</b></span><span>偏好胜率 {{fmt(100/(1+Math.exp(-gap)))}}%</span><strong>损失 {{fmt(Math.log1p(Math.exp(-gap)))}}</strong></div>
+ <div class="figure-readout"><span>带 β 的间隔 <b>{{fmt(gap)}}</b></span><span>二选一偏好概率 {{fmt(100/(1+Math.exp(-gap)))}}%</span><strong>损失 {{fmt(Math.log1p(Math.exp(-gap)))}}</strong></div>
 </figure>
 <figure v-else-if="name==='groups'" class="lesson-figure tfig">
  <figcaption><div><Icon name="sliders"/>同题的四条回答</div>

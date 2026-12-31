@@ -84,7 +84,7 @@ const rseq=computed(()=>{
  </div>
  <div class="lab-sliders"><label>输入 x <b>{{cursor.toFixed(2)}}</b><input v-model.number="cursor" type="range" min="-4" max="4" step=".05"></label></div>
  <div class="tf-foot"><b v-for="(a,i) in acts" :key="i" :style="{color:colors[i]}">{{a[0]}}　{{val(a,cursor).toFixed(4)}}</b></div>
- <div class="figure-readout"><span>{{dim?'ReLU 在 0 处不可导，图上采用程序约定的 0。':'移动到 −1 再切换到导数。负输入也可能改变输出。'}} GELU 曲线按正态分布函数数值近似绘制。</span></div>
+ <div class="figure-readout"><span>{{dim?'ReLU 在 0 处不可导，图上采用程序约定的 0。':'切到局部导数，比较同一输入处三条曲线的斜率。'}} GELU 曲线按正态分布函数数值近似绘制。</span></div>
 </figure>
 <figure v-else-if="name==='graph'" class="lesson-figure tfig">
  <figcaption><div><Icon name="layers"/>一条输入，两个隐藏单元</div><div class="switcher">
@@ -166,7 +166,7 @@ const rseq=computed(()=>{
   <label>初始状态 <b>{{initial}}</b><input v-model.number="initial" type="range" min="-1" max="1" step=".05"></label>
   <label>循环权重 <b>{{rw}}</b><input v-model.number="rw" type="range" min="-1.5" max="1.5" step=".05"></label>
  </div>
- <div class="figure-readout"><span>后续输入为 0。每步把上一状态乘循环权重，再过 tanh。条高按当前最大绝对值缩放，橙色表示负数。</span>
+ <div class="figure-readout"><span>后续输入为 0。每步把上一状态乘循环权重，再过 tanh。条高按绝对值绘制，满格至少为 1，橙色表示负数。</span>
  <strong>∂h₆ / ∂h₀ = {{rseq[6][1].toFixed(5)}}</strong></div>
 </figure>
 <figure v-else-if="name==='memorypath'" class="lesson-figure tfig">

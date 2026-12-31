@@ -2,10 +2,15 @@
 import {computed,ref} from 'vue'
 import Icon from './Icon.vue'
 defineProps({name:String})
-const only=ref(false), eos=ref(true), inspect=ref(6)
+const only=ref(false), eos=ref(true), inspect=ref(2)
 const toks=['问₁','答','北','止','问₂','答','京','止','补']
 const supervised=j=>[2,3,6,7].includes(j)&&(!only.value||j>4)&&(eos.value||j%2===0)
-function setLast(v){only.value=v;if(v&&inspect.value<4)inspect.value=6}
+function setLast(v){
+ if(v===only.value)return
+ only.value=v
+ // Follow the first supervised token in the active answer.
+ inspect.value=v?6:2
+}
 const fmt=n=>Number(n.toPrecision(6)).toString()
 const power=ref(11)
 const formats=[{n:'FP32',m:23},{n:'FP16',m:10},{n:'BF16',m:7}]
@@ -44,15 +49,15 @@ const cache=computed(()=>2*bs.value*a.value[0]*seq.value*kv.value*128*2/2**30)
   </div></figcaption>
   <div class="shift-board dotted">
     <div v-for="(t,j) in toks" :key="j" :class="{picked:inspect===j,prod:inspect-1===j}">
-      <small>{{j}}</small><button :class="{target:supervised(j),ask:j===0||j===4}" @click="inspect=j" :aria-label="'检查第 '+j+' 个词 '+t" :aria-pressed="inspect===j">{{t}}</button>
+      <small>{{j}}</small><button :class="{target:supervised(j),ask:j===0||j===4}" @click="inspect=j" :aria-label="'检查位置 '+j+' 的词 '+t" :aria-pressed="inspect===j">{{t}}</button>
       <i :class="{bright:inspect===j+1}" v-if="supervised(j+1)">↗</i><i v-else></i>
       <span :class="{target:supervised(j+1)}">{{supervised(j+1)?toks[j+1]:'·'}}</span>
     </div>
   </div>
-  <div class="tf-foot"><span>上排是输入，可点选。下排是同列分数该猜的词。</span><label><input type="checkbox" v-model="eos">学习结束符「止」</label></div>
+  <div class="tf-foot"><span>从 0 编号。选上排的目标词，往左一列找预测它的分数。下排的点表示忽略。</span><label><input type="checkbox" v-model="eos">学习结束符「止」</label></div>
   <div class="figure-readout" aria-live="polite"><strong>{{toks.filter((_,j)=>supervised(j)).length}} 个计分目标</strong>
-    <span v-if="supervised(inspect)">第 {{inspect-1}} 行分数 → 第 {{inspect}} 位「{{toks[inspect]}}」</span>
-    <span v-else>第 {{inspect}} 位「{{toks[inspect]}}」不作目标{{supervised(inspect+1)?'，但这行分数用来预测下一个词。':'。'}}</span>
+    <span v-if="supervised(inspect)">位置 {{inspect-1}}「{{toks[inspect-1]}}」的分数 → 位置 {{inspect}}「{{toks[inspect]}}」</span>
+    <span v-else>位置 {{inspect}}「{{toks[inspect]}}」不作目标{{supervised(inspect+1)?'，但这里的分数要预测「'+toks[inspect+1]+'」。':'。'}}</span>
   </div>
 </figure>
 <figure v-else-if="name==='precision'" class="lesson-figure tfig">

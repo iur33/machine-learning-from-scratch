@@ -29,7 +29,7 @@
 <!-- book:widget:triage -->
 ![图 9.4-1　先检查参与损失计算的目标数](../images/figures/debug-1.png)
 
-**图 9.4-1　先检查参与损失计算的目标数。** 这批数据的目标词元数为零，按有效词数求平均会遇到零分母。先打印移位后的目标位置、结束符和掩码，再检查数据在截断后是否保留了回答。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#debug)
+**图 9.4-1　先检查参与损失计算的目标数。** 先看训练停在第几步，再看报错同时出现的两个读数。选一项成本最低的检查，写下哪种结果会让你放弃原来的猜测，再看下文。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#debug)
 <!-- /book -->
 
 <a name="empty"></a>

@@ -21,6 +21,7 @@ function write(p,data){
   fs.mkdirSync(path.dirname(p),{recursive:true})
   fs.writeFileSync(p,data)
 }
+const notes=JSON.parse(read('scripts/figure-notes.json'))
 const meta=[...catalog,...guidePages].filter(v=>!process.env.HANDBOOK_PARTIAL||fs.existsSync(v.file))
 const home=meta.find(c=>c.id==='guide')||meta[0]
 const widgets=new Set(['references','map','flow','branch','budget','steps','matrix','heat','questions','actions','transfer',
@@ -132,6 +133,16 @@ export function prepare(){
     const stub='---\ntitle: '+JSON.stringify(title)+'\nlesson: '+id+'\ndescription: '+JSON.stringify(lessons[id].lead)+'\n---\n'
     write('docs/.generated/pages/'+(id===home.id?'index':id)+'.md',stub)
     const {intro:headParts,sections:sectionList,...info}=lessons[id]
+    // The same initial example travels with the interactive and static diagrams.
+    if(no!=='00'){
+      let serial=0
+      for(const part of [...headParts,...sectionList.flatMap(s=>s.parts)]){
+        if(!part.widget||part.widget==='actions'||part.widget==='questions')continue
+        const key=id+'-'+(++serial)
+        assert(notes[key]?.[1],file+' missing figure note for '+key)
+        part.caption={number:no+'-'+serial,body:notes[key][1]}
+      }
+    }
     inventory[id]={...info,sections:sectionList.map(({parts,...section})=>section)}
     compressed[id]=Buffer.from(deflateSync(strToU8(JSON.stringify([headParts,...sectionList.map(s=>s.parts)])),{level:6})).toString('base64')
   }

@@ -19,7 +19,7 @@ import SourceIndex from './SourceIndex.vue'
 import Icon from './Icon.vue'
 import AttentionFigures from './AttentionFigures.vue'
 import LoraFigures from './LoraFigures.vue'
-defineProps({topic:String,name:String})
+defineProps({topic:String,name:String,caption:Object})
 </script>
 <template>
   <div v-if="name==='questions'" class="self-check">
@@ -49,4 +49,5 @@ defineProps({topic:String,name:String})
   <TransformerFigures v-else-if="['split','visibility','rope','residual','flash'].includes(name)" :name="name"/>
   <AttentionFigures v-else-if="topic==='attention'" :name="name"/>
   <LoraFigures v-else-if="topic==='lora'" :name="name"/>
+  <p v-if="caption" class="figure-notes"><strong>图 {{caption.number}} · 初始示例</strong>{{caption.body}}</p>
 </template>

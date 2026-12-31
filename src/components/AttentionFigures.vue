@@ -27,10 +27,10 @@ function curve(i){
   return 'M 50 1 C 50 44 '+tx+' 49 '+tx+' 98'
 }
 function reset(){query.value=3;mode.value=false;temp.value=1;pad.value=false;cell.value=[3,0]}
-const Qi=[[1,2,0],[0,1,-1],[2,1,2],[1,0,1],[-1,1,0]]
-const Ki=[[1,0,2],[0,1,1],[1,2,0],[3,1,4],[-1,1,0]]
-const pos=ref([0,3])
-const factors=computed(()=>Qi[pos.value[0]].map((v,i)=>[v,Ki[pos.value[1]][i]]))
+// All three diagrams use the same four positions, queries and keys.
+const pos=ref([3,0])
+const factors=computed(()=>q[pos.value[0]].map((v,i)=>[v,k[pos.value[1]][i]]))
+const entry=(a,b)=>Number(dot(a,b).toFixed(2))
 const col=computed(()=>cell.value[1])
 const line=computed(()=>cell.value[0])
 const score=computed(()=>logits.value[line.value][col.value])
@@ -64,30 +64,44 @@ const show=n=>n<0?'('+n+')':String(n)
 </figure>
 
 <figure v-else-if="name==='matrix'" class="lesson-figure">
-  <figcaption><div><Icon name="matrix"/>追踪一次内积</div><button class="mini" @click="pos=[0,3]"><Icon name="reset" :size="14"/>复位</button></figcaption>
+  <figcaption><div><Icon name="matrix"/>从查询和键算出一个分数</div><button class="mini" @click="pos=[3,0]"><Icon name="reset" :size="14"/>复位</button></figcaption>
+  <div class="matrix-key"><span v-for="(token,i) of tokens" :key="token">{{i+1}} · {{token}}</span></div>
   <div class="matrices">
     <div>
-      <b>Q <small>5 × 3</small></b>
-      <div class="mat" style="--cols:3"><template v-for="(r,i) of Qi" :key="i"><button v-for="(v,j) of r" :key="j" :class="{hl:i===pos[0]}" :aria-label="'选第 '+(i+1)+' 行'" @click="pos[0]=i">{{v}}</button></template></div>
+      <b>Q <small>4 × 2</small></b>
+      <div class="mat" style="--cols:2">
+        <template v-for="(r,i) in q" :key="i">
+          <button v-for="(v,j) of r" :key="j" :class="{hl:i===pos[0]}" :aria-pressed="i===pos[0]"
+            :aria-label="tokens[i]+'的查询，第 '+(j+1)+' 项 '+v" @click="pos[0]=i">{{v}}</button>
+        </template>
+      </div>
     </div>
     <span>×</span>
     <div>
-      <b>Kᵀ <small>3 × 5</small></b>
-      <div class="mat" style="--cols:5"><template v-for="a of [0,1,2]" :key="a"><button v-for="(r,j) of Ki" :key="j" :class="{hl2:j===pos[1]}" :aria-label="'选第 '+(j+1)+' 列'" @click="pos[1]=j">{{r[a]}}</button></template></div>
+      <b>Kᵀ <small>2 × 4</small></b>
+      <div class="mat" style="--cols:4">
+        <template v-for="a of [0,1]" :key="a">
+          <button v-for="(r,j) of k" :key="j" :class="{hl2:j===pos[1]}" :aria-pressed="j===pos[1]"
+            :aria-label="tokens[j]+'的键，第 '+(a+1)+' 项 '+r[a]" @click="pos[1]=j">{{r[a]}}</button>
+        </template>
+      </div>
     </div>
     <span>=</span>
     <div class="last-matrix">
-      <b>QKᵀ <small>5 × 5</small></b>
-      <div class="mat" style="--cols:5"><template v-for="(r,i) of Qi" :key="i">
-        <button v-for="(key,j) of Ki" :key="j" :class="{lit:pos[0]===i&&pos[1]===j}" :aria-label="'查看第 '+(i+1)+' 行第 '+(j+1)+' 列'" @click="pos=[i,j]">{{dot(r,key)}}</button>
-      </template></div>
+      <b>QKᵀ <small>4 × 4</small></b>
+      <div class="mat" style="--cols:4">
+        <template v-for="(r,i) of q" :key="i">
+          <button v-for="(key,j) of k" :key="j" :class="{lit:pos[0]===i&&pos[1]===j}"
+            :aria-pressed="pos[0]===i&&pos[1]===j" :aria-label="tokens[i]+' 查询 '+tokens[j]+'，点积 '+entry(r,key)" @click="pos=[i,j]">{{entry(r,key)}}</button>
+        </template>
+      </div>
     </div>
   </div>
   <div class="figure-readout" aria-live="polite">
-    <b>第 {{pos[0]+1}} 行 × 第 {{pos[1]+1}} 列</b>
-    <code>{{factors.map(([a,b])=>show(a)+' × '+show(b)).join(' + ')}} = {{dot(Qi[pos[0]],Ki[pos[1]])}}</code>
+    <b>第 {{pos[0]+1}} 行“{{tokens[pos[0]]}}” × 第 {{pos[1]+1}} 列“{{tokens[pos[1]]}}”</b>
+    <code>{{factors.map(([a,b])=>show(a)+' × '+show(b)).join(' + ')}} = {{entry(q[pos[0]],k[pos[1]])}}</code>
   </div>
-  <div class="figure-foot">点击结果中的任意一格，查看是哪一行与哪一列配对。这里先不缩放。</div>
+  <div class="figure-foot">点结果格追踪一行和一列。这里是原始点积，整行除以 √2 再做 Softmax，才能读出权重。</div>
 </figure>
 
 <figure v-else class="lesson-figure">
@@ -98,7 +112,7 @@ const show=n=>n<0?'('+n+')':String(n)
       <strong v-for="(t,j) of tokens" :key="t">{{j>=activeK?'填充':t}}</strong>
       <template v-for="(r,i) of weights" :key="i">
         <strong>{{i>=activeK?'填充':tokens[i]}}</strong>
-        <button v-for="(p,j) of r" :key="j" :aria-pressed="line===i&&col===j" :aria-label="tokens[i]+' 对 '+tokens[j]+' '+percent(p)" :class="{void:p===null}"
+        <button v-for="(p,j) of r" :key="j" :aria-pressed="line===i&&col===j" :aria-label="(i>=activeK?'填充':tokens[i])+' 对 '+(j>=activeK?'填充':tokens[j])+' '+percent(p)" :class="{void:p===null}"
          :style="p===null?{}:{backgroundColor:'rgba(9, 149, 119,'+(.06+.94*p)+')',color:p>.57?'#fff':'var(--ink)'}"
          @mouseenter="cell=[i,j]" @focus="cell=[i,j]" @click="cell=[i,j]">
           {{p===null?'—':p.toFixed(3)}}
@@ -113,7 +127,7 @@ const show=n=>n<0?'('+n+')':String(n)
     </div>
   </div>
   <div class="figure-readout heat-readout">
-    <b>行 {{line+1}} · 列 {{col+1}}</b>
+    <b>行 {{line+1}}“{{line>=activeK?'填充':tokens[line]}}” · 列 {{col+1}}“{{col>=activeK?'填充':tokens[col]}}”</b>
     <span v-if="val===null">{{line>=activeK?'本行是填充位置，跳过计算。':col>=activeK?'键是填充位置，权重为零。':'这是未来词元，因果掩码将其权重置零。'}}</span>
     <template v-else>
       <code>[{{q[line].join(', ')}}] · [{{k[col].join(', ')}}] / (√2 × {{temp.toFixed(1)}}) = {{score.toFixed(3)}}</code>

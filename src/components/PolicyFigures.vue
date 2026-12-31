@@ -87,7 +87,7 @@ const variance=computed(()=>stats.value.reduce((s,r)=>s+r.prob*(r.g-mean.value)*
     <button class="mini" @click="base=1+.3*p">用当前状态价值</button>
   </figcaption>
   <div class="bandit-map">
-    <template v-for="h in ['动作','概率','优势','分数导数','单次估计']" :key="h"><small>{{h}}</small></template>
+    <template v-for="h in ['动作','概率','q − b','对数概率导数','单次估计']" :key="h"><small>{{h}}</small></template>
     <template v-for="(r,i) in stats" :key="i">
       <b>{{i?'检查':'交卷'}}</b><span>{{small(r.prob)}}</span><span>{{small(r.q-base)}}</span><span>{{small(r.d)}}</span>
       <strong :class="{neg:r.g<0}">{{small(r.g)}}</strong>

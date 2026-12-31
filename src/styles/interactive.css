@@ -367,7 +367,7 @@
 .like-chart text,.roc-chart text{fill:var(--muted);font:500 15px var(--mono)}
 .sm-chart{display:grid;align-items:center;text-align:center;grid-template-columns:.6fr 1.45fr 1.5fr .8fr 1fr;gap:9px 11px;padding:18px var(--pad) 0}
 .sm-chart small,.confusion small{font-size:13px;color:var(--muted)}
-.sm-chart>button{justify-self:center;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;font-weight:600}
+.sm-chart>button{justify-self:center;white-space:nowrap;padding:6px 10px;border:1px solid var(--line2);border-radius:6px;font-weight:600}
 .sm-chart>button[aria-pressed=true]{background:var(--tint);color:var(--green);border-color:var(--green)}
 .sm-chart label{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px;font:12px var(--mono)}
 .sm-chart label input[type=range]{margin:4px 0}
@@ -377,10 +377,10 @@
 .sm-chart b{color:var(--blue)}
 .sm-chart b.minus{color:var(--warning)}
 .dist-box{display:grid;gap:14px;padding:23px var(--pad) 5px}
-.dist-box>div{display:grid;grid-template-columns:20px 1fr 96px;align-items:center;gap:10px}
+.dist-box>div{display:grid;grid-template-columns:20px 1fr max-content;align-items:center;gap:10px}
 .dist-box>div>div{height:26px;background:var(--amber);border-radius:5px;overflow:hidden}
 .dist-box>div span{height:100%;display:block;background:var(--blue)}
-.dist-box small{font:500 14px var(--mono)}
+.dist-box small{font:500 clamp(12px,2.5vw,14px) var(--mono);white-space:nowrap}
 .roc-wrap{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:8px;padding:20px var(--pad) 0}
 .confusion{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:6px;align-items:center;text-align:center;min-width:235px}
 .confusion b{padding:14px 7px;background:var(--tint);color:var(--green);font-size:13px;border-radius:7px}
@@ -403,7 +403,7 @@
  .sm-chart{padding-inline:6px;gap:7px 4px}
  .sm-chart span,.sm-chart b{font-size:11px}
  .sm-chart small{font-size:11px}
- .sm-chart>button{padding:5px 8px}
+ .sm-chart>button{font-size:12px;padding:5px 6px}
  .point-row b{width:29px;line-height:29px}
  .point-row button{width:20px}
  .point-row small,.branch-rows small,.branch-rows b{font-size:11px}

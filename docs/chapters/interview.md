@@ -26,7 +26,7 @@
 <!-- book:widget:viva -->
 ![图 9.5-1　自注意力面试题的第一问](../images/figures/interview-1.png)
 
-**图 9.5-1　自注意力面试题的第一问。** 解释缩放因子之前，先说出向量维数、各维乘积的方差和相关性假设。再考虑一个反例，如果多项乘积总是同时增大，为什么不能把它们的方差直接相加？ [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#interview)
+**图 9.5-1　自注意力面试题的第一问。** 抽到自注意力时，先用两句话解释缩放想解决什么问题。再随手写出一组能检验这个解释的数，最后翻到本节的追问核对。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#interview)
 <!-- /book -->
 
 <a name="attention"></a>

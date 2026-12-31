@@ -233,6 +233,7 @@ onUnmounted(()=>{
         <a href="#guide" :class="{on:isGuide}">学习指南</a>
       </nav>
       <div class="actions">
+        <button v-if="!ide&&scrolled" class="to-top iconbtn" aria-label="回到顶部" @click="windowScroll"><Icon name="down"/></button>
         <button class="lookup" aria-label="搜索章节和练习" @click="show('search')">
           <Icon name="search"/><span>搜索章节</span><kbd>{{isMac?'⌘':'Ctrl'}} K</kbd>
         </button>
@@ -291,7 +292,7 @@ onUnmounted(()=>{
             </div>
             <template v-for="(part,j) in course.intro" :key="j">
               <div class="lead" v-if="part.html" v-html="part.html"></div>
-              <Figure v-else :name="part.widget" :topic="chapter"/>
+              <Figure v-else :name="part.widget" :topic="chapter" :caption="part.caption"/>
             </template>
           </div>
           <section class="chapter-block" v-for="(s,i) in course.sections" :key="s.id" :id="chapter+'-'+s.id" :data-section="s.id">
@@ -302,7 +303,7 @@ onUnmounted(()=>{
                 <a v-if="taskOf(chapter).length" :href="url(chapter,'ide')" class="btn primary"><Icon name="code"/>进入编程练习<Icon name="arrow" :size="16"/></a>
                 <button class="btn" @click="labs"><Icon name="download"/>下载 PyTorch 练习包</button>
               </div>
-              <Figure v-else :name="part.widget" :topic="chapter"/>
+              <Figure v-else :name="part.widget" :topic="chapter" :caption="part.caption"/>
             </template>
           </section>
           <footer class="end" v-if="!isGuide">
@@ -336,7 +337,6 @@ onUnmounted(()=>{
     </div>
   </template>
   <Workspace v-else :topic="chapter" :id="taskId" :key="taskId" @navigate="go"/>
-  <button v-if="!ide&&scrolled" class="to-top iconbtn" aria-label="回到顶部" @click="windowScroll"><Icon name="down"/></button>
   <dialog ref="panel" :class="['pop',modal]" @cancel.prevent="close" @click.self="close" aria-label="手册工具">
     <div class="pop-body" v-if="modal">
       <div class="pop-head">
