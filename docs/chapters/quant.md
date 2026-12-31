@@ -66,7 +66,10 @@ q_i=\arg\min_j |u_i-C_j|,\qquad
 当 $`K=64`$，实际是 4.5 位。$`K=8`$ 时变成 8 位。以上没算尾块填充、码表、对齐和其他高精度层。把注意力放回重建误差。下图换成八个数，用五档教学码表 $`[-1,-0.5,0,0.5,1]`$，索引从 0 开始。初始时分两块，每块四个数。前四个数的最大绝对值是 1，后四个是 5。沿着原值 $`-1`$ 那一列往下读，先除以本块尺度 5 得 $`-0.2`$。最近的档位是 0，索引为 2，乘回尺度后仍是 0。
 
 <!-- book:widget:quant -->
-![图 6.4-1　分块量化如何限制离群值的影响](../images/figures/quant-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/quant-1.png">
+  <img src="../images/figures/quant-1.png" width="100%" alt="图 6.4-1　分块量化如何限制离群值的影响">
+</picture>
 
 **图 6.4-1　分块量化如何限制离群值的影响。** 每四个数共用一个尺度。右半块的 5 把本块尺度拉大，−1 被还原成 0，左半块仍按尺度 1 处理。这张图使用教学用的五档码表，与 NF4 的实际码表有区别。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#quant/block)
 <!-- /book -->

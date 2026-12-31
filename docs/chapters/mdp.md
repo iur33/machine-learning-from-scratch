@@ -115,7 +115,10 @@ G_t&=R_{t+1}+\gamma R_{t+2}+\gamma^2R_{t+3}+\cdots\\[0pt]
 沿着“检查后通过”这条路走一遍。边上的 0.6 和 0.75 回答“会不会走到这里”，两数相乘得到 0.45。奖励和折扣回答“走到这里值多少”，先扣 0.5，再加上折扣后的 3 分，得到 2.2。只有求所有路径的平均回报时，才把 0.45 和 2.2 乘在一起。
 
 <!-- book:widget:route -->
-![图 7.1-1　选择检查且通过的路径](../images/figures/mdp-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/mdp-1.png">
+  <img src="../images/figures/mdp-1.png" width="100%" alt="图 7.1-1　选择检查且通过的路径">
+</picture>
 
 **图 7.1-1　选择检查且通过的路径。** 先以 0.6 的概率选择检查，再以 0.75 的概率通过，所以这条路径的概率是 0.45。回报为 −0.5 + 0.9 × 3 = 2.2。考虑所有路径后，当前策略的期望回报为 1.18。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#mdp/return)
 <!-- /book -->

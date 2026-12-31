@@ -130,9 +130,14 @@ for(const c of pages){
   assert(anchors.get(file).has('exercises')&&t.includes('[手写练习](#exercises)'),file+' missing in-chapter worksheets')
   const count=exercises[id].length
   assert(md.startsWith('# '+no+'　')&&formulas.length&&spans.length,file+' title or formulas')
-  const figures=[...t.matchAll(/^!\[图 ([^\]]+)\]\(\.\.\/images\/figures\/([\w-]+)\.png\)$/gm)]
+  const figures=[...t.matchAll(/^<picture>\n([\s\S]+?)\n<\/picture>$/gm)]
   assert(figures.length>0,file+' no illustration')
-  for(const [i,[,label,name]] of figures.entries()){
+  for(const [i,[,picture]] of figures.entries()){
+    const compact=picture.match(/<source media="\(max-width: 640px\)" srcset="\.\.\/images\/compact\/([\w-]+)\.png">/)
+    const fallback=picture.match(/<img src="\.\.\/images\/figures\/([\w-]+)\.png" width="100%" alt="图 ([^"]+)">/)
+    assert(compact&&fallback,file+' missing compact or wide illustration')
+    const [,name,label]=fallback
+    assert.equal(compact[1],name,file+' compact and wide images must be the same example')
     assert.equal(name,id+'-'+(i+1))
     assert(label.startsWith(no+'-'+(i+1)+'　')&&t.includes('**图 '+label+'。** '),name)
     illustrations.add(name)

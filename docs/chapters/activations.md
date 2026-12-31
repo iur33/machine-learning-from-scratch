@@ -108,7 +108,10 @@ SiLU 是把输入乘以自身的 Sigmoid，也常称为参数取 1 的 Swish。�
 把刚才的 $`-1`$ 放在横轴上。先沿竖线找三条曲线的高度，再切换到“局部导数”。第二种读法问的是，输入从这里稍微增加时，输出是上升还是下降。
 
 <!-- book:widget:activations -->
-![图 2.1-1　同一负输入下的三种激活函数](../images/figures/activations-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/activations-1.png">
+  <img src="../images/figures/activations-1.png" width="100%" alt="图 2.1-1　同一负输入下的三种激活函数">
+</picture>
 
 **图 2.1-1　同一负输入下的三种激活函数。** 当输入为 −1 时，ReLU 输出 0，GELU 和 SiLU 分别约为 −0.159 和 −0.269。比较曲线斜率，还能看出三者会把多少梯度传回输入。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#activations/smooth)
 <!-- /book -->

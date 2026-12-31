@@ -96,7 +96,10 @@ Q^{(2)}=\begin{bmatrix}3&4\\7&8\end{bmatrix}.
 跟住编号 5。它来自第二个词，按从 0 开始的编号就是位置 1。正确拆分时，它在头 0 的第二行。切换到“直接重排”，5 就跑到了头 1 的第一行，连它属于哪个词都变了。
 
 <!-- book:widget:split -->
-![图 4.2-1　两个词的特征如何分配给两个注意力头](../images/figures/heads-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/heads-1.png">
+  <img src="../images/figures/heads-1.png" width="100%" alt="图 4.2-1　两个词的特征如何分配给两个注意力头">
+</picture>
 
 **图 4.2-1　两个词的特征如何分配给两个注意力头。** 编号 5 是第二个词的第一个特征，拆头后仍属于第二个词，落在第 0 个头。追踪这个数，可以检查换轴时有没有把词的位置当成头的编号。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#heads/layout)
 <!-- /book -->

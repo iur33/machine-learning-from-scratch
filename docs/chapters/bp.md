@@ -53,7 +53,10 @@ L=\frac12(\hat y-6)^2.
 先从左往右读。输入 2 分成两路，到预测处合成 7，最后得到损失 0.5。再从右往左读“反向梯度”。这时框内的数字表示损失对该位置的导数。下路回到输入前还要乘 $`3-x`$ 的导数 $`-1`$。
 
 <!-- book:widget:graph -->
-![图 2.2-1　一个输入分到两条路径](../images/figures/bp-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/bp-1.png">
+  <img src="../images/figures/bp-1.png" width="100%" alt="图 2.2-1　一个输入分到两条路径">
+</picture>
 
 **图 2.2-1　一个输入分到两条路径。** 输入 2 经过两支 ReLU 后得到 2 和 1。预测为 7，目标为 6。反传到输入时，上路贡献 2，下路贡献 −3，相加得到 −1。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#bp/fork)
 <!-- /book -->

@@ -84,7 +84,10 @@ k^\star=\min\left\{k:\sum_{j=1}^{k}p_{(j)}\ge\rho\right\}.
 先把温度设为 1，Top-k 设为 4，四项都能到达最后一轮筛选。沿着 B 这一行从左往右读。杭州原先占 20%，移除 D 后，剩下的总概率为 90%，所以杭州变成 $`0.2/0.9\approx22.2\%`$。
 
 <!-- book:widget:decode -->
-![图 5.3-1　Top-k 与 Top-p 筛选后的候选范围](../images/figures/decode-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/decode-1.png">
+  <img src="../images/figures/decode-1.png" width="100%" alt="图 5.3-1　Top-k 与 Top-p 筛选后的候选范围">
+</picture>
 
 **图 5.3-1　Top-k 与 Top-p 筛选后的候选范围。** A、B、C、D 分别是北京、杭州、成都、西安。前两项合计 0.8，低于 0.85。按字母顺序打破并列，加入 C 后达到 0.9。把前三项各除以 0.9，杭州就从 20% 变成约 22.2%。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#decode/filters)
 <!-- /book -->

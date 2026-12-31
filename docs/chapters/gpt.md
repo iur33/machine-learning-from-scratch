@@ -76,7 +76,10 @@ S^\top G=\begin{bmatrix}0&0\\3&0\\0&6\\0&0\end{bmatrix}.
 先从左往右查表。左侧编号 2 的一行，连到右侧两个“猫”。切到“累加梯度”后，改从右往左读。只取两条连线上的梯度相加，$`[1,2]+[-1,4]=[0,6]`$。这里的 6 是损失对参数的导数，表中原来的 3 要等优化器更新后才会改变。
 
 <!-- book:widget:embedding -->
-![图 5.2-1　重复词元读取同一行嵌入表](../images/figures/gpt-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/gpt-1.png">
+  <img src="../images/figures/gpt-1.png" width="100%" alt="图 5.2-1　重复词元读取同一行嵌入表">
+</picture>
 
 **图 5.2-1　重复词元读取同一行嵌入表。** “猫”的编号为 2，在嵌入表中对应从上往下的第三行 [2, 3]。两个“猫”都读这一行，反向时两处梯度 [1, 2] 和 [−1, 4] 加回同一行，得到 [0, 6]。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#gpt/backward)
 <!-- /book -->

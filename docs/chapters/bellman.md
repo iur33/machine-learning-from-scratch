@@ -102,7 +102,10 @@ Q(S,\text{check})&=-0.5+\gamma V_{\rm next}\\[0pt]
 图里有两个容易混淆的平均数。直接交卷保证拿到 1 分。若已决定检查，就只需在通过得 3 分和出错扣 1 分之间求平均。先算 $`0.75\times3+0.25\times(-1)=2`$，再折扣并扣去检查成本，得到 1.3。这里没有乘检查概率 $`p`$，因为决定已经做了。
 
 <!-- book:widget:bellman -->
-![图 7.2-1　先比较两个动作，再按策略求平均](../images/figures/bellman-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/bellman-1.png">
+  <img src="../images/figures/bellman-1.png" width="100%" alt="图 7.2-1　先比较两个动作，再按策略求平均">
+</picture>
 
 **图 7.2-1　先比较两个动作，再按策略求平均。** 交卷的价值为 1，检查的价值为 1.3。若总选更好的动作，起点价值为 1.3。若只以 0.6 的概率检查，则起点价值为 0.4 × 1 + 0.6 × 1.3 = 1.18。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#bellman/backup)
 <!-- /book -->

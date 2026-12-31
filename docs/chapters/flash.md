@@ -109,7 +109,10 @@ u_2=2e^{-1}+4,\qquad o_2\approx3.46212.
 第一张小卡上的 1000 是决定权重的分数，2 才是要被加权的内容。读完第一项时还没有旧贡献。再读下一项，核对旧贡献系数、分母和分子能否分别对上 0.3679、1.3679 和 4.7358。
 
 <!-- book:widget:flash -->
-![图 4.6-1　分块计算注意力时保留的三个量](../images/figures/flash-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/flash-1.png">
+  <img src="../images/figures/flash-1.png" width="100%" alt="图 4.6-1　分块计算注意力时保留的三个量">
+</picture>
 
 **图 4.6-1　分块计算注意力时保留的三个量。** 读完第一项，最大分数为 1000，分母为 1，分子为 2。读到 1001 时，旧分子、分母都要乘以 exp(−1)，才能和按新最大值计算的项相加。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#flash/numbers)
 <!-- /book -->

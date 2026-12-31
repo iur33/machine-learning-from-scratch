@@ -122,7 +122,10 @@ A\max(r,1-\epsilon),&A\lt{}0\\[0pt]
 把同一根竖线放在横轴 1.5 的位置。正优势图的点已经落在水平段，负优势图的点还在向下倾斜的线上。把竖线移到 0.5，再对照表中另两行。
 
 <!-- book:widget:clip -->
-![图 8.1-1　同一概率比下正、负优势的两种斜率](../images/figures/ppo-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/ppo-1.png">
+  <img src="../images/figures/ppo-1.png" width="100%" alt="图 8.1-1　同一概率比下正、负优势的两种斜率">
+</picture>
 
 **图 8.1-1　同一概率比下正、负优势的两种斜率。** 横轴 1.5 对应概率从 0.2 变到 0.3。优势为 2 时，收益停在 2.4。优势为 −2 时，收益仍降到 −3。两处的斜率分别为 0 和 −2，比值本身仍是 1.5。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#ppo/clip)
 <!-- /book -->

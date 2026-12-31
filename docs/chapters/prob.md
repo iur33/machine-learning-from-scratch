@@ -114,7 +114,10 @@ Beta 分布在 $`(0,1)`$ 上的密度正比于 $`p^{a-1}(1-p)^{b-1}`$。与似�
 横轴上的每个点都是对正面概率的一次猜测。先在横轴上找 0.6 和三分之二，再往上找两条曲线的最高点。两条曲线各自把最高点缩到 1，只比较最高点的横坐标。
 
 <!-- book:widget:likelihood -->
-![图 1.2-1　同一批投掷结果对应的两个最优点](../images/figures/prob-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/prob-1.png">
+  <img src="../images/figures/prob-1.png" width="100%" alt="图 1.2-1　同一批投掷结果对应的两个最优点">
+</picture>
 
 **图 1.2-1　同一批投掷结果对应的两个最优点。** 三次投掷有两次正面。蓝线只用观测，峰在 2/3。绿线还考虑 Beta(2, 2) 先验，峰在 3/5。这里比较峰在横轴上的位置，曲线高度经过各自缩放。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#prob/prior)
 <!-- /book -->

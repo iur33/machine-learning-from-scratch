@@ -141,7 +141,10 @@ D_1=0.5D_2(1-h_1^2)\approx0.182256.
 横轴的 0 是起点，6 是第六次更新。切到“对初值的导数”后，第 0 格变成 1，因为初值对自己的导数就是 1。第 1 格约为 $`0.5(1-0.0997^2)=0.495`$，往后每一步都要再乘一个局部导数。
 
 <!-- book:widget:rnn -->
-![图 3.2-1　六次循环后的状态与导数](../images/figures/rnn-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/rnn-1.png">
+  <img src="../images/figures/rnn-1.png" width="100%" alt="图 3.2-1　六次循环后的状态与导数">
+</picture>
 
 **图 3.2-1　六次循环后的状态与导数。** 后续输入固定为零，循环权重为 0.5。初始状态 0.2 经过六次更新后只剩约 0.003。图下方的 0.01542 是末状态对初始状态的导数，和状态值是两个量。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#rnn/long)
 <!-- /book -->

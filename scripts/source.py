@@ -26,7 +26,8 @@ approved = {Path(p) for p in json.loads(Path("scripts/bundle.json").read_text(en
 figures = json.loads(Path("scripts/figure-notes.json").read_text(encoding="utf-8"))
 assert len(figures)==60 and all(re.fullmatch(r"[a-z]+-[1-9][0-9]*", key) for key in figures)
 approved_images = {Path("docs/images/attention.png")} | {
-    Path("docs/images/figures") / (key+".png") for key in figures
+    Path("docs/images") / layout / (key+".png")
+    for layout in ("figures", "compact") for key in figures
 }
 payload = [Path(f) for f in root_files if Path(f).is_file()]
 for tree in sorted(whitelist):

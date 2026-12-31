@@ -109,7 +109,10 @@ A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)
 先看左格。评论家原来估计起点能得 1 分，现在花去 0.5，后继估计折回今天值 $`0.9\times2=1.8`$，所以本步比预想多 $`-0.5+1.8-1=0.3`$。中间格再补一项。实际提交得 3，后继却只估了 2，多出的 1 经 $`\gamma\lambda=0.45`$ 折回，补上 0.45。
 
 <!-- book:widget:gae -->
-![图 7.5-1　当前残差和下一步优势怎样合并](../images/figures/gae-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/gae-1.png">
+  <img src="../images/figures/gae-1.png" width="100%" alt="图 7.5-1　当前残差和下一步优势怎样合并">
+</picture>
 
 **图 7.5-1　当前残差和下一步优势怎样合并。** 本步残差是 0.3。把下一步优势 1 乘以折扣 0.9 和系数 0.5，得到 0.45。两项相加为 0.75，前提是可以沿同一条轨迹继续递推。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#gae/boundary)
 <!-- /book -->

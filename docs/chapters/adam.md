@@ -128,7 +128,10 @@ w-\eta(g+\lambda w)=(1-\eta\lambda)w-\eta g.
 动量第一次只纳入一半梯度。AdamW 的两份矩修正后是 15 和 225，忽略分母里的小量，方向就是 $`15/\sqrt{225}=1`$。把更新次数调到 1，核对每对坐标的第二个数。
 
 <!-- book:widget:canyon -->
-![图 2.3-1　等高线上三种参数更新轨迹](../images/figures/adam-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/adam-1.png">
+  <img src="../images/figures/adam-1.png" width="100%" alt="图 2.3-1　等高线上三种参数更新轨迹">
+</picture>
 
 **图 2.3-1　等高线上三种参数更新轨迹。** 起点是 (3, 1.5)。蓝线表示普通 SGD，第一步就越过横轴。橙线带动量，绿线用 AdamW。图中每条线都走了七步，比较时要同时看两个坐标。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#adam/decay)
 <!-- /book -->

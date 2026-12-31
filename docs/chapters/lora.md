@@ -144,7 +144,10 @@ XW_0^\top=[1,3],\quad sUB^\top=[6,-6],\quad Y=[7,-3]
 只改变中间宽度 $`r`$，观察 $`A`$ 的行数与 $`B`$ 的列数。两者要一起变，这样 $`A`$ 提取的每个数，$`B`$ 都有对应的一列去使用。
 
 <!-- book:widget:branch -->
-![图 6.2-1　冻结的线性层与可训练的低秩分支](../images/figures/lora-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/lora-1.png">
+  <img src="../images/figures/lora-1.png" width="100%" alt="图 6.2-1　冻结的线性层与可训练的低秩分支">
+</picture>
 
 **图 6.2-1　冻结的线性层与可训练的低秩分支。** 上路保留原来的 4096 维投影，下路先降到 8 维，再升回 4096 维。两路输出形状相同，才能在右侧逐项相加。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#lora/forward)
 <!-- /book -->
@@ -182,7 +185,10 @@ r\lt{}\frac{d_{\rm in}d_{\rm out}}{d_{\rm in}+d_{\rm out}}.
 先让计算器只统计一张投影，保持 $`r=8,\alpha=16`$。缩放系数 $`16/8=2`$ 只改变分支乘上的倍数。再切换到手算的 $`3\to2`$，把秩设为 1。原层有 6 个参数，分支需要 $`1\times(3+2)=5`$ 个。若把秩改成 2，分支就需要 10 个，已经比原层多。
 
 <!-- book:widget:budget -->
-![图 6.2-2　一层方阵投影的可训练参数量](../images/figures/lora-2.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/lora-2.png">
+  <img src="../images/figures/lora-2.png" width="100%" alt="图 6.2-2　一层方阵投影的可训练参数量">
+</picture>
 
 **图 6.2-2　一层方阵投影的可训练参数量。** 两块窄矩阵合计有 2 × 4096 × 8 = 65,536 个参数，正好是这层原权重的 1/256。比例只针对选中的投影层。缩放系数会改变分支输出，不改变参数量。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#lora/budget)
 <!-- /book -->
@@ -284,7 +290,10 @@ B_1=B_0-\eta\nabla_{B_0}\mathcal L=
 图中第 1 步是前向刚结束，梯度还没算。第 2 步里出现的 0 则是已经算出的梯度。先看 $`B`$ 在第 3 步变成了什么，再解释为什么第 4 步的 $`A`$ 能收到非零梯度。
 
 <!-- book:widget:steps -->
-![图 6.2-3　从零增量出发看两次反向传播](../images/figures/lora-3.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/lora-3.png">
+  <img src="../images/figures/lora-3.png" width="100%" alt="图 6.2-3　从零增量出发看两次反向传播">
+</picture>
 
 **图 6.2-3　从零增量出发看两次反向传播。** 初始时 A 已经算出 3，但 B 全为零。第一次反传中 A 的任务梯度为零，B 收到 6 和 12。按本节的步长更新后，第二次反传中 A 收到 −10、−5、−5。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#lora/steps)
 <!-- /book -->
@@ -345,7 +354,10 @@ class LoRALinear(nn.Module):
 复位后只改第二个值，把它换成 $`[2,4]`$。这时两行的第一个坐标都是 2，不论怎样加权都得到 2。第二个坐标仍是 $`0.75\times4=3`$。
 
 <!-- book:widget:transfer -->
-![图 6.2-4　在两词自注意力算例上加入低秩更新](../images/figures/lora-4.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/lora-4.png">
+  <img src="../images/figures/lora-4.png" width="100%" alt="图 6.2-4　在两词自注意力算例上加入低秩更新">
+</picture>
 
 **图 6.2-4　在两词自注意力算例上加入低秩更新。** 未改动投影时，第二个词的权重是 (0.25, 0.75)，输出是 (0.50, 3.00)。只改值投影会改变加权平均中的向量，注意力权重保持不变。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#lora/torch)
 <!-- /book -->

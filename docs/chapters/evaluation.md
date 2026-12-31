@@ -84,7 +84,10 @@ $`n=5,c=2,k=2`$ 时，一共有 10 对，其中 3 对两个都错，于是估计
 把五个符号当成已经生成的五条候选。两个对号是正确答案的位置，三个叉号是错误答案的位置。第一次抽错以后，若不放回，池子里只剩四个位置、两个错误。若放回，下次仍从五个位置里挑。
 
 <!-- book:widget:passk -->
-![图 8.6-1　从五条候选里不放回地选两条](../images/figures/evaluation-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/evaluation-1.png">
+  <img src="../images/figures/evaluation-1.png" width="100%" alt="图 8.6-1　从五条候选里不放回地选两条">
+</picture>
 
 **图 8.6-1　从五条候选里不放回地选两条。** 五条里有三条错误。两次都抽错的概率是 3/5 × 2/4 = 0.3，因此至少答对一次的概率为 0.7。若每次抽完都放回，命中率只有 0.64。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#evaluation/pass)
 <!-- /book -->

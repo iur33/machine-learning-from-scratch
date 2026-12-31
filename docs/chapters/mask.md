@@ -60,7 +60,10 @@ M=\begin{bmatrix}0&0&0&0\\0&1&0&0\\0&1&1&0\\0&1&1&1\end{bmatrix}.
 从“喜欢”这一行读起。加了左填充，它的编号从 1 移到 2，对应表中第三行。按顺序本来能看 $`[1,1,1,0]`$，去掉最左边的填充键，得到 $`[0,1,1,0]`$。两个 1 分别对应“我”和“喜欢”。先让已缓存的位置数保持为 0。
 
 <!-- book:widget:visibility -->
-![图 4.3-1　左填充和因果约束共同决定允许矩阵](../images/figures/mask-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/mask-1.png">
+  <img src="../images/figures/mask-1.png" width="100%" alt="图 4.3-1　左填充和因果约束共同决定允许矩阵">
+</picture>
 
 **图 4.3-1　左填充和因果约束共同决定允许矩阵。** 沿“喜欢”所在行看，只能读“我”和“喜欢”。左侧填充列和右侧未来词都被挡住。最上面是填充查询，需单独处理整行不可读的情形。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#mask/grid)
 <!-- /book -->

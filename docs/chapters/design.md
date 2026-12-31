@@ -53,7 +53,10 @@ E=FTA
 先只看回答 `5/0=065$`。“5”是个位，“0”是声称的进位，“065”是总和。斜杠后的 0 才是这次出错的位置。格式给 0.1 分，步骤不给分，结果给 0.7 分。把斜杠后的 0 改成 1，看看两个指标各增加了多少。
 
 <!-- book:widget:workflow -->
-![图 9.1-1　算术题的部分奖励与严格判分](../images/figures/design-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/design-1.png">
+  <img src="../images/figures/design-1.png" width="100%" alt="图 9.1-1　算术题的部分奖励与严格判分">
+</picture>
 
 **图 9.1-1　算术题的部分奖励与严格判分。** 28 加 37 的个位是 5，还要向十位进 1。图中回答写对了总和 065，却把进位写成 0。按分项规则能拿 0.8 分，严格全对仍记 0。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#design/protocol)
 <!-- /book -->

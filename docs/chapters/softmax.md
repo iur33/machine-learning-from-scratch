@@ -103,7 +103,10 @@ L=-\sum_i y_i z_i+\left(\sum_i y_i\right)\log S
 在图中先保持温度为 1、标签平滑为 0，两个调节量稍后再讲。真实类别是狗，代码编号为 1。顺着这一行读，模型给了 0.25，目标为 1，两者相减得到 $`-0.75`$。
 
 <!-- book:widget:softmax -->
-![图 1.3-1　三分类的概率、目标和梯度](../images/figures/softmax-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/softmax-1.png">
+  <img src="../images/figures/softmax-1.png" width="100%" alt="图 1.3-1　三分类的概率、目标和梯度">
+</picture>
 
 **图 1.3-1　三分类的概率、目标和梯度。** 猫、狗、车的编号依次为 0、1、2。狗是正确答案，损失为 −log(0.25) ≈ 1.386。它的分数梯度是 −0.75，直接对分数做梯度下降会提高狗的分数。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#softmax/short)
 <!-- /book -->

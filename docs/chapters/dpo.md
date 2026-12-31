@@ -35,7 +35,10 @@
 先看 DPO 这一条路。假设题目是“28 加 37”，优选回答写了 65，拒选回答写了 64。回答已经存好，训练时要重新算的是两份模型各自给这两个答案多大概率。切到 PPO 时多了一步，由策略生成新的回答。图中第三条路 GRPO 会在下一节展开，现在只需注意它给同题采样多次。
 
 <!-- book:widget:paths -->
-![图 8.3-1　从一对已有回答构造 DPO 损失](../images/figures/dpo-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/dpo-1.png">
+  <img src="../images/figures/dpo-1.png" width="100%" alt="图 8.3-1　从一对已有回答构造 DPO 损失">
+</picture>
 
 **图 8.3-1　从一对已有回答构造 DPO 损失。** 从同一个问题的优选和拒选回答出发，先算两条回答在策略和参考模型下的对数概率，再比较差值。图中这条路径可以直接使用固定偏好数据。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#dpo/offline)
 <!-- /book -->
@@ -130,7 +133,10 @@ u_w=\ln 0.5,\qquad u_l=\ln 0.25
 对照上下两条，箭头左边是参考策略，右边是当前策略。原来优选与拒选的概率比为 $`0.2/0.1=2`$，现在为 $`0.1/0.025=4`$。图下方的 $`66.7\%`$ 比较的只有这两个回答。若从整个词表逐词生成，得到这条特定优选回答的概率仍然只有 $`10\%`$。
 
 <!-- book:widget:margin -->
-![图 8.3-2　两条回答的概率都下降，偏好间隔仍可能增大](../images/figures/dpo-2.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/dpo-2.png">
+  <img src="../images/figures/dpo-2.png" width="100%" alt="图 8.3-2　两条回答的概率都下降，偏好间隔仍可能增大">
+</picture>
 
 **图 8.3-2　两条回答的概率都下降，偏好间隔仍可能增大。** 优选回答从 0.2 降到 0.1，拒选回答从 0.1 降到 0.025。前者减半，后者只剩四分之一。两者的概率比从 2 升到 4，所以偏好损失可以下降。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#dpo/counterexample)
 <!-- /book -->

@@ -62,7 +62,10 @@ u=\frac{t-W}{S-W},\qquad
 先固定预热步数为 2，只移动“调度位置”。第一轮结束时已经读了 7 批，横轴却刚到 2。沿竖线向上找，恰好碰到曲线最高点。
 
 <!-- book:widget:schedule -->
-![图 2.4-1　先预热再按余弦衰减的学习率](../images/figures/schedule-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/schedule-1.png">
+  <img src="../images/figures/schedule-1.png" width="100%" alt="图 2.4-1　先预热再按余弦衰减的学习率">
+</picture>
 
 **图 2.4-1　先预热再按余弦衰减的学习率。** 横轴是调度位置。第 2 步结束预热，学习率到达峰值。到第 8 步仍保留峰值的 20%，因此最后的更新量不一定为零。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#schedule/curve)
 <!-- /book -->

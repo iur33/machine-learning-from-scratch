@@ -154,7 +154,10 @@ def pair_loss(chosen, rejected):
 跟着同一个词走完三步。假设采样时选中它的概率是 0.2，就把这个数的对数存起来。打分时给整条回答计算奖励，再分配到各步。更新时如果策略把这个词的概率改成 0.3，PPO 的分母依然来自刚才保存的 0.2，比值为 1.5。
 
 <!-- book:widget:actors -->
-![图 8.2-1　带价值模型的 RLHF 采样阶段](../images/figures/rlhf-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/rlhf-1.png">
+  <img src="../images/figures/rlhf-1.png" width="100%" alt="图 8.2-1　带价值模型的 RLHF 采样阶段">
+</picture>
 
 **图 8.2-1　带价值模型的 RLHF 采样阶段。** 采样时记录旧策略给出的动作概率和当时的价值估计。参考策略用于度量偏离，奖励模型用于评价回答。区分这四种角色有助于判断更新阶段哪些量必须固定。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#rlhf/actors)
 <!-- /book -->

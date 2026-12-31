@@ -123,7 +123,10 @@ M_{\rm KV}=2LBH_{kv}Tds
 下面的计算器分成上下两部分。上面比较三种训练方案，用十进制 GB 记账。先核对全参数的 84 GB 和只改查询、值投影的 14.041 GB。下面单独计算生成时保存的键和值，用 GiB 记账。两栏共用 KV 头数这个设置，改动它也会改变值投影的宽度。
 
 <!-- book:widget:memory -->
-![图 6.5-1　七十亿参数模型的静态显存估算](../images/figures/memory-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/memory-1.png">
+  <img src="../images/figures/memory-1.png" width="100%" alt="图 6.5-1　七十亿参数模型的静态显存估算">
+</picture>
 
 **图 6.5-1　七十亿参数模型的静态显存估算。** 全参数按每个参数 12 字节计算，70 亿个参数占 84 GB。LoRA 只更新 Q、V 上的 3,407,872 个参数，连同冻结基座约 14.041 GB。下方 0.250 GiB 是另一项推理缓存估计。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#memory/cache)
 <!-- /book -->

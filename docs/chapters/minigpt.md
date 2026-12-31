@@ -46,7 +46,10 @@ n=\max\left(0,\left\lfloor\frac{N-1-t}{s}\right\rfloor+1\right).
 图里的列号都指向原文。要配成一道预测题，把输入行的一格和目标行右边一格对起来。例如看到位置 3 的加号，就要预测位置 4 的 3。
 
 <!-- book:widget:windows -->
-![图 5.5-1　把同一段字符错开一位形成监督信号](../images/figures/minigpt-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/minigpt-1.png">
+  <img src="../images/figures/minigpt-1.png" width="100%" alt="图 5.5-1　把同一段字符错开一位形成监督信号">
+</picture>
 
 **图 5.5-1　把同一段字符错开一位形成监督信号。** 蓝色窗口的最后一个输入是加号，它的目标是原文右边的 3。把下排向左平移一格，就能看出训练中每个位置的预测任务。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#minigpt/window)
 <!-- /book -->

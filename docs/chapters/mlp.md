@@ -155,7 +155,10 @@ def fit(model, train_batches, valid_batches, optimizer, epochs, patience):
 横轴每向右一格，模型就多看了一遍训练集。沿着验证损失这条线找到最低点，再比较第 18 轮和第 43 轮的两项读数。训练损失少了约 0.031，验证损失反而多了约 0.071。
 
 <!-- book:widget:learncurve -->
-![图 2.6-1　从训练曲线选出应恢复的参数](../images/figures/mlp-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/mlp-1.png">
+  <img src="../images/figures/mlp-1.png" width="100%" alt="图 2.6-1　从训练曲线选出应恢复的参数">
+</picture>
 
 **图 2.6-1　从训练曲线选出应恢复的参数。** 第 18 轮的验证损失约为 0.4507。后面又训练了 25 轮，始终没有更低的验证损失。早停时应取回第 18 轮的参数。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#mlp/stop)
 <!-- /book -->

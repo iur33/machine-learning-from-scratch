@@ -45,7 +45,10 @@ $`s`$ 是正负号，$`e`$ 是解码后的指数，$`m`$ 是存下来的小数�
 把新增的量写成 $`2^{-k}`$。$`k`$ 每增加 1，增量就减半。先看 $`k=11`$，增量为 0.00048828125。FP16 在 1 右侧的间距为 $`2^{-10}`$，增量恰好是半格。FP32 有 23 位尾数字段，同样的增量能跨过 $`2^{23-11}=4096`$ 格。
 
 <!-- book:widget:precision -->
-![图 6.3-1　同一个小增量在三种浮点格式中的舍入](../images/figures/amp-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/amp-1.png">
+  <img src="../images/figures/amp-1.png" width="100%" alt="图 6.3-1　同一个小增量在三种浮点格式中的舍入">
+</picture>
 
 **图 6.3-1　同一个小增量在三种浮点格式中的舍入。** 把 2 的负 11 次方加到 1 上。对 FP16，它恰好落在两个可表示数中间，按取偶规则舍入回 1。BF16 的间距更大，也舍入回 1。FP32 还能保留这次增量。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#amp/format)
 <!-- /book -->

@@ -59,7 +59,10 @@ L_{\rm fixed}=\frac1{NC}\sum_{i,t}\ell_{it}
 只看同为错误的 B、C、D。它们的优势约为 $`-0.57735`$，长度分别为 3、2、2。按回答平均，B 中每个词分到 $`-0.57735/(4\times3)\approx-0.0481`$，C 和 D 中的每个词分到 $`-0.57735/(4\times2)\approx-0.0722`$。
 
 <!-- book:widget:groups -->
-![图 8.5-1　回答长度如何改变每个词元的系数](../images/figures/stability-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/stability-1.png">
+  <img src="../images/figures/stability-1.png" width="100%" alt="图 8.5-1　回答长度如何改变每个词元的系数">
+</picture>
 
 **图 8.5-1　回答长度如何改变每个词元的系数。** 初始长度为 A 1、B 3、C 2、D 2。B、C、D 的优势相同。逐回答平均时，D 每个词元的系数绝对值是 B 的 1.5 倍。只有把 D 缩短到 1 个词元，才会变成 3 倍。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#stability/length)
 <!-- /book -->

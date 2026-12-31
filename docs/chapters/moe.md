@@ -121,7 +121,10 @@ y=\tfrac34\cdot6+\tfrac14\cdot2=5.
 图中的列按专家编号排。先比较路由分数，选中编号 1 和 0，再看它们各自的输出。未入选的专家 2 即便能算出 100，这一轮的权重也是 0。把入选数量从 2 改成 1，只有专家 1 被保留，它的权重就变为 1，输出变为 6。
 
 <!-- book:widget:moe -->
-![图 5.6-1　两个入选专家的输出如何合并](../images/figures/moe-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/moe-1.png">
+  <img src="../images/figures/moe-1.png" width="100%" alt="图 5.6-1　两个入选专家的输出如何合并">
+</picture>
 
 **图 5.6-1　两个入选专家的输出如何合并。** 路由器选中专家 0 和 1，归一化后的权重约为 25% 和 75%。它们的输出分别为 2 和 6，加权后得到 5。专家 2 的输出再大也没有参与这次求和。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#moe/numbers)
 <!-- /book -->

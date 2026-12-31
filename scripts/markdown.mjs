@@ -44,19 +44,39 @@ put('README.md',toc)
 for(const path of ['COPYING.md','LICENSE','LICENSE-DOCS'])put(path,readFileSync(path))
 put('THIRD_PARTY_NOTICES.md',read('THIRD_PARTY_NOTICES.md').replace('](projects/','](practice/projects/'))
 put('VERIFICATION.md','> 这是随书完整源码的验证记录。这里的模块和项目均在 `practice/` 内。构建脚本和浏览器测试请使用源码包。\n\n'+
-   read('VERIFICATION.md').replace('](README.md#contents)','](README.md)').replace('](CONTRIBUTING.md)','](https://github.com/iur33/machine-learning-from-scratch/blob/main/CONTRIBUTING.md)')
+   read('VERIFICATION.md').replace('](README.md#contents)','](README.md)').replaceAll('](CONTRIBUTING.md)','](https://github.com/iur33/machine-learning-from-scratch/blob/main/CONTRIBUTING.md)')
      .replace(/\]\(docs\/chapters\/([a-z]+)\.md\)/g,(_,id)=>']('+name(id)+')').replace(/\]\((labs|projects)\//g,(_,dir)=>'](practice/'+dir+'/'))
 put('SOURCES.md',read('SOURCES.md').replace(/\]\((docs\/(?:chapters|guide)\/[^)]+)\)/g,(_,file)=>']('+name(pages.find(c=>c.file===file).id)+')'))
 for(const [rel,data] of Object.entries(unzipSync(readFileSync('dist/pytorch-labs.zip'))))put('practice/'+rel,data)
 const browser=await webkit.launch()
-const page=await browser.newPage({offline:true,locale:'zh-CN',viewport:{width:1360,height:1450},deviceScaleFactor:1.6})
 const errors=[]
-page.on('pageerror',e=>errors.push(e.message))
-page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('Unexpected request')})
-let total=0
-try{
+async function openReader(width,height,deviceScaleFactor){
+  const page=await browser.newPage({offline:true,locale:'zh-CN',viewport:{width,height},deviceScaleFactor})
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('Unexpected request')})
   await page.goto(new URL('../dist/从零学机器学习.html',import.meta.url).href)
   await page.addStyleTag({content:'.top,.to-top,.notice{visibility:hidden} *{transition:none!important;animation:none!important}'})
+  return page
+}
+async function diagrams(page,id){
+  await page.evaluate(v=>{location.hash=v},id)
+  await page.waitForSelector('#'+id+'-sources',{state:'attached'})
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(f)))})
+  return page.locator('article .lesson-figure').all()
+}
+async function capture(figure,file){
+  await figure.evaluate(el=>el.scrollIntoView({block:'center'}))
+  const bytes=await figure.screenshot({animations:'disabled'})
+  assert(bytes.length>1300,file)
+  return bytes
+}
+let total=0
+try{
+  const page=await openReader(1360,1450,1.6)
+  // GitHub at 390 px leaves 324 px for an illustration. Render the responsive
+  // controls at that size instead of shrinking a desktop screenshot.
+  const compact=await openReader(352,1900,2)
+  mkdirSync('dist/compact-figures',{recursive:true})
   for(const {id,file,no} of pages){
     let body=readChapter(file).trim()
     const info=records[id],i=catalog.findIndex(t=>t.id===id)
@@ -64,17 +84,20 @@ try{
     const intro=info.pre.length?'建议先读　'+info.pre.map(k=>linkFor(k)).join('　')+'\n\n':''
     let figs=[]
     if(no!=='00'){
-      await page.evaluate(v=>{location.hash=v},id)
-      await page.waitForSelector('#'+id+'-sources',{state:'attached'})
-      await page.evaluate(async()=>{await document.fonts.ready;await new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(f)))})
-      const figures=await page.locator('article .lesson-figure').all()
+      const figures=await diagrams(page,id)
+      const narrow=await diagrams(compact,id)
+      assert.equal(narrow.length,figures.length,id)
       for(const [idx,f] of figures.entries()){
         const [label,note]=figureNotes[id+'-'+(idx+1)]
         const file='figures/'+id+'-'+(idx+1)+'.png'
-        await f.evaluate(el=>el.scrollIntoView({block:'center'}))
-        const bytes=await f.screenshot({animations:'disabled'})
-        assert(bytes.length>1300,file)
-        put(file,bytes);total++
+        put(file,await capture(f,file))
+        // Only the GitHub chapters need the alternate layout. The portable
+        // Markdown archive uses ordinary image links and the HTML is responsive.
+        const small=await capture(narrow[idx],file)
+        const width=small.readUInt32BE(16)
+        assert(width>=600&&width<=660&&small.readUInt32BE(20)>140,file)
+        writeFileSync('dist/compact-figures/'+posix.basename(file),small)
+        total++
         figs.push('!['+info.no+' '+label+'](../'+file+')\n\n**图 '+info.no+'-'+(idx+1)+'　'+label+'。** '+note)
       }
     }

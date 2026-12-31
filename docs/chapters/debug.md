@@ -27,7 +27,10 @@
 看见一条异常曲线，立刻调学习率也许能让它消失，却不一定能解释为什么。先找一条最小输入，提出一个会产生不同预测的对照，再决定要改哪一行。下方第 6、7、9 项引用了本项目的记录，其余七项是专门构造的排错练习。
 
 <!-- book:widget:triage -->
-![图 9.4-1　先检查参与损失计算的目标数](../images/figures/debug-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/debug-1.png">
+  <img src="../images/figures/debug-1.png" width="100%" alt="图 9.4-1　先检查参与损失计算的目标数">
+</picture>
 
 **图 9.4-1　先检查参与损失计算的目标数。** 先看训练停在第几步，再看报错同时出现的两个读数。选一项成本最低的检查，写下哪种结果会让你放弃原来的猜测，再看下文。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#debug)
 <!-- /book -->

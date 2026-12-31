@@ -38,7 +38,10 @@ L_{\rm old}=-\frac1{2500}\sum_{i,t}\ln p_\theta(z_{it}\mid h_{it}),\qquad
 先看种子 314159 的预训练。横轴走到 1000 步才结束，后面的微调会从这里起步，重新从 0 计数。纵轴的旧模板困惑度越低，表示这 250 道题的真实后续字符平均越容易被模型预测。
 
 <!-- book:widget:checkpoints -->
-![图 9.2-1　旧格式任务的验证困惑度](../images/figures/ablation-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/ablation-1.png">
+  <img src="../images/figures/ablation-1.png" width="100%" alt="图 9.2-1　旧格式任务的验证困惑度">
+</picture>
 
 **图 9.2-1　旧格式任务的验证困惑度。** 种子 314159 的预训练曲线默认停在第 1000 步，旧模板困惑度约 2.58。第 500 步约为 2.55，末步未必最低。这个指标没有检查新格式中的个位和进位。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#ablation/pre)
 <!-- /book -->
@@ -82,7 +85,10 @@ P_{\rm train}=6\times46\,080=276\,480
 现在把计数器拨回微调第 0 步。两条线都从刚才的预训练终点出发。先看种子 314159 在第 200 步的验证全对率。全参分支的 $`79.60\%`$ 来自 $`199/250`$，LoRA 的 $`0\%`$ 来自 $`0/250`$。开头的 86.94% 则是在另一套题上对三个种子求的平均。
 
 <!-- book:widget:tunechart -->
-![图 9.2-2　同一起点的全参微调和低秩微调](../images/figures/ablation-2.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/ablation-2.png">
+  <img src="../images/figures/ablation-2.png" width="100%" alt="图 9.2-2　同一起点的全参微调和低秩微调">
+</picture>
 
 **图 9.2-2　同一起点的全参微调和低秩微调。** 种子 314159 训练 200 步后，全参微调在 250 道验证题中答对 199 道，低秩分支答对 0 道。这是在指定配方下观察到的差距，后面还要分别检查学习率和新增符号。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#ablation/setup)
 <!-- /book -->
@@ -122,7 +128,10 @@ P_{\rm train}=6\times46\,080=276\,480
 先对比原配置和只改一个因素的两条线，再看两项一起改的结果。图里默认的纵轴是验证全对率，下表按种子列出答对的题数，例如种子 314159 的 $`85.60\%`$ 正好对应 $`214/250`$。
 
 <!-- book:widget:diagnose -->
-![图 9.2-3　学习率和字元增量的四组对照](../images/figures/ablation-3.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/ablation-3.png">
+  <img src="../images/figures/ablation-3.png" width="100%" alt="图 9.2-3　学习率和字元增量的四组对照">
+</picture>
 
 **图 9.2-3　学习率和字元增量的四组对照。** 在同一套验证题上，种子 314159 的四组末步结果依次为 0、24、1、214 道。两项一起改的提升远大于分别改动后的提升之和。其他种子的结果见本节表格。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#ablation/hypotheses)
 <!-- /book -->

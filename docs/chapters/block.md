@@ -63,7 +63,10 @@ Y=N_2(U+F_{\rm net}(U)).
 先读第一排，输入 $`X`$ 沿绿色路径保留下来，与自注意力的结果相加得到 $`U`$。接着从第二排的 $`U`$ 继续读。它就是第一排的终点，现在要加回的是 $`U`$，不再是最初的 $`X`$。切到 Post-Norm，看看每次相加后还要多走哪一步。
 
 <!-- book:widget:residual -->
-![图 4.5-1　归一化与两条残差路径的先后次序](../images/figures/block-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/block-1.png">
+  <img src="../images/figures/block-1.png" width="100%" alt="图 4.5-1　归一化与两条残差路径的先后次序">
+</picture>
 
 **图 4.5-1　归一化与两条残差路径的先后次序。** 顺着绿色路径走，输入直接加到注意力输出上，中间结果再加到前馈层输出上。在图示的 Pre-Norm 结构里，两个子层各自先读归一化后的表示。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#block/norm)
 <!-- /book -->

@@ -77,7 +77,10 @@
 把数字排成长方形的表，就得到一个**矩阵**。把房子的特征排成表 $`X`$，把两套计价规则并排放进权重表 $`W`$。权重的第一列算售价，第二列算月租。偏置也按这个顺序给，售价加 $`1`$，月租加 $`-2`$。看图时，先在蓝色的一行里找甲房，再在绿色的一列里找月租。右上角的小计 $`3`$ 加上月租偏置 $`-2`$，正好得到我们手算的 $`1`$。
 
 <!-- book:widget:affine -->
-![图 1.1-1　甲房的月租怎么算](../images/figures/axes-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/axes-1.png">
+  <img src="../images/figures/axes-1.png" width="100%" alt="图 1.1-1　甲房的月租怎么算">
+</picture>
 
 **图 1.1-1　甲房的月租怎么算。** 读甲房这一行和月租这一列。按面积、房龄、距离配对后，三项贡献为 −1、6、−2。小计 3，加月租偏置 −2 得到 1，表示在 4000 元的挂牌月租上加 100 元。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#axes/matrix)
 <!-- /book -->
@@ -331,7 +334,10 @@ G=Z-Y=
 目标仍是求“面积对月租的权重”怎样影响损失。需要两套房的面积 $`[1,3]`$ 和两套房的月租梯度 $`[-2,1]`$。前者在输入表 $`X`$ 的第一列，后者在预测梯度表 $`G`$ 的第二列。**两列要按房子配对，所以先把面积那一列横过来。** 这就解释了图里 $`X^\top`$ 的来历。
 
 <!-- book:widget:affine-grad -->
-![图 1.1-2　两套房怎样共同影响一个权重](../images/figures/axes-2.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/axes-2.png">
+  <img src="../images/figures/axes-2.png" width="100%" alt="图 1.1-2　两套房怎样共同影响一个权重">
+</picture>
 
 **图 1.1-2　两套房怎样共同影响一个权重。** 固定面积和月租，这次按房子配对。甲房贡献 1 × (−2) = −2，乙房贡献 3 × 1 = 3，合计为 1。这里的 1 表示损失对这项权重的变化率。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#axes/gradients)
 <!-- /book -->

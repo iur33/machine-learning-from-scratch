@@ -106,7 +106,10 @@ M_{\rm KV}=2LBTH_{kv}ds.
 从第一排看这次送入什么，再往下看键和值已经存到哪里。切到“解码 1”，找到 D 第一次出现在缓存中的时刻。
 
 <!-- book:widget:cache -->
-![图 5.4-1　预填充阶段写入的键和值](../images/figures/cache-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/cache-1.png">
+  <img src="../images/figures/cache-1.png" width="100%" alt="图 5.4-1　预填充阶段写入的键和值">
+</picture>
 
 **图 5.4-1　预填充阶段写入的键和值。** 三个位置各保存一份键和一份值。每层有两个 KV 头，每头八个数，每个数占两字节，所以单样本每层占 3 × 2 × 2 × 8 × 2 = 192 字节。后续生成只需追加新位置。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#cache/bytes)
 <!-- /book -->

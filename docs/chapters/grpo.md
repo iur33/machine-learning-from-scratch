@@ -109,7 +109,10 @@ L=\frac1{BG}\sum_{b,i}\frac1{T_{bi}}\sum_t m_{bit}\,u_{bit}
 回到开头的同一道题，四条回答 A、B、C、D 分别长 1、3、2、2 个词元，只有 A 正确。先看奖励和优势两列。再看最右一列，它表示概率比为 1 时，单个词元对策略收益的作用，不含 KL 项。按回答平均，四条各占四分之一，A 唯一的词拿到 $`1.732/4\approx0.4330`$，B 的三个词各拿到 $`-0.57735/(4\times3)\approx-0.0481`$。
 
 <!-- book:widget:groups -->
-![图 8.4-1　组内标准化与不同回答长度](../images/figures/grpo-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/grpo-1.png">
+  <img src="../images/figures/grpo-1.png" width="100%" alt="图 8.4-1　组内标准化与不同回答长度">
+</picture>
 
 **图 8.4-1　组内标准化与不同回答长度。** 四条回答中只有 A 得 1 分。按图中的总体标准差归一化，A 的优势约为 1.732，其余三条约为 −0.577。逐回答平均时，较长的 B 分到每个词元的系数绝对值更小。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#grpo/loss)
 <!-- /book -->

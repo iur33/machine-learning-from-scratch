@@ -73,7 +73,10 @@ y_i=\gamma_d\frac{x_i-\mu_S}{\sqrt{v_S+\epsilon}}+\beta_d.
 切换方法时先别换选中的数。记下高亮的格子，再看右下角的结果。
 
 <!-- book:widget:norm -->
-![图 2.5-1　批归一化选取的统计范围](../images/figures/norm-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/norm-1.png">
+  <img src="../images/figures/norm-1.png" width="100%" alt="图 2.5-1　批归一化选取的统计范围">
+</picture>
 
 **图 2.5-1　批归一化选取的统计范围。** 选中样本 1 的 t1、d2，训练态 BN 取 [3, 0, 7, 2]，LN 取 [1, 3, 5]。两组均值碰巧都是 3，两个输出都为 0。改选左边的 1 就能看出差异。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#norm/groups)
 <!-- /book -->

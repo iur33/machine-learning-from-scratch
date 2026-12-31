@@ -24,7 +24,10 @@
 打开一张空白纸，挑一个主题。先用半分钟回答，再展开下一层问题。每一组都要能落到一个公式的条件、一条能运行的检查或一份真实数据。卡在第一层就回到相应章节，不必把整段参考回答背下来。
 
 <!-- book:widget:viva -->
-![图 9.5-1　自注意力面试题的第一问](../images/figures/interview-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/interview-1.png">
+  <img src="../images/figures/interview-1.png" width="100%" alt="图 9.5-1　自注意力面试题的第一问">
+</picture>
 
 **图 9.5-1　自注意力面试题的第一问。** 抽到自注意力时，先用两句话解释缩放想解决什么问题。再随手写出一组能检验这个解释的数，最后翻到本节的追问核对。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#interview)
 <!-- /book -->

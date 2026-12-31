@@ -28,9 +28,26 @@
 - 标题前单独放一行 `<a name="forward"></a>`，空一行再写 `## 从输入算起`。章内、跨章跳转均指向已有的具名位置。指向其他节时写相对文件路径，例如 `[矩阵的秩](lora.md#rank)`。另见 [GitHub 相对链接说明](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links)。
 - 按 [GitHub 数学表达式说明](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)书写 LaTeX。行内写 `` $`x_i^2`$ ``，独立公式使用标为 `math` 的围栏代码块。含对齐符的多行算式放进独立公式。同步工具会保护行内比较符和矩阵换行符，避免 Markdown 提前解释它们。
 - `<!-- book:… -->` 到 `<!-- /book -->` 之间是自动生成的内容。页首、页尾取自目录，代码来自 `labs/solutions/`，自检来自 `docs/checks/`，网页题来自 `src/tasks/`。改来源后运行 `pnpm run book:sync`，不要直接修改生成区。插入新的引用时，可单独写一行 `<!-- code:lora -->` 或 `<!-- widget:questions -->`，再运行同一条命令。
-- 图片使用页面初始状态。图注在 `scripts/figure-notes.json`，应指明输入、读图方法和能验证的结论。改动交互图后先构建，再用 `pnpm run book:figures` 让 WebKit 截图并同步到 `docs/images/figures/`。核对图号、标签、刻度、数值和图注后，连同修改的 Markdown 一并提交。只修文字时无需重拍插图。
+- 图片使用页面初始状态。图注在 `scripts/figure-notes.json`，应指明输入、读图方法和能验证的结论。用同一组数核对正文、图示和图注。只修文字时无需重拍插图。
 
 `pnpm run test:github` 只读检查 GitHub 版的目录、站内链接、数学排版、图文、代码和答案。它不需要 GitHub 账号。若要修改互动版，请在源码上操作，`.generated/`、`docs/.generated/` 和 `dist/` 会在构建时重建。
+
+## 快速调图
+
+先按下文装好项目依赖。调图用 WebKit 在后台打开页面并截图。若本机还没有配套浏览器，运行 `pnpm exec playwright-core install webkit`，只安装这一个浏览器引擎即可。
+
+以 4.1 节的第 2 张图为例。在仓库根目录运行 `pnpm figure 4.1-2 --watch`，打开终端给出的本机地址。保存 Vue 组件或 CSS 样式后，页面会自动刷新。左右两栏分别显示桌面版和手机版，点“原图”可以和替换前的图片对照。编辑图注时会复用刚拍好的图片。按 Ctrl+C 停止预览。
+
+| 目的 | 命令 |
+|---|---|
+| 查图号和标题 | `pnpm figure --list` |
+| 只看一张图 | `pnpm figure 4.1-2` |
+| 看 1.1 全节和另一张图 | `pnpm figure 1.1 softmax-1` |
+| 只替换选中的宽、窄两张 PNG | `pnpm figure 4.1-2 --write` |
+
+不加 `--write` 时，图片和可双击的 `index.html` 保存在 `dist/figure-preview/`，正式图片保持原样。第一次运行会准备本地数据。调图命令直接读取组件，使用独立的浏览器环境，无需重建整本书，也不会提交到 GitHub。
+
+确认后用 `--write` 写入 `docs/images/figures/` 和 `docs/images/compact/`。如果还改了图注，运行 `pnpm run book:sync` 同步到章节。若改动影响全书，例如调整所有图的配色，运行 `pnpm run build` 后用 `pnpm run book:figures` 更新全部插图。提交前检查实际变更范围，按下文完成验证。
 
 ## 从源码构建
 

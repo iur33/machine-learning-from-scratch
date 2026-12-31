@@ -72,7 +72,10 @@ H(P,Q)-H(P)=
 图中的每一条横条都从左到右排猫、狗两类概率。先看 $`H(P)`$ 和 $`H(P,Q)`$，再看它们的差。点“交换 P 与 Q”时，留意用来做平均的那份概率也换了。
 
 <!-- book:widget:divergence -->
-![图 1.4-1　交换两份分布后的 KL 散度](../images/figures/kl-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/kl-1.png">
+  <img src="../images/figures/kl-1.png" width="100%" alt="图 1.4-1　交换两份分布后的 KL 散度">
+</picture>
 
 **图 1.4-1　交换两份分布后的 KL 散度。** 按猫、狗的顺序，P 给狗 10%，Q 只给 1%。按 P 加权，交叉熵 0.470 减去熵 0.325，得到约 0.1445（用未舍入的值计算）。交换方向后只有约 0.0713。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#kl/cross)
 <!-- /book -->

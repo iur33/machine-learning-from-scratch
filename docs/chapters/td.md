@@ -64,7 +64,10 @@ $`d_t`$ 只标记任务真正结束。$`y_t`$ 与当前预测的差叫 TD 误差
 两种方法都从当前估计 1 出发，朝各自的目标走十分之一。左边等到实际拿到 3 分，用 $`1+0.1(2.2-1)=1.12`$。右边在检查后就用估计值 2，算得 $`1+0.1(1.3-1)=1.03`$。
 
 <!-- book:widget:targets -->
-![图 7.3-1　同一步更新的两种目标](../images/figures/td-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/td-1.png">
+  <img src="../images/figures/td-1.png" width="100%" alt="图 7.3-1　同一步更新的两种目标">
+</picture>
 
 **图 7.3-1　同一步更新的两种目标。** 这条轨迹最终得 3，而下一状态的当前估计是 2。蒙特卡洛用前者得到目标 2.2，一步时序差分用后者得到 1.3。从估计值 1 出发，两种更新分别到 1.12 和 1.03。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#td/td)
 <!-- /book -->

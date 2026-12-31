@@ -80,7 +80,10 @@ c_2=f_2f_1c_0+f_2i_1g_1+i_2g_2,
 横轴是已经走过的步数，纵轴是这点改动还剩下的比例。把时间跨度从 6 拉到 100，先看曲线相对最初高度的一半落在哪里。
 
 <!-- book:widget:memorypath -->
-![图 3.3-1　沿 LSTM 的记忆直连路径传递梯度](../images/figures/gates-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/gates-1.png">
+  <img src="../images/figures/gates-1.png" width="100%" alt="图 3.3-1　沿 LSTM 的记忆直连路径传递梯度">
+</picture>
 
 **图 3.3-1　沿 LSTM 的记忆直连路径传递梯度。** 把遗忘门固定为 0.9，连续六次相乘约为 0.531。曲线只跟踪这条直连路径，完整求导还要把门和候选状态的变化算进去。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#gates/gradient)
 <!-- /book -->

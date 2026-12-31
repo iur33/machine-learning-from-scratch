@@ -132,7 +132,10 @@ R(m\theta)^\top R(n\theta)
 图中两根箭头在起点就有 90 度的夹角。按下面的设置旋转之后，两根箭头都朝左。保持每步转角 90 度，先只把键位置从 1 改到 2。查询朝左，键朝下，两者垂直，内积就从 1 变为 0。
 
 <!-- book:widget:rope -->
-![图 4.4-1　不同位置旋转后的查询与键](../images/figures/rope-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/rope-1.png">
+  <img src="../images/figures/rope-1.png" width="100%" alt="图 4.4-1　不同位置旋转后的查询与键">
+</picture>
 
 **图 4.4-1　不同位置旋转后的查询与键。** 查询从 (1, 0) 旋转两次，键从 (0, 1) 旋转一次，每次 90°，两者都到达 (−1, 0)。再把两个位置同时加一，旋转后的内积仍为 1。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#rope/numbers)
 <!-- /book -->

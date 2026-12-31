@@ -10,6 +10,7 @@ import {code,anchor,details,questions,workshop} from './reading.mjs'
 const read=f=>readFileSync(f,'utf8').replace(/\r\n/g,'\n')
 const notes=JSON.parse(read('scripts/figure-notes.json'))
 const figureDir='docs/images/figures'
+const compactDir='docs/images/compact'
 const pages=[...guidePages,...catalog]
 const chapters=Object.fromEntries(catalog.map(c=>[c.no[0],c.group]))
 const link=(file,id,label)=>'['+(label||((index[id].no==='00'?'':index[id].no+' ')+index[id].short))+']('+relative(file,index[id].file)+')'
@@ -58,8 +59,14 @@ function illustration(c,num,section){
   const [label,note]=notes[name]||[]
   assert(label&&note,c.file+' missing figure note for '+name)
   const image=relative(c.file,figureDir+'/'+name+'.png')
+  const compact=relative(c.file,compactDir+'/'+name+'.png')
+  const alt='图 '+c.no+'-'+num+'　'+label
+  assert(!/[<>&"]/.test(alt),name+' invalid illustration label')
   const where=pageRoot+'#'+c.id+(section?'/'+section:'')
-  return '![图 '+c.no+'-'+num+'　'+label+']('+image+')\n\n'+
+  return '<picture>\n'+
+    '  <source media="(max-width: 640px)" srcset="'+compact+'">\n'+
+    '  <img src="'+image+'" width="100%" alt="'+alt+'">\n'+
+    '</picture>\n\n'+
     '**图 '+c.no+'-'+num+'　'+label+'。** '+note+' [打开交互图]('+where+')'
 }
 export function githubChapter(c,plain=readChapter(c.file)){
@@ -80,27 +87,30 @@ export function githubChapter(c,plain=readChapter(c.file)){
   assert.equal(chapterText(c.file,text),plain,c.file+' changed when converted back to interactive text')
   return text
 }
-function syncFigures(copy){
+function syncFigures(copy,dir,from){
   const names=Object.keys(notes).map(n=>n+'.png').sort()
   assert.equal(names.length,60)
   if(copy){
-    assert.deepEqual(readdirSync('dist/markdown/figures').filter(f=>f.endsWith('.png')).sort(),names)
-    mkdirSync(figureDir,{recursive:true})
-    for(const name of names)copyFileSync('dist/markdown/figures/'+name,figureDir+'/'+name)
+    assert.deepEqual(readdirSync(from).filter(f=>f.endsWith('.png')).sort(),names)
+    mkdirSync(dir,{recursive:true})
+    for(const name of names)copyFileSync(from+'/'+name,dir+'/'+name)
   }
-  assert.deepEqual(readdirSync(figureDir).filter(f=>f!=='.DS_Store').sort(),names)
+  assert.deepEqual(readdirSync(dir).filter(f=>f!=='.DS_Store').sort(),names)
   for(const name of names){
     assert(/^[a-z]+-\d+\.png$/.test(name))
-    const file=figureDir+'/'+name
+    const file=dir+'/'+name
     assert(lstatSync(file).isFile(),file)
     const bytes=readFileSync(file)
     assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',file)
-    assert(bytes.readUInt32BE(16)>=840&&bytes.readUInt32BE(20)>140,file)
+    const w=bytes.readUInt32BE(16)
+    assert(dir===compactDir?w>=600&&w<=660:w>=840,file)
+    assert(bytes.readUInt32BE(20)>140,file)
   }
 }
 export function syncGitHub({write=false,figures=false}={}){
   const rendered=pages.map(c=>[c.file,githubChapter(c)])
-  syncFigures(figures)
+  syncFigures(figures,figureDir,'dist/markdown/figures')
+  syncFigures(figures,compactDir,'dist/compact-figures')
   let updates=0
   for(const [file,text] of rendered){
     if(text===read(file))continue

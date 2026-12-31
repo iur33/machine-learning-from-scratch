@@ -65,7 +65,10 @@ d_3&=573-543=30\\[0pt]
 先认清两条线。每一步都在同一批偏好对上分别计算优选和拒选回答的对数概率，再各自求平均。纵轴越往下，平均对数概率越低。想知道两者差距有没有变大，需要比较起点和终点的两次差值。
 
 <!-- book:widget:preferences -->
-![图 9.3-1　DPO 的优选和拒选回答一起掉概率](../images/figures/alignment-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/alignment-1.png">
+  <img src="../images/figures/alignment-1.png" width="100%" alt="图 9.3-1　DPO 的优选和拒选回答一起掉概率">
+</picture>
 
 **图 9.3-1　DPO 的优选和拒选回答一起掉概率。** 种子 314159 的第 120 步，优选、拒选的平均对数概率分别约为 −1.71、−11.69。它们的差距比起点大，验证集的贪心全对率却从 79.6% 降到 55.6%。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#alignment/negative)
 <!-- /book -->
@@ -117,7 +120,10 @@ d_3&=573-543=30\\[0pt]
 第一张小图先看训练奖励。种子 314159 末尾的读数 0.89273 是按 9.1 的分项规则给分后求的平均。进位错了也能拿到 0.8 分，所以不能把这项读数直接写成 89.273% 的全对率。
 
 <!-- book:widget:sampling -->
-![图 9.3-2　两种组大小下的奖励、KL、熵和生成长度](../images/figures/alignment-2.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/alignment-2.png">
+  <img src="../images/figures/alignment-2.png" width="100%" alt="图 9.3-2　两种组大小下的奖励、KL、熵和生成长度">
+</picture>
 
 **图 9.3-2　两种组大小下的奖励、KL、熵和生成长度。** 第 100 步显示最后十轮的均值，四条组的训练奖励约 0.893，八条组约 0.889。每次都采 128 条回答，分别分给 32 组和 16 组，问题可能重复。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#alignment/group)
 <!-- /book -->
@@ -137,7 +143,10 @@ d_3&=573-543=30\\[0pt]
 这里切回测试集，仍用种子 314159。对比全参 SFT 和每题采四条的 GRPO。原来答对 487 道，有 59 道从错变对，也有 13 道从对变错，最后得到 $`487+59-13=533`$。上方合计覆盖 600 道题，下方初始筛选只显示改错的 13 道。
 
 <!-- book:widget:results -->
-![图 9.3-3　同一道加法题在六个训练分支下的输出](../images/figures/alignment-3.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/alignment-3.png">
+  <img src="../images/figures/alignment-3.png" width="100%" alt="图 9.3-3　同一道加法题在六个训练分支下的输出">
+</picture>
 
 **图 9.3-3　同一道加法题在六个训练分支下的输出。** 题目是 16 加 41。全参微调输出的总和为 057，四样本组的 GRPO 分支却写成 047。这是同一训练种子下从对变错的 13 道之一。读总分时还要看另外 59 道从错变对的题。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#alignment/cases)
 <!-- /book -->

@@ -125,7 +125,10 @@ L=-\frac1C\sum_{b,t\ge1}w_{bt}\log p_{bt,I_{bt}}
 从 0 开始编号，先看上排位置 2 的“北”。要猜到它，输入只能读到位置 1 的“答”。所以要往左挪一列，在位置 1 的下排找到“北”。同样地，位置 2 的下排要猜“止”。下排的点表示该列分数不计入损失。
 
 <!-- book:widget:shift -->
-![图 6.1-1　下一词预测中参与损失的位置](../images/figures/sft-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/sft-1.png">
+  <img src="../images/figures/sft-1.png" width="100%" alt="图 6.1-1　下一词预测中参与损失的位置">
+</picture>
 
 **图 6.1-1　下一词预测中参与损失的位置。** 从 0 开始编号。当前选的是第一轮回答“北”，它在输入的第 2 号位置，由第 1 号位置“答”的分数预测。两个“止”也参与计分，一共四个目标。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#sft/multi)
 <!-- /book -->

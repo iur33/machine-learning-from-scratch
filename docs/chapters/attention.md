@@ -54,7 +54,10 @@ q_i=x_iW_Q,\qquad k_i=x_iW_K,\qquad v_i=x_iW_V
 现在把“它”当作提问的词。底下四个词都提供键和值，包括“它”自己。先把四条线的粗细看成分配比例。假设“小猫”的值向量有一个坐标是 10，另外三个词的这个坐标全为 0。如果“小猫”分到约 68%，那么“它”读回的这个坐标就是约 $`0.68\times10=6.8`$。
 
 <!-- book:widget:flow -->
-![图 4.1-1　“它”从四个词读取信息的权重](../images/figures/attention-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/attention-1.png">
+  <img src="../images/figures/attention-1.png" width="100%" alt="图 4.1-1　“它”从四个词读取信息的权重">
+</picture>
 
 **图 4.1-1　“它”从四个词读取信息的权重。** 上方的“它”发出查询，下方四个词提供内容。连到“小猫”的线最粗，权重约 67.9%。这些向量是为手算设定的，权重不代表指代判断正确的概率。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#attention/qkv)
 <!-- /book -->
@@ -101,7 +104,10 @@ q_i k_j^\top=\sum_{a=1}^{d_k}Q_{ia}K_{ja}
 $`K^\top`$ 的第 $`j`$ 列刚好是 $`k_j^\top`$。一次矩阵乘法就能得到所有位置之间的分数。下图左边从上往下读查询，中间从左往右读键，顺序都是小猫、钻进、纸箱、它。找到结果的左下角，先确认它对应第 4 行和第 1 列。
 
 <!-- book:widget:matrix -->
-![图 4.1-2　“它”匹配“小猫”的原始点积](../images/figures/attention-2.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/attention-2.png">
+  <img src="../images/figures/attention-2.png" width="100%" alt="图 4.1-2　“它”匹配“小猫”的原始点积">
+</picture>
 
 **图 4.1-2　“它”匹配“小猫”的原始点积。** 第 4 行是“它”的查询，第 1 列是“小猫”的键。左下角的 4 是两项乘积的和。先除以 √2，再和这一行的另外三项一起做 Softmax，才会得到 67.9%。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#attention/shapes)
 <!-- /book -->
@@ -236,7 +242,10 @@ M_{ij}=\begin{cases}0&j\le i\\-\infty&j\gt{}i\end{cases}
 回到“小猫、钻进、纸箱、它”四个词。热力图把每个查询的分配比例各画一行。先保持温度为 1，不开掩码。左下角 0.679 就是前面算出的 67.9%。如果换成“小猫”去读“它”，你猜右上角也会是这个数吗？
 
 <!-- book:widget:heat -->
-![图 4.1-3　每个查询在四个键上分到的注意力](../images/figures/attention-3.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/attention-3.png">
+  <img src="../images/figures/attention-3.png" width="100%" alt="图 4.1-3　每个查询在四个键上分到的注意力">
+</picture>
 
 **图 4.1-3　每个查询在四个键上分到的注意力。** 先选第 4 行“它”，再选第 1 列“小猫”。对应分数约为 2.828，在这一行归一化后得到约 0.679。把行列换过来是另一项查询，权重变成 0.166。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#attention/mask)
 <!-- /book -->

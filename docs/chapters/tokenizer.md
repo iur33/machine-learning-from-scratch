@@ -65,7 +65,10 @@ C(a,b)=\sum_s\sum_{i=0}^{T_s-2}
 先只读两个片段里相邻的字母。每个格子的大字是当前词元，小字是它的编号。切到第 1 轮后，原来相邻的 97 和 98 被装进同一格，获得新编号 256。先数还剩几格，再决定下一轮要合并哪一对。
 
 <!-- book:widget:bpe -->
-![图 5.1-1　两个片段里的相邻词元对](../images/figures/tokenizer-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/tokenizer-1.png">
+  <img src="../images/figures/tokenizer-1.png" width="100%" alt="图 5.1-1　两个片段里的相邻词元对">
+</picture>
 
 **图 5.1-1　两个片段里的相邻词元对。** 起初 a 和 b 各占一格，字节编号分别是 97、98。上排贡献两个 ab，下排贡献一个 ab。合并这三对后，七格变成四格。两排之间不跨行计数。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#tokenizer/count)
 <!-- /book -->

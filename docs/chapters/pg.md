@@ -152,7 +152,10 @@ $`J`$ 是从起点出发的期望回报，目标是增大它。对 $`z`$ 求导�
 横着读检查这一行。检查比基线高 $`1.3-1.18=0.12`$，对数概率的导数是 $`1-0.6=0.4`$，两数相乘得到 0.048。换成交卷，两个因子都是负数，乘积也是正的。这里求的是让期望回报增大的方向。
 
 <!-- book:widget:bandit -->
-![图 7.4-1　减去状态基线后的两种单次估计](../images/figures/pg-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/pg-1.png">
+  <img src="../images/figures/pg-1.png" width="100%" alt="图 7.4-1　减去状态基线后的两种单次估计">
+</picture>
 
 **图 7.4-1　减去状态基线后的两种单次估计。** 取基线 1.18 时，交卷给出 (1 − 1.18) × (−0.6) = 0.108，检查给出 (1.3 − 1.18) × 0.4 = 0.048。再按 0.4 和 0.6 加权，期望梯度为 0.072。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#pg/baseline)
 <!-- /book -->

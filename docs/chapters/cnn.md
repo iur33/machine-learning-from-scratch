@@ -50,7 +50,10 @@ Y=\begin{bmatrix}-2&1&-4\\-1&-1&0\\0&1&2\end{bmatrix}.
 从第一个输出倒着找它读过的四格。左上角的输入窗口是第一行 $`[1,2]`$、第二行 $`[0,3]`$。四个乘积为 $`1,0,0,-3`$。再看右边相邻的输出，刚才右边的 2 和 3 变成新窗口的左列，同一像素在两个窗口里配到的系数可以不同。
 
 <!-- book:widget:conv -->
-![图 3.1-1　二维互相关的第一个窗口](../images/figures/cnn-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/cnn-1.png">
+  <img src="../images/figures/cnn-1.png" width="100%" alt="图 3.1-1　二维互相关的第一个窗口">
+</picture>
 
 **图 3.1-1　二维互相关的第一个窗口。** 卷积核的两个非零系数分别是 1 和 −1。左上窗口只留下主对角线上的两个数，1 − 3 = −2。窗口右移一格，输出变成 2 − 1 = 1。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#cnn/kernel)
 <!-- /book -->
@@ -150,7 +153,10 @@ j_\ell=s_\ell j_{\ell-1}.
 下半张图只算一条标量路径的导数。两层共用同一个层数设置。每层的支路导数取 0.2，保留跳连时一层传回 $`1+0.2=1.2`$ 倍，两层传回 $`1.2^2=1.44`$ 倍。取消跳连，结果变成 $`0.2^2=0.04`$。上面覆盖的格子数会跟着变吗？
 
 <!-- book:widget:field -->
-![图 3.1-2　两层卷积把感受野从三个位置扩大到五个](../images/figures/cnn-2.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/cnn-2.png">
+  <img src="../images/figures/cnn-2.png" width="100%" alt="图 3.1-2　两层卷积把感受野从三个位置扩大到五个">
+</picture>
 
 **图 3.1-2　两层卷积把感受野从三个位置扩大到五个。** 上半图从第 2 层的位置 4 往上追，先经过 3、4、5，再覆盖输入的 2 到 6，一共五格。下半图单独算两层标量导数，保留跳连时为 1.2 × 1.2 = 1.44。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#cnn/skip)
 <!-- /book -->

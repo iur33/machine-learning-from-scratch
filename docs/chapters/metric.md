@@ -82,7 +82,10 @@ A 的 0.9 同时胜过 C 和 D，B 的 0.4 只胜过 D，总共赢三对，AUC �
 看左边的四格表，行由真值决定，列由预测决定。右边的图把同一张表换成两个比例，横坐标是正常设备被误报的比例，纵坐标是异常设备被找回的比例。
 
 <!-- book:widget:roc -->
-![图 1.5-1　分类阈值、混淆矩阵与 ROC 曲线](../images/figures/metric-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/metric-1.png">
+  <img src="../images/figures/metric-1.png" width="100%" alt="图 1.5-1　分类阈值、混淆矩阵与 ROC 曲线">
+</picture>
 
 **图 1.5-1　分类阈值、混淆矩阵与 ROC 曲线。** 阈值为 0.50 时，A 被正确检出，B 漏报，C 误报，D 正确排除。左表四格各一台，右图圆点是 (0.5, 0.5)。曲线下的面积 0.75 衡量的是排序。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#metric/auc)
 <!-- /book -->

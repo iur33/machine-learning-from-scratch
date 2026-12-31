@@ -13,6 +13,7 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "book:sync": "node scripts/github.mjs --write",
+    "figure": "node scripts/figure.mjs",
     "book:figures": "pnpm run export:markdown && node scripts/github.mjs --figures --write",
     "prepare:book": "node scripts/prepare.mjs",
     "dev": "pnpm run prepare:book && vitepress dev docs",

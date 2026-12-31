@@ -68,7 +68,10 @@ I_R=2\cdot\frac23\cdot\frac13=\frac49.
 看图时，上面五个 0 或 1 是标签，下面的 1 到 5 是按大小排好的特征值。虚线切在 2 和 3 之间，先只看左边，再数右边有几个正例。
 
 <!-- book:widget:tree -->
-![图 1.6-1　在相邻样本之间选择切分点](../images/figures/trees-1.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../images/compact/trees-1.png">
+  <img src="../images/figures/trees-1.png" width="100%" alt="图 1.6-1　在相邻样本之间选择切分点">
+</picture>
 
 **图 1.6-1　在相邻样本之间选择切分点。** 在 2.5 处切分后，左边两个标签全为 0，右边三个标签中有两个 1。按两边的样本数加权，基尼不纯度从 0.48 降到约 0.267。 [打开交互图](https://iur33.github.io/machine-learning-from-scratch/#trees/gini)
 <!-- /book -->
