@@ -49,6 +49,30 @@ async function earlyDownload(browser,base,cancel=false){
   }
 }
 
+// Neither the public page nor an HTML attachment viewed in a browser tab
+// should register selection handlers or accept local annotation records.
+async function webSelection(page,url){
+  await page.goto(url+'#axes/broadcast')
+  await page.locator('#axes-broadcast p').first().waitFor()
+  await page.evaluate(()=>{
+    const selection=window.getSelection(),range=document.createRange()
+    range.selectNodeContents(document.querySelector('#axes-broadcast p'))
+    selection.removeAllRanges();selection.addRange(range)
+  })
+  await page.waitForTimeout(130)
+  assert(await page.evaluate(()=>window.getSelection().toString().includes('月租')))
+  assert.equal(await page.locator('[data-notes],[data-annotate],.annotations').count(),0)
+  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('dl-handbook:v1')))
+  assert(!Object.hasOwn(state,'annotations'))
+  await page.getByRole('button',{name:'学习进度',exact:true}).click()
+  page.once('dialog',d=>d.accept())
+  const data={...state,drafts:{scratch:'print(23)'},annotations:[{id:'demo',chapter:'axes',section:'broadcast',start:0,quote:'先只看月租',before:'',after:'',body:'sample'}]}
+  await page.locator('input[data-backup]').setInputFiles({name:'local.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('dl-handbook:v1')).drafts.scratch==='print(23)')
+  assert(await page.evaluate(()=>!Object.hasOwn(JSON.parse(localStorage.getItem('dl-handbook:v1')),'annotations')))
+  await page.keyboard.press('Escape')
+}
+
 try{
   await earlyDownload(browser,base)
   await earlyDownload(browser,base,true)
@@ -89,6 +113,9 @@ try{
     }
     console.log('All',Object.keys(chapters).length,'direct HTML entries:',js?'interactive':'JavaScript disabled')
     if(js){
+      await webSelection(page,base)
+      await webSelection(page,base+'downloads/handbook-offline.html')
+      console.log('Web reader and HTTPS-style download preview: normal selection, no notes or note imports.')
       await page.goto(base+'lora.html#attention/shapes')
       await page.locator('#attention-shapes').waitFor()
       await page.locator('.outline a[href="#attention/practice"]').first().click()

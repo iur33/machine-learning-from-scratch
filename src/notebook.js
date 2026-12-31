@@ -6,7 +6,7 @@ const storageKey='dl-handbook:v1'
 const oldKey='dl-handbook:sample-1'
 export const ids=Object.values(exercises).flat().map(t=>t.id)
 const lessonIds=topics.map(c=>c.id)
-export const book=reactive({last:topics[0].id,theme:'light',started:false,verified:{},done:{},checks:{},drafts:{},inputs:{},quiz:{},annotations:[],scale:1})
+export const book=reactive({last:topics[0].id,theme:'light',started:false,verified:{},done:{},checks:{},drafts:{},inputs:{},quiz:{},scale:1})
 export const unavailable=ref(false)
 export const note=ref('')
 let clearId
@@ -56,7 +56,7 @@ function readFile(raw){
     }
   }
   // Importing an older backup must leave newer annotations intact.
-  if(owner(p,'annotations'))data.annotations=readAnnotations(p.annotations)
+  if(owner(book,'annotations')&&owner(p,'annotations'))data.annotations=readAnnotations(p.annotations)
   return data
 }
 export function importVerification(raw){
@@ -80,7 +80,7 @@ export function activate(){
   }catch{unavailable.value=true}
   // A chapter left open in another tab must not undo a later note on navigation.
   let synced
-  window.addEventListener('storage',e=>{
+  if(owner(book,'annotations'))window.addEventListener('storage',e=>{
     if(e.key!==storageKey||!e.newValue)return
     try{
       const incoming=readFile(localStorage.getItem(storageKey)).annotations

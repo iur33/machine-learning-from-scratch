@@ -34,11 +34,11 @@ article ::highlight(reader-focus){background-color:#ffc747;color:#402600}
 .note-text{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-links{justify-content:flex-end;margin:5px 0}
 @media(max-width:430px){
-  .bar .brand svg{display:none}
+  .bar:has([data-notes]) .brand svg{display:none}
   .note-controls .btn{padding-inline:10px}
 }
 @media(max-width:367px){
-  .bar .actions :is(.iconbtn,.lookup){width:33px}
+  .bar:has([data-notes]) .actions :is(.iconbtn,.lookup){width:33px}
   .note-controls small{display:none}
 }
 @media print{.annotation-action,.annotations,.ink-fallback{display:none}}
