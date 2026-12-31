@@ -23,10 +23,19 @@ async function invoke(args){
   }finally{clearTimeout(timeout);await worker.terminate()}
 }
 try{
-  // Run the exact first-lesson listing with the same interpreter as the free editor.
-  const demo=readChapter('docs/chapters/axes.md').match(/^```python\n(features = [\s\S]*?)^```/m)?.[1]
-  assert(demo?.startsWith('features = [1, 2, -1]'))
-  for(const [code,want] of [[demo,'3 1 4100'],[demo.replace('[1, 2, -1]','[1, 2, 0]'),'5 3 4300']]){
+  // Check the exact listings and suggested edits in the first lesson's free editor.
+  const chapter=readChapter('docs/chapters/axes.md')
+  const snippets=[...chapter.matchAll(/^```python\n([\s\S]*?)^```/gm)].map(m=>m[1])
+  const demo=snippets.find(c=>c.startsWith('features = [1, 2, -1]'))
+  const rows=snippets.find(c=>c.startsWith('X = [[1, 2, -1]'))
+  const bias=snippets.find(c=>c.startsWith('b = [1, -2]'))
+  assert(demo&&rows&&bias,'Missing first-lesson listing')
+  for(const [code,want] of [
+    [demo,'3 1 4100'],[demo.replace('[1, 2, -1]','[1, 2, 0]'),'5 3 4300'],
+    [rows,'[1, 2, -1]\n[[1, 2, -1]]'],
+    [rows.replace('X[0]','X[1]').replace('X[0:1]','X[1:2]'),'[3, 0, 1]\n[[3, 0, 1]]'],
+    [bias,'6 1\n6 -3'],[bias.replace('[1, -2]','[1, 0]'),'6 3\n6 -1']
+  ]){
     const [out]=await invoke({inputs:[''],code,free:true})
     assert.equal(out.actual,want,out.error)
   }
