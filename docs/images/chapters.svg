@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="122" height="24" viewBox="0 0 122 24" role="img" aria-label="全书 9 章 48 节">
-  <title>全书 9 章 48 节</title>
-  <rect width="122" height="24" rx="4" fill="#364656"/>
-  <path d="M44 0h74q4 0 4 4v16q0 4 -4 4H44Z" fill="#087864"/>
-  <g font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
-    <text x="22" y="16.2" fill="#fff" font-weight="500">全书</text>
-    <text x="83" y="16.2" fill="#fff" font-weight="600">9 章 48 节</text>
-  </g>
-</svg>

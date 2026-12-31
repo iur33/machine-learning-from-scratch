@@ -1,4 +1,4 @@
-# 从零手写深度学习与大模型后训练 · 练习包
+# 从零学机器学习 · 练习包
 
 这份练习包与手册里的 48 节一一对应。先完成一个模块，再让几个模块一起工作，最后用已有的实验记录判断模型在哪些题上发生了变化。不需要下载任何模型或语料。网页里的小题在浏览器内运行，这里的张量与梯度检查使用完整的 PyTorch。
 
@@ -24,18 +24,18 @@ python -m pip install -e ".[table]"
 
 原创代码按 [MIT](https://github.com/iur33/dl-posttraining-handbook/blob/main/LICENSE) 发布。教材、题面和原创插图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 发布。© 2026 iur33。见[许可和署名说明](https://github.com/iur33/dl-posttraining-handbook/blob/main/COPYING.md)。
 
-## 第一条路线，先写 LoRA 和 Self-Attention
+## 从第 1.1 节开始
 
-1. 打开 `labs/unit/lora.py`，完成 `LoRALinear`。先冻结基座，写出两次投影，再推导有效权重。先在纸上预测零初始化会让哪一方第一步梯度为零。
-2. 打开 `labs/unit/attention.py`。用线性层生成 Q、K、V，通过矩阵相乘、遮挡与归一化实现单头前向。避免调用已经封装好的注意力。先检查权重，再看输出，最后验证因果性与梯度。
-3. 打开 `labs/mini_projects/connect.py`。用自己的前两个模块，给查询和值投影各装一个适配器。复制一份推理模型并合并权重。修改一次低秩因子再测试，排除“初值刚好为零所以一致”的情况。
+1. 在 `labs/unit/axes.py` 里写 `affine`、`backward` 和 `standardize`。先标出样本、特征和输出三个轴，再检查同一个偏置的梯度怎样跨样本相加。
+2. 读完 1.2 后，在 `labs/unit/prob.py` 里用同一组观测比较不同的参数。把三次投掷得到两次正面的例子代进去，核对三种估计。
+3. 读完 1.3 后，在 `labs/unit/softmax.py` 里手写对数概率和交叉熵。给一行分数同时加上 1000，检查概率和损失是否保持不变。
 
-每写完一个文件就检查一次。去掉 `--answers` 后，程序默认检查你的实现。第三行还依赖前两项。
+每写完一节，运行相应的一行。去掉 `--answers` 后，程序会检查你在 `labs/unit/` 里的实现。
 
 ```bash
-python -m labs.check lora
-python -m labs.check attention
-python -m labs.check connect
+python -m labs.check axes
+python -m labs.check prob
+python -m labs.check softmax
 ```
 
 碰到 `NotImplementedError`，按报错里的文件名找还空着的函数。若提示形状不匹配，先标明哪些轴是样本、头、位置、特征。若数值不同，先检查第一处差异，再缩小输入。题目允许看测试。参考答案集中在 `labs/solutions/`，建议独立写完一遍再对照。

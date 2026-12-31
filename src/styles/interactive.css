@@ -442,11 +442,8 @@
 /* Guide */
 
 .path-box{margin:20px 0 0;--pin-size:28px}
-.path-buttons{display:flex;align-items:stretch;border-bottom:1px solid var(--line);gap:22px}
-.path-buttons button,.path-actions,.path-more,.pn-links,.pn-links a{display:flex;align-items:center}
-.path-buttons button{padding:9px 2px 11px;gap:7px;border-bottom:2px solid transparent;color:var(--muted);font-size:15px;font-weight:570;line-height:1.6}
-.path-buttons button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
-.path-box p{margin:13px 0 17px;color:var(--muted);font-size:14px;line-height:1.85}
+.path-actions,.path-more,.pn-links,.pn-links a{display:flex;align-items:center}
+.path-more{width:fit-content;max-width:100%;margin:0 0 16px}
 .path-nodes{padding:0;margin:0;list-style:none}
 .path-nodes li{display:grid;grid-template-columns:var(--pin-size) 1fr;align-items:start;gap:16px;position:relative}
 .path-nodes li:not(:last-child):before{content:'';position:absolute;width:1px;background:var(--line2);height:calc(100% - var(--pin-size));top:var(--pin-size);left:calc(var(--pin-size) / 2)}
@@ -458,8 +455,5 @@
 .pn-links a span{font:500 13px var(--mono);color:var(--muted)}
 .path-actions{gap:12px 20px;margin:5px 0 18px;flex-wrap:wrap}
 @media(max-width:600px){
- .path-buttons{gap:14px;justify-content:space-between}
- .path-buttons button{font-size:13px;gap:4px}
  .path-nodes li{gap:11px}.pn-links{gap:4px 13px}.pn-links a{font-size:13px}
 }
-@media(max-width:365px){.path-buttons button svg{display:none}}

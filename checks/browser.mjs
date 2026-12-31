@@ -11,7 +11,7 @@ import {exercises} from '../src/exercises.js'
 import {catalog} from '../src/catalog.js'
 const challengeCount=Object.values(exercises).flat().length
 
-const base=process.env.BOOK_URL || new URL('../dist/深度学习与大模型后训练.html',import.meta.url).href
+const base=process.env.BOOK_URL || new URL('../dist/从零学机器学习.html',import.meta.url).href
 const offline=base.startsWith('file:')
 const browser=process.env.BOOK_BROWSER==='chrome'?await chromium.launch({channel:'chrome',headless:true}):await webkit.launch({headless:true})
 const page=await browser.newPage({viewport:{width:1280,height:850},offline,acceptDownloads:true})
@@ -88,6 +88,14 @@ async function viewports(){
  console.log('Layout:',widths.length,'widths, 3 pages × 2 text sizes, 2 workspaces.',JSON.stringify(metrics.slice(0,12)))
 }
 async function workflow(){
+ await visible('.pn-links a')
+ assert.deepEqual(await loc('.pn-links a').evaluateAll(es=>es.map(a=>a.hash)),catalog.map(c=>'#'+c.id))
+ assert.equal(await loc('.path-box button').count(),0)
+ assert.equal(await loc('.path-more').count(),0)
+ assert.equal(await loc('.path-actions .btn').getAttribute('href'),'#axes')
+ assert.equal(await loc('.chapter-actions .btn.primary').getAttribute('href'),'#axes')
+ assert.equal(await loc('.path-nodes li').count(),9)
+ console.log('New reader: one ordered table of contents, all 48 sections, starting at 1.1.')
  await page.setViewportSize({width:320,height:820})
  await follow('setup/gradients')
  const codeBox=loc('#setup-gradients .listing')
@@ -156,6 +164,7 @@ async function workflow(){
  assert.match(await text('.gradient-grid'),/−10/)
  const [downloaded]=await Promise.all([page.waitForEvent('download'),click('.tools button')])
  assert.equal(downloaded.suggestedFilename(),'pytorch-labs.zip')
+ assert.equal(await page.locator('.book-imprint a[download]').count(),offline?0:1)
  const companion=fileURLToPath(new URL('../dist/pytorch-labs.zip',import.meta.url))
  assert.deepEqual(readFileSync(await downloaded.path()),readFileSync(companion))
  await click('a.heroPractice');await visible('.CodeMirror')
@@ -244,11 +253,14 @@ async function workflow(){
  await btn('打开目录').click()
  await click('.mobile-entries a[href="#guide"]')
  await visible('#guide-setup')
- await btn('系统学习').click()
- assert.equal(await loc('.pn-links a').count(),48)
- await btn('面试复盘').click()
+ assert.equal(await loc('.path-more').getAttribute('href'),'#attention')
+ assert.deepEqual(await loc('.pn-links a').evaluateAll(es=>es.map(a=>a.hash)),catalog.map(c=>'#'+c.id))
  await click('.path-actions .btn')
- await visible('#interview-story')
+ await visible('#axes-product')
+ await click('.turn-page a:last-child')
+ await page.waitForURL('**#prob')
+ await visible('.turn-page a[href="#axes"]')
+ assert.equal(await loc('.turn-page a').first().getAttribute('href'),'#axes')
  console.log('Workflow OK:',actions.join(', '), 'and free I/O, cancellation, backups, custom cases, navigation, rendering and ZIP')
 }
 try{

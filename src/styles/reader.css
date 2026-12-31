@@ -383,4 +383,4 @@ kbd,code,pre{font-family:var(--mono);font-variant-ligatures:none}
 @media(max-width:520px){.pop .stats b{font-size:17px}.pop .stats{font-size:12px}.pop .progress-topic label{font-size:13px}}
 .book-imprint{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:34px;padding:18px 0 8px;border-top:1px solid var(--line);font:12px/1.8 var(--sans);color:var(--sub)}
 .book-imprint a:hover,.book-imprint a:focus-visible{color:var(--green);text-decoration:underline}
-@media print{.book-imprint a:nth-last-child(-n+2){display:none}}
+@media print{.book-imprint a:nth-child(n+4){display:none}}

@@ -1,5 +1,6 @@
 import {mark} from '../src/mark.js'
 import {build} from 'vite'
+import {zipSync,strToU8} from 'fflate'
 import vue from '@vitejs/plugin-vue'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
@@ -38,12 +39,25 @@ const page=`<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="${mark}">
-<title>从零手写深度学习与大模型后训练</title>
+<title>从零学机器学习</title>
 <style>${css}</style></head><body><div id="app"></div>
 <noscript>请在浏览器中启用 JavaScript 阅读离线手册。</noscript>
 <script>${js}</script>
 <script type="text/plain" id="licenses">${licenses}</script>
 <script type="text/plain" id="third-party">${credits}</script>
 </body></html>`
-fs.writeFileSync('dist/深度学习与大模型后训练.html',page)
+const book='从零学机器学习.html'
+fs.writeFileSync('dist/'+book,page)
+// Keep existing file:// bookmarks on upgrades. New installs need only one HTML.
+const previous='dist/深度学习与大模型后训练.html'
+if(fs.existsSync(previous)&&fs.lstatSync(previous).isFile())fs.writeFileSync(previous,page)
+if(fs.existsSync('dist/site/index.html')){
+  const dest='dist/site/downloads/'
+  fs.mkdirSync(dest,{recursive:true})
+  fs.writeFileSync(dest+'handbook-offline.html',page)
+  // A ZIP downloads even when reached through a cross-origin README link.
+  const archive=zipSync({[book]:strToU8(page)},{level:6,mtime:new Date(2026,11,31)})
+  fs.writeFileSync(dest+'handbook-offline.zip',archive)
+  fs.copyFileSync('dist/pytorch-labs.zip',dest+'pytorch-labs.zip')
+}
 console.log('Offline size:',Buffer.byteLength(page),'bytes')

@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
-BOOK = "深度学习与大模型后训练.html"
+BOOK = "从零学机器学习.html"
 SOURCE = "dl-posttraining-handbook-source.zip"
 LABS = "pytorch-labs.zip"
 READER = "handbook-markdown.zip"
@@ -79,6 +79,13 @@ def main():
     index = json.loads((ROOT / ".generated/chapters.json").read_text(encoding="utf-8"))
     allowed = {("index" if k == "guide" else k)+".html" for k in index}
     allowed.update({"404.html", "hashmap.json", "vp-icons.css", "THIRD-PARTY.txt", "LICENSE.txt", "LICENSE-DOCS.txt"})
+    allowed.update({"downloads/" + name for name in [OFFLINE, "handbook-offline.zip", LABS]})
+    downloads = OUT / "site" / "downloads"
+    assert contents(downloads / OFFLINE) == contents(OUT / BOOK)
+    assert contents(downloads / LABS) == contents(OUT / LABS)
+    with ZipFile(downloads / "handbook-offline.zip") as single:
+        check(single)
+        assert single.namelist() == [BOOK] and single.read(BOOK) == contents(OUT / BOOK)
     for path in sorted((OUT / "site").rglob("*")):
         if path.is_dir() and not path.is_symlink():
             continue
@@ -91,11 +98,11 @@ def main():
     for name in ("LICENSE", "LICENSE-DOCS"):
         assert site["site/" + name + ".txt"] == contents(ROOT / name)
     write_zip(OUT / SITE, site)
-    guide = f"""# 从零手写深度学习与大模型后训练 · {version} 审阅稿
+    guide = f"""# 从零学机器学习 · {version} 审阅稿
 
 双击 [{BOOK}]({BOOK})。这一个文件可单独带走，离线阅读、搜索和判题都在浏览器里完成。若升级或移动文件，请先在“学习进度”中导出草稿和记录。
 
-1. 首页从“先学 LoRA”开始，或用搜索输入章节号 6.2、4.1、1.3。
+1. 从 1.1「矩阵、转置与广播」开始，按章读到 9.5。每节页尾都能继续翻页。
 2. 每节的“编程练习”可以自由输入输出或按样例判题。内置 MicroPython，适合小型数值题。
 3. 需要检查张量、梯度或完整模块时，解压 [{LABS}]({LABS})，从其中的 README.md 开始。这个包也可以直接在手册里下载。把新包解压到新目录，避免覆盖自己的实现。
 

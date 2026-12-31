@@ -93,5 +93,5 @@ $`P(Y=i\mid x)`$ 读作给定输入 $`x`$ 后随机类别 $`Y`$ 取 $`i`$ 的概
 <!-- book:footer -->
 ---
 
-[全书目录](../../README.md#contents)　·　[学习指南](index.md)　·　[环境与练习](setup.md)　·　[1.1 矩阵、转置与广播](../chapters/axes.md) →　·　[下载离线版](https://github.com/iur33/dl-posttraining-handbook/releases/download/v0.9.0-rc/handbook-offline.html)　·　[提交反馈](https://github.com/iur33/dl-posttraining-handbook/issues/new?template=reading.yml)
+[全书目录](../../README.md#contents)　·　[学习指南](index.md)　·　[环境与练习](setup.md)　·　[1.1 矩阵、转置与广播](../chapters/axes.md) →　·　[下载离线版](https://iur33.github.io/dl-posttraining-handbook/downloads/handbook-offline.zip)　·　[提交反馈](https://github.com/iur33/dl-posttraining-handbook/issues/new?template=reading.yml)
 <!-- /book -->

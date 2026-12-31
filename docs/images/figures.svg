@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="24" viewBox="0 0 96 24" role="img" aria-label="图解 59 张">
-  <title>图解 59 张</title>
-  <rect width="96" height="24" rx="4" fill="#364656"/>
-  <path d="M44 0h48q4 0 4 4v16q0 4 -4 4H44Z" fill="#22669c"/>
-  <g font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
-    <text x="22" y="16.2" fill="#fff" font-weight="500">图解</text>
-    <text x="70" y="16.2" fill="#fff" font-weight="600">59 张</text>
-  </g>
-</svg>

@@ -7,13 +7,22 @@ import {exercises} from '../src/exercises.js'
 const read=p=>fs.readFileSync(p,'utf8')
 const chapters=JSON.parse(read('.generated/chapters.json'))
 const items=Object.values(chapters)
-const file=read('dist/深度学习与大模型后训练.html')
+const file=read('dist/从零学机器学习.html')
 assert(file.includes('data:font/woff2;base64,'))
 assert(file.includes(fs.readFileSync('vendor/python/micropython.wasm').toString('base64')))
 assert(file.includes("connect-src 'none'"))
 assert(!/<script\s+src=|<link\s+[^>]*href=["']https?:|file:\/\/\/(?:Users|home)\/|[A-Z]:\\Users\\/i.test(file))
 const zipped=fs.readFileSync('dist/pytorch-labs.zip')
 assert(file.includes(zipped.toString('base64')))
+const downloads='dist/site/downloads/'
+const old='dist/深度学习与大模型后训练.html'
+if(fs.existsSync(old))assert(read(old)===file,'Existing offline bookmark has stale content')
+assert(file.includes('<title>从零学机器学习</title>'))
+assert(read(downloads+'handbook-offline.html')===file,'Different offline download')
+assert(fs.readFileSync(downloads+'pytorch-labs.zip').equals(zipped),'Different lab download')
+const offline=unzipSync(fs.readFileSync(downloads+'handbook-offline.zip'))
+assert.deepEqual(Object.keys(offline),['从零学机器学习.html'])
+assert(Buffer.from(offline['从零学机器学习.html']).equals(Buffer.from(file)),'Different HTML in ZIP')
 const entries=unzipSync(zipped)
 for (const [name,data] of Object.entries(entries)){
   assert(!name.includes('..')&&!name.startsWith('/'))

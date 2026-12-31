@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" viewBox="0 0 128 24" role="img" aria-label="在线阅读 互动版">
-  <title>在线阅读 互动版</title>
-  <rect width="128" height="24" rx="4" fill="#364656"/>
-  <path d="M70 0h54q4 0 4 4v16q0 4 -4 4H70Z" fill="#087864"/>
-  <g font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
-    <text x="35" y="16.2" fill="#fff" font-weight="500">在线阅读</text>
-    <text x="99" y="16.2" fill="#fff" font-weight="600">互动版</text>
-  </g>
-</svg>

@@ -30,8 +30,8 @@ const internal=(id,section,sub)=>{
   return posix.basename(name(id))+(section?'#'+section:'')
 }
 const linkFor=(id,prefix='')=>'['+(index[id].no==='00'?'':index[id].no+'　')+index[id].short+']('+prefix+posix.basename(name(id))+')'
-let toc='# 从零手写深度学习与大模型后训练\n\n**Markdown 阅读版 · 审阅稿**　'+
-  '从 [6.2 LoRA]('+name('lora')+') 或 [4.1 自注意力]('+name('attention')+') 开始。先写出第一步的形状和梯度，再看参考实现。\n\n'+
+let toc='# 从零学机器学习\n\n**Markdown 阅读版 · 审阅稿**　'+
+  '从 [1.1 矩阵、转置与广播]('+name('axes')+') 开始，按目录读到 9.5。先手算，再独立写代码核对。\n\n'+
   '正文、公式、图、代码、练习与测试随包提供。交互图在这里展示初始状态，文中的滑动、切换、导出和即时判题操作可在配套单文件 HTML 里使用。请使用支持数学公式的 Markdown 阅读器，或在 GitHub 上浏览。遵循[练习说明](practice/README.md)在自己的环境中做张量练习。\n\n'+
   guidePages.map(t=>linkFor(t.id,'chapters/')).join(' · ')+' · [全部来源](SOURCES.md)\n'
 let group=''
@@ -55,7 +55,7 @@ page.on('pageerror',e=>errors.push(e.message))
 page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('Unexpected request')})
 let total=0
 try{
-  await page.goto(new URL('../dist/深度学习与大模型后训练.html',import.meta.url).href)
+  await page.goto(new URL('../dist/从零学机器学习.html',import.meta.url).href)
   await page.addStyleTag({content:'.top,.to-top,.notice{visibility:hidden} *{transition:none!important;animation:none!important}'})
   for(const {id,file,no} of pages){
     let body=readChapter(file).trim()
@@ -85,7 +85,7 @@ try{
       .replace(/^<!-- widget:([\w-]+) -->$/gm,(_,w)=>{
         if(w==='questions')return questions(id)
         if(w==='actions')return workshop(id)
-        if(w==='map')return '阅读路线见[全书目录](../README.md)。'
+        if(w==='map')return '各章节按顺序列在[全书目录](../README.md)。'
         if(w==='references')return '[按章节查看所有参考资料与用途](../SOURCES.md)'
         assert(figs.length,id+' missing '+w)
         return figs.shift()

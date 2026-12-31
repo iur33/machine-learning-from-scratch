@@ -17,11 +17,12 @@ const course=computed(()=>getChapter(chapter.value))
 const currentGroup=computed(()=>course.value.no==='00'?chapters[book.last].no[0]:course.value.no[0])
 const expanded=ref(currentGroup.value)
 const showing=ref('')
+const webDownload=ref(false)
 const sectionNum=computed(()=>topics.findIndex(c=>c.id===chapter.value))
 const previousLesson=computed(()=>topics[sectionNum.value-1])
 const parentTopics=computed(()=>course.value.pre.map(id=>chapters[id]).filter(Boolean))
 const taskOf=id=>exercises[id]||[]
-const taskPage=id=>url(taskOf(id).length?id:'attention','ide')
+const taskPage=id=>url(taskOf(id).length?id:topics[0].id,'ide')
 function toggleGroup(n){expanded.value=expanded.value===n?'':n}
 function status(g){return g.items.filter(t=>book.done[t.id]).length}
 const total=computed(()=>topics.filter(t=>book.done[t.id]).length)
@@ -39,7 +40,7 @@ const hits=computed(()=>{
   const q=term.value.normalize('NFKC').trim().toLowerCase()
   const compact=v=>v.toLowerCase().replace(/[\s_-]+/g,'')
   const name=compact(q)
-  if(!q)return [...new Set([book.last,'guide','attention','lora','sft','ppo','grpo','debug'])].map(id=>flat.find(s=>s.href==='#'+id)).filter(Boolean).concat(flat.filter(v=>v.group==='代码'&&v.href.startsWith('#'+book.last+'/')))
+  if(!q)return [...new Set([book.last,'guide',...topics.map(t=>t.id)])].slice(0,8).map(id=>flat.find(s=>s.href==='#'+id)).filter(Boolean).concat(flat.filter(v=>v.group==='代码'&&v.href.startsWith('#'+book.last+'/')))
   return flat.map(r=>{
     const i=r.desc.toLowerCase().indexOf(q)
     const direct=!r.href.includes('/')
@@ -157,7 +158,7 @@ async function follow(){
   const current=course.value
   const tasks=exercises[chapter.value]
   taskId.value=key==='ide'&&tasks?(tasks.some(t=>t.id===sub)?sub:tasks[0].id):''
-  document.title=(ide.value?'编程练习 · ':'')+current.title+' · 深度学习手册'
+  document.title=(ide.value?'编程练习 · ':'')+(current.id==='guide'?current.short:current.title)+' · 从零学机器学习'
   document.documentElement.classList.toggle('editing',ide.value)
   await nextTick()
   if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,240))])
@@ -203,6 +204,7 @@ async function mergeReport(e){
 }
 function setTheme(){document.documentElement.dataset.theme=book.theme}
 onMounted(()=>{
+  webDownload.value=import.meta.env.PROD&&/^https?:$/.test(location.protocol)
   activate();setTheme();isMac.value=/Mac|iPhone|iPad/.test(navigator.platform)
   if('scrollRestoration' in history)history.scrollRestoration='manual'
   window.addEventListener('keydown',keys)
@@ -224,7 +226,7 @@ onUnmounted(()=>{
   <header class="top">
     <div class="bar">
       <button class="iconbtn mobile-menu" aria-label="打开目录" @click="show('menu')"><Icon name="menu" :size="22"/></button>
-      <a class="brand" href="#guide"><Icon name="brand" :size="34"/>深度学习手册</a>
+      <a class="brand" href="#guide"><Icon name="brand" :size="34"/>从零学机器学习</a>
       <nav class="tabs" aria-label="主导航">
         <a :href="url(book.last)" :class="{on:!ide&&!isGuide}">学习手册</a>
         <a :href="taskPage(book.last)" :class="{on:ide}">编程练习</a>
@@ -310,13 +312,14 @@ onUnmounted(()=>{
               <a class="text-link" :href="url(next.id)">{{next.no==='00'?'返回':next.no}}　{{next.short}} <Icon name="arrow"/></a>
             </div>
           </footer>
-          <div v-else class="chapter-actions"><a class="btn primary" :href="url(book.last)">{{book.started?'继续阅读 '+chapters[book.last].no:'从第 1 章开始'}} <Icon name="arrow"/></a><a class="btn" href="#lora">从 LoRA 开始</a></div>
+          <div v-else class="chapter-actions"><a class="btn primary" :href="url(book.last)">{{book.started?'继续阅读 '+chapters[book.last].no:'从第 1 章开始'}} <Icon name="arrow"/></a></div>
           <footer class="book-imprint">
             <a :href="repo" target="_blank" rel="noopener noreferrer">© 2026 iur33 · GitHub</a>
             <a :href="repo+'/blob/main/LICENSE-DOCS'" target="_blank" rel="noopener noreferrer">图文 CC BY-SA 4.0</a>
             <a :href="repo+'/blob/main/LICENSE'" target="_blank" rel="noopener noreferrer">代码 MIT</a>
             <a :href="repo+'/issues/new?template=reading.yml&amp;title='+encodeURIComponent('['+course.no+'] '+course.short+' · ')" target="_blank" rel="noopener noreferrer">反馈本页</a>
-            <a :href="repo+'/releases/tag/v'+version" target="_blank" rel="noopener noreferrer">下载 v{{version}}</a>
+            <a v-if="webDownload" href="./downloads/handbook-offline.html" download="从零学机器学习.html" @click.stop>下载离线 HTML</a>
+            <a :href="repo+'/releases/tag/v'+version" target="_blank" rel="noopener noreferrer">首发版 v{{version}}</a>
           </footer>
         </article>
       </main>
@@ -349,7 +352,7 @@ onUnmounted(()=>{
       </template>
       <template v-if="modal==='menu'">
         <div class="mobile-entries"><a href="#guide">学习指南</a><button @click="show('progress')">学习进度</button><button @click="labs">练习包 <Icon name="download" :size="15"/></button></div>
-                <div class="mobile-entries small-links"><a href="#notation">符号与维度</a><a href="#setup">运行环境</a><a href="#guide/path">阅读路线</a></div>
+                <div class="mobile-entries small-links"><a href="#notation">符号与维度</a><a href="#setup">运行环境</a><a href="#guide/path">阅读顺序</a></div>
         <div v-if="!ide" class="menu-outline"><small>本节目录</small><a v-for="(s,i) of course.sections" :key="s.id" :href="url(chapter,s.id)" :class="{current:selected===s.id}">{{i+1}}　{{s.title}}</a></div>
         <div class="menu-group" v-for="g in groups" :key="g.no">
           <button @click="showing=showing===g.no?'':g.no" :aria-expanded="showing===g.no">0{{g.no}}　{{g.label}}<Icon :name="showing===g.no?'down':'right'" :size="16"/></button>

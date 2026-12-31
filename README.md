@@ -1,32 +1,19 @@
-<div align="center">
-  <img src="docs/images/book.svg" width="68" height="68" alt="">
-  <h1>从零手写深度学习与大模型后训练</h1>
-  <p><em>从一行 Softmax 开始，亲手写出自注意力、LoRA 和策略梯度。</em></p>
-  <p>
-    <a href="#contents"><img src="docs/images/chapters.svg" alt="全书目录 · 9 章 48 节"></a>
-    <a href="docs/chapters/attention.md"><img src="docs/images/figures.svg" alt="图解 · 59 张"></a>
-    <a href="https://iur33.github.io/dl-posttraining-handbook/#attention/ide"><img src="docs/images/judge.svg" alt="网页判题 · 50 题"></a>
-    <a href="labs/README.md"><img src="docs/images/labs.svg" alt="PyTorch · 48 个模块"></a>
-    <a href="https://iur33.github.io/dl-posttraining-handbook/"><img src="docs/images/read.svg" alt="在线阅读 · 互动版"></a>
-  </p>
-  <p>
-    <a href="docs/chapters/axes.md"><strong>从第一节开始</strong></a> ·
-    <a href="#contents">全书目录</a> ·
-    <a href="https://github.com/iur33/dl-posttraining-handbook/releases/download/v0.9.0-rc/handbook-offline.html">下载离线版</a>
-  </p>
-</div>
+<h1>
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/cover-compact.svg">
+    <img src="docs/images/cover.svg" width="100%" alt="从零学机器学习">
+  </picture>
+</h1>
 
----
+## 写在前面
 
-## 📖 写在前面
+《从零学机器学习》共 9 章 48 节。从[第 1.1 节](docs/chapters/axes.md)开始，用两套房的数据手算一次预测。沿着[全书目录](#contents)往下读，你会遇到三个问题。
 
-小猫钻进纸箱，**它**睡着了。读到“它”时，模型怎样把“小猫”的信息带过来？
+- **机器学习（ML）**　160 台设备各测量 4 次，得到 640 条记录。把这些记录随机分成训练集和验证集，能知道模型在新设备上表现如何吗？[第 1.5 节](docs/chapters/metric.md)讲清楚数据泄漏，再用[分组分类实验](projects/grouped-table/README.md)核对每一条预测。
+- **深度学习（DL）**　“小猫钻进纸箱，它睡着了。”读到“它”时，模型怎样从前文找到“小猫”？在[第 4.1 节](docs/chapters/attention.md)手算一张注意力表，用 PyTorch 写出一个注意力头，再到[第 6.2 节](docs/chapters/lora.md)试着只训练两个小矩阵。
+- **强化学习（RL）**　答完题后，直接交卷的回报为 1，检查再交的期望回报为 1.3。模型该怎样调整检查的概率？[第 7.4 节](docs/chapters/pg.md)带你推导策略梯度。[第 9.3 节](docs/chapters/alignment.md)再对照实验记录，看看训练后哪些题改对了，哪些又改错了。
 
-[第 4.1 节](docs/chapters/attention.md)从这个问题讲起。你会先用两个词算出一张注意力表，再用 PyTorch 把每个乘法写成代码。到了[第 6.2 节](docs/chapters/lora.md)，你会回到同一个例子，给查询和值投影加上低秩分支，检查第一步到底更新了哪些参数。
-
-最后一章留了一次失败的实验。三次独立训练，每次测试 600 道加法题，最初的 LoRA 配方分别只答对 0、1、1 道。你可以先看[训练曲线](docs/chapters/ablation.md)，再查[逐题记录](projects/tiny-reasoner/README.md)，判断下一次实验应该改什么。
-
-**在 GitHub 里读**，点目录中的节名即可。推导、图解和完整实现都在正文里，练习的提示与答案默认折叠。想拖动图里的参数，或让浏览器运行代码，点各节开头的“互动版”或“网页判题”。
+推导、插图、代码和练习都能在 GitHub 里读，提示与答案默认折叠。想调整图中的参数或运行代码，打开[在线版](https://iur33.github.io/dl-posttraining-handbook/)或[下载离线版](https://iur33.github.io/dl-posttraining-handbook/downloads/handbook-offline.zip)。
 
 [学习指南](docs/guide/index.md)　·　[数学符号表](docs/guide/notation.md)　·　[练习环境](docs/guide/setup.md)　·　[参考资料](SOURCES.md)
 
@@ -172,10 +159,10 @@
 | 入口 | 使用方式 |
 |---|---|
 | [在线互动手册](https://iur33.github.io/dl-posttraining-handbook/) | 搜索章节、调整图示、查看 LaTeX 源码、做题并保存进度 |
-| [单文件 HTML](https://github.com/iur33/dl-posttraining-handbook/releases/download/v0.9.0-rc/handbook-offline.html) | 下载到电脑后双击，断网仍可阅读、运行 Python 和判题 |
-| [PyTorch 练习包](https://github.com/iur33/dl-posttraining-handbook/releases/download/v0.9.0-rc/pytorch-labs.zip) | 解压到新目录，内含手写接口、测试、参考实现和实验记录 |
+| [离线版 ZIP](https://iur33.github.io/dl-posttraining-handbook/downloads/handbook-offline.zip) | 解压后双击 `从零学机器学习.html`，断网仍可阅读、运行 Python 和判题 |
+| [PyTorch 练习包](https://iur33.github.io/dl-posttraining-handbook/downloads/pytorch-labs.zip) | 解压到新目录，内含手写接口、测试、参考实现和实验记录 |
 | [最新 GitHub 版源码与图文](https://github.com/iur33/dl-posttraining-handbook/archive/refs/heads/main.zip) | 从根目录的 README.md 进入，适合在支持 GitHub 数学语法的阅读器中打开 |
-| [v0.9.0-rc 首发下载页](https://github.com/iur33/dl-posttraining-handbook/releases/tag/v0.9.0-rc) | 另有首发时的 Markdown 阅读包、完整包、静态网站和文件校验清单 |
+| [v0.9.0-rc 首发下载页](https://github.com/iur33/dl-posttraining-handbook/releases/tag/v0.9.0-rc) | 保留首发时的书名、各版文件和校验清单 |
 
 在线版和本地 HTML 各自保存进度。换浏览器、移动文件或升级前，先在“学习进度”里导出备份，再到新位置导入。备份包含代码草稿，请留在自己的设备上。
 

@@ -38,18 +38,16 @@ function footer(c){
     links.push(next?'下一节 '+link(c.file,next.id)+' →':'[继续做五个联调项目](../../labs/README.md) →')
   }else{
     links.push(home,...guidePages.filter(t=>t!==c).map(t=>link(c.file,t.id)),link(c.file,catalog[0].id)+' →')
-    links.push('[下载离线版]('+repository+'/releases/download/v0.9.0-rc/handbook-offline.html)',
+    links.push('[下载离线版]('+pageRoot+'downloads/handbook-offline.zip)',
       '[提交反馈]('+repository+'/issues/new?template=reading.yml)')
   }
   return '---\n\n'+links.join('　·　')
 }
 function mapPage(file){
-  const path=ids=>ids.split(' ').map(k=>link(file,k)).join(' → ')
-  return [
-    '**从低秩适配开始**　'+path('lora attention heads mask block sft'),
-    '**顺着数学基础学**　'+path('axes prob softmax kl')+'，然后按'+home+'读完其余各节。',
-    '**复核一次后训练实验**　'+path('design ablation alignment debug interview')
-  ].join('\n\n')
+  return Object.entries(chapters).map(([n,title])=>{
+    const lessons=catalog.filter(c=>c.group===title).map(c=>link(file,c.id))
+    return '**第 '+n+' 章　'+title+'**　'+lessons.join(' · ')
+  }).join('\n\n')
 }
 function inlineCode(name){
   const filename='labs/solutions/'+name+'.py'

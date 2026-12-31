@@ -67,7 +67,7 @@ if args.verify:
         location=Path(temp)/"dl-posttraining-handbook"
         for command in (["install","--offline","--frozen-lockfile"],["run","build"],["test"]):
             subprocess.run([pnpm,*command],cwd=location,env=env,check=True)
-        for asset in ["深度学习与大模型后训练.html","pytorch-labs.zip"]:
+        for asset in ["从零学机器学习.html","pytorch-labs.zip"]:
             data=(location/"dist"/asset).read_bytes()
             assert data==(root/"dist"/asset).read_bytes(),asset+" bytes differ"
             print("Identical:",asset,hashlib.sha256(data).hexdigest()[:12])

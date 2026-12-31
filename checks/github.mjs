@@ -14,12 +14,32 @@ const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n')
 const pages=[...catalog,...guidePages]
 const stripBlocks=md=>md.replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm,'')
 const root=read('README.md')
+const title=root.match(/<img src="docs\/images\/cover\.svg"[^>]+alt="([^"]+)"/)?.[1]
+assert.equal(title,'从零学机器学习','Check the cover title and its alternative text')
+const opening=root.split('<a name="contents">')[0]
+assert.equal((opening.match(/<img\b|!\[/g)||[]).length,1,'Keep only the cover above the table of contents')
+assert(!/<(?:button|a)\b[^>]*>\s*<img\b|shields\.io/i.test(opening),'No badge links on the cover')
+for(const name of ['handbook-offline.zip','pytorch-labs.zip']){
+  assert(root.includes(']('+pageRoot+'downloads/'+name+')'),'Missing current download '+name)
+}
+for(const name of ['cover','cover-compact']){
+  const file='docs/images/'+name+'.svg'
+  const svg=read(file)
+  assert(root.includes('"'+file+'"')&&svg.includes('<title id="title">'+title+'</title>'),file)
+  assert(!/<script|<foreignObject|\b(?:on\w+|href)=/i.test(svg),file+' must stand alone')
+}
 const contents=[...root.matchAll(/^\| \[(\d+\.\d+)　[^\]]+\]\((docs\/chapters\/[\w-]+\.md)\) \| .+? \| \[[^\]]+\]\(([^)]+)\) \|$/gm)]
 assert.deepEqual(contents.map(m=>m.slice(1)),catalog.map(c=>[c.no,c.file,c.file+'#exercises']),'Missing, duplicated or out-of-order README entry')
 const groups=[...new Set(catalog.map(c=>c.group))]
 assert.equal(groups.length,9)
 assert.deepEqual([...root.matchAll(/^### 第 (\d+) 章　(.+)$/gm)].map(m=>m.slice(1)),groups.map((title,i)=>[String(i+1),title]))
 assert.equal(catalog.length,48)
+const guideMap=read(index.guide.file).split('<!-- book:widget:map -->')[1].split('<!-- /book -->')[0]
+assert.deepEqual([...guideMap.matchAll(/\]\(\.\.\/chapters\/([\w-]+)\.md\)/g)].map(m=>m[1]),catalog.map(c=>c.id),'Guide order')
+for(const [i,c] of catalog.entries()){
+  const seen=new Set(catalog.slice(0,i).map(t=>t.id))
+  assert(c.pre.every(id=>seen.has(id)),c.id+' has a prerequisite later in the book')
+}
 for(const dir of ['chapters','guide']){
   const files=readdirSync('docs/'+dir).filter(f=>f.endsWith('.md')).map(f=>'docs/'+dir+'/'+f)
   assert.deepEqual(files.sort(),pages.map(c=>c.file).filter(file=>file.startsWith('docs/'+dir+'/')).sort())
@@ -42,7 +62,7 @@ const illustrations=new Set()
 const markdown=new MarkdownIt({html:true})
 for(const file of files){
   const html=markdown.render(read(file))
-  for(const [,url] of html.matchAll(/<(?:a|img)\b[^>]*?\s(?:href|src)="([^"]+)"/g)){
+  for(const [,url] of html.matchAll(/<(?:a|img|source)\b[^>]*?\s(?:href|src|srcset)="([^"]+)"/g)){
     const context=file+' → '+url
     if(url.startsWith(pageRoot+'#')){
       const [id,key,task,...extra]=url.slice(pageRoot.length+1).split('/')

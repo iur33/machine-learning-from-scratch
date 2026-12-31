@@ -6,7 +6,7 @@ import {catalog} from '../src/catalog.js'
 
 const quizzes=JSON.parse(readFileSync('.generated/quiz.json','utf8'))
 const browser=process.env.BOOK_BROWSER==='chrome'?await chromium.launch({channel:'chrome',headless:true}):await webkit.launch()
-const url=new URL('../dist/深度学习与大模型后训练.html',import.meta.url).href
+const url=new URL('../dist/从零学机器学习.html',import.meta.url).href
 const page=await browser.newPage({offline:true,locale:'zh-CN',viewport:{width:390,height:824}})
 const errors=[]
 let charts=0,explanations=0,changes=0

@@ -22,6 +22,8 @@
 
 ## 浏览器能做什么
 
+从 GitHub 下载离线压缩包后，解压并双击 `从零学机器学习.html`。在线版页尾的“下载离线 HTML”可以直接保存这个文件。更换文件位置或浏览器前，请先在“学习进度”中导出备份。
+
 单文件版把字体、排版后的公式、编辑器、Python 解释器和练习压缩包放在一起。无需启动服务，断网后仍可刷新。若系统默认把 HTML 当文本打开，请用新版 Safari、Chrome 或 Edge 打开该文件。浏览器需要支持 JavaScript、WebAssembly 和后台工作线程，后两者用来运行 Python 和中止死循环。
 
 这里的 Python 是 MicroPython，适合本书用到的数值、函数、列表与 `math`。部分标准库、错误提示和浮点细节与桌面 Python 有差异。它没有内置 NumPy、PyTorch，也不提供安装第三方包的功能。练习环境只供你运行自己理解的代码，避免粘贴账号、密钥或陌生脚本。
@@ -61,15 +63,13 @@ python -m labs.check all --answers
 参见[配套练习说明](../../labs/README.md)。
 <!-- /book -->
 
-先独立补全 `labs/unit/attention.py` 里的空函数。`python -m` 表示从当前目录加载指定模块，`labs.check` 是随书的检查程序，后面的短名字对应练习文件。去掉 `--answers` 才会检查你的实现。若出现 `NotImplementedError`，说明还有函数保留着初始占位语句。
+从 1.1 的 `labs/unit/axes.py` 开始，依次补全 `affine`、`backward` 和 `standardize`，分别完成线性层前向、手算梯度和按列标准化。`python -m` 表示从当前目录加载指定模块，`labs.check` 是随书的检查程序。去掉 `--answers` 后，它会检查你的实现。
 
 ```bash
-python -m labs.check attention
-python -m labs.check lora
-python -m labs.check connect
+python -m labs.check axes
 ```
 
-第一条检查自注意力。第二条需要先写 `labs/unit/lora.py`。第三条还要补上 `labs/mini_projects/connect.py`，把前两项接到一起。其他章节的短名字都印在练习区和代码文件名里。请把自己的实现另存，更新练习包时避免解压覆盖。
+如果看到 `NotImplementedError`，按提示找还没补完的函数。通过后再按节号做 1.2 的 `prob.py` 和 1.3 的 `softmax.py`。检查时把命令末尾的 `axes` 换成对应文件名，省略 `.py`。其他章节的短名字都印在练习区。更新练习包时请另存自己的实现，避免解压覆盖。
 
 <a name="gradients"></a>
 
@@ -124,5 +124,5 @@ python projects/tiny-reasoner/audit.py
 <!-- book:footer -->
 ---
 
-[全书目录](../../README.md#contents)　·　[学习指南](index.md)　·　[符号与维度](notation.md)　·　[1.1 矩阵、转置与广播](../chapters/axes.md) →　·　[下载离线版](https://github.com/iur33/dl-posttraining-handbook/releases/download/v0.9.0-rc/handbook-offline.html)　·　[提交反馈](https://github.com/iur33/dl-posttraining-handbook/issues/new?template=reading.yml)
+[全书目录](../../README.md#contents)　·　[学习指南](index.md)　·　[符号与维度](notation.md)　·　[1.1 矩阵、转置与广播](../chapters/axes.md) →　·　[下载离线版](https://iur33.github.io/dl-posttraining-handbook/downloads/handbook-offline.zip)　·　[提交反馈](https://github.com/iur33/dl-posttraining-handbook/issues/new?template=reading.yml)
 <!-- /book -->

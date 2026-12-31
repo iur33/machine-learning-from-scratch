@@ -67,11 +67,21 @@ try{
       const url=base+(key==='guide'?'index':key)+'.html'
       const response=await page.goto(url,{waitUntil:'load'})
       assert(response.ok(),key)
-      if(js)await page.waitForFunction(()=>document.title.includes('深度学习手册'))
+      if(js)await page.waitForFunction(()=>document.documentElement.dataset.theme&&document.title.endsWith(' · 从零学机器学习'))
+      assert.equal((await page.locator('.brand').first().innerText()).trim(),'从零学机器学习',key)
+      assert(!(await page.title()).includes('从零学机器学习 · 从零学机器学习'),key)
       assert.equal(await page.locator('#'+key+'-'+c.sections[0].id).count(),1,key)
       if(c.no!=='00')assert((await page.locator('.katex').count())>0,key)
       assert.equal(await page.locator('.katex-error').count(),0,key)
-      assert.equal(await page.locator('footer.book-imprint a').count(),5,key)
+      assert.equal(await page.locator('footer.book-imprint a').count(),js?6:5,key)
+      if(js&&key==='lora'){
+        const link=page.locator('.book-imprint a[download]')
+        const [saved]=await Promise.all([page.waitForEvent('download'),link.click()])
+        assert.equal(saved.suggestedFilename(),'从零学机器学习.html')
+        assert(readFileSync(await saved.path()).equals(readFileSync('dist/从零学机器学习.html')),'Stale HTML download')
+        assert.equal(page.url(),url)
+        console.log('Downloaded current single-file HTML and stayed on the same chapter.')
+      }
       const issue=await page.locator('.book-imprint a[href*="/issues/new"]').getAttribute('href')
       assert.equal(new URL(issue).searchParams.get('template'),'reading.yml')
       assert(new URL(issue).searchParams.get('title')?.includes(c.short),key)

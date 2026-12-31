@@ -1,6 +1,6 @@
 # 使用与署名
 
-《从零手写深度学习与大模型后训练》由 [iur33](https://github.com/iur33) 发布。Copyright © 2026 iur33。
+《从零学机器学习》由 [iur33](https://github.com/iur33) 发布。Copyright © 2026 iur33。
 
 | 材料 | 适用许可 | 复用时的做法 |
 |---|---|---|
@@ -12,6 +12,6 @@
 
 图文署名示例，改编时请把版本和修改内容换成实际情况。
 
-> 依据 iur33 的[《从零手写深度学习与大模型后训练》](https://iur33.github.io/dl-posttraining-handbook/)第 4.1 节改编，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 共享。修改了示例输入与配图。
+> 依据 iur33 的[《从零学机器学习》](https://iur33.github.io/dl-posttraining-handbook/)第 4.1 节改编，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 共享。修改了示例输入与配图。
 
 [源仓库](https://github.com/iur33/dl-posttraining-handbook) · [版本与下载](https://github.com/iur33/dl-posttraining-handbook/releases) · [CC BY-SA 4.0 正式条款](https://creativecommons.org/licenses/by-sa/4.0/legalcode.zh-hans)

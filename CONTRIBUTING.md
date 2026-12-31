@@ -48,7 +48,7 @@ pnpm test
 
 | 交付物 | 用法 |
 |---|---|
-| `dist/深度学习与大模型后训练.html` | 双击打开，可单独复制。搜索 `4.1` 或 `6.2` 可直达样章 |
+| `dist/从零学机器学习.html` | 双击打开，可单独复制。搜索 `4.1` 或 `6.2` 可直达样章 |
 | `dist/pytorch-labs.zip` | 和网页内的下载内容相同。解压到新目录，保留自己的旧练习 |
 | `dist/site/` | 交给静态服务器使用。`pnpm run preview` 预览。如放在子目录，构建前将 `HANDBOOK_BASE` 设为对应路径，例如 `/book/` |
 | `dist/handbook-markdown.zip` | 另运行 `pnpm run export:markdown`，借助 WebKit 把图示、答案、导航和练习一并导出 |

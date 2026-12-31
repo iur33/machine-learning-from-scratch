@@ -24,13 +24,13 @@ function deferLabDownload(){
 }
 
 export default defineConfig({
-  title:'深度学习与大模型后训练',
+  title:'从零学机器学习',
   lang:'zh-CN',
   head:[
     ['link',{rel:'icon',type:'image/svg+xml',href:mark}],
     ['script',{},'('+deferLabDownload.toString()+')()']
   ],
-  description:'从零手写深度学习与大模型后训练',
+  description:'机器学习、深度学习与强化学习。跟着例子推导公式，手写 PyTorch 模块，用网页练习检查结果。',
   base:process.env.HANDBOOK_BASE || '/',
   srcDir:'.generated/pages',
   outDir:'../dist/site',

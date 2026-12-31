@@ -3,7 +3,7 @@ import {chromium,webkit} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 const src=JSON.parse(readFileSync('.generated/chapters.json','utf8'))
-const base=process.env.BOOK_URL||new URL('../dist/深度学习与大模型后训练.html',import.meta.url).href
+const base=process.env.BOOK_URL||new URL('../dist/从零学机器学习.html',import.meta.url).href
 const browser=process.env.BOOK_BROWSER==='chrome'?await chromium.launch({channel:'chrome',headless:true}):await webkit.launch({headless:true})
 const page=await browser.newPage({offline:base.startsWith('file:'),viewport:{width:1248,height:860},locale:'zh-CN'})
 const widths=(process.env.WIDTHS||'320,390,768,921,1120,1248,1440').split(',').map(Number)
@@ -36,7 +36,7 @@ async function trial(w,scale,topic){
     if(forms.length!==c.formulas||find('.katex-error'))bad.push('formula count')
     if(many('article[data-section],article [data-section]').length!==c.sections)bad.push('sections')
     if(many('.katex-display').some(x=>!x.querySelector('.katex-html')||x.clientHeight<4))bad.push('missing KaTeX')
-    const targets='.code-header,.listing.wrapping pre,.bar,.headline,.crumb,.lesson-meta,.lead,.lead p,.lesson-figure,.figure-readout,.tf-foot,.path-box,.path-buttons,.pn-links,.lesson-figure>div,.lesson-figure>figcaption,.prose>p,.prose li,.prose>blockquote,.chapter-block h2,.listing,.self-check,.choices,.turn-page,.chapter-actions,.intro'
+    const targets='.code-header,.listing.wrapping pre,.bar,.headline,.crumb,.lesson-meta,.lead,.lead p,.lesson-figure,.figure-readout,.tf-foot,.path-box,.pn-links,.lesson-figure>div,.lesson-figure>figcaption,.prose>p,.prose li,.prose>blockquote,.chapter-block h2,.listing,.self-check,.choices,.turn-page,.chapter-actions,.intro'
     for(const el of many(targets)){
       if(el.clientWidth<1||el.closest('table'))continue
       const b=el.scrollWidth-el.clientWidth
