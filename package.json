@@ -21,7 +21,7 @@
     "offline": "pnpm run prepare:book && node scripts/offline.mjs",
     "preview": "vitepress preview docs",
     "sources": "node scripts/sources.mjs",
-    "test": "node scripts/sources.mjs --check && node checks/static.mjs && node checks/evidence.mjs && node checks/judge.mjs && node checks/github.mjs",
+    "test": "node scripts/sources.mjs --check && node checks/static.mjs && node checks/evidence.mjs && node checks/judge.mjs && node checks/github.mjs && node scripts/torch-notebooks.mjs",
     "test:github": "node checks/github.mjs",
     "test:site": "python3 -B checks/site.py",
     "test:browser": "node checks/browser.mjs",

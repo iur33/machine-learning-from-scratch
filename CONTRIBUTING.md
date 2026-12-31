@@ -28,7 +28,8 @@
 - 标题前单独放一行 `<a name="forward"></a>`，空一行再写 `## 从输入算起`。章内、跨章跳转均指向已有的具名位置。指向其他节时写相对文件路径，例如 `[矩阵的秩](lora.md#rank)`。另见 [GitHub 相对链接说明](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links)。
 - 按 [GitHub 数学表达式说明](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)书写 LaTeX。行内写 `` $`x_i^2`$ ``，独立公式使用标为 `math` 的围栏代码块。含对齐符的多行算式放进独立公式。同步工具会保护行内比较符和矩阵换行符，避免 Markdown 提前解释它们。
 - `<!-- book:… -->` 到 `<!-- /book -->` 之间是自动生成的内容。页首、页尾取自目录，代码来自 `labs/solutions/`，自检来自 `docs/checks/`，网页题来自 `src/tasks/`。改来源后运行 `pnpm run book:sync`，不要直接修改生成区。插入新的引用时，可单独写一行 `<!-- code:lora -->` 或 `<!-- widget:questions -->`，再运行同一条命令。
-- 要让一小段 Python 在正文里直接运行，先用“自由运行”核对输入和输出。代码应独立可跑，读者能用 `print()` 看到结果。在 Python 围栏的上一行单独写 `<!-- run-python -->`。若要预填一行标准输入，例如 `3 7`，写 `<!-- run-python:3 7 -->`。每个小标题（`##`）下只标一段，方便从 GitHub 直接定位。运行 `pnpm run book:sync` 会在标记下生成“在互动版运行本例”的链接。依赖 PyTorch、外部数据或上文变量的片段保留普通代码块。
+- 要让一小段 Python 在正文里直接运行，先用“自由运行”核对输入和输出。代码应独立可跑，读者能用 `print()` 看到结果。在 Python 围栏的上一行单独写 `<!-- run-python -->`。若要预填一行标准输入，例如 `3 7`，写 `<!-- run-python:3 7 -->`。每个小标题（`##`）下最多标一段普通 Python 和一段 PyTorch，方便从 GitHub 直接定位。运行 `pnpm run book:sync` 会在标记下生成链接。依赖外部数据或上文变量的片段保留普通代码块。
+- 能独立运行并直接打印结果的 PyTorch 例子使用 `<!-- run-torch -->`。在 `scripts/torch-notebooks.mjs` 中加上对应章节和说明，运行 `node scripts/torch-notebooks.mjs --write` 从正文生成不含输出的笔记本。保持代码单元的编号不变，Colab 链接才能定位到对应示例。`pnpm test` 会检查是否同步。
 - 图片使用页面初始状态。图注在 `scripts/figure-notes.json`，应指明输入、读图方法和能验证的结论。用同一组数核对正文、图示和图注。只修文字时无需重拍插图。
 
 `pnpm run test:github` 只读检查 GitHub 版的目录、站内链接、数学排版、图文、代码和答案。它不需要 GitHub 账号。若要修改互动版，请在源码上操作，`.generated/`、`docs/.generated/` 和 `dist/` 会在构建时重建。
@@ -81,3 +82,19 @@ pnpm test
 按[验证说明](VERIFICATION.md)选取与改动相关的检查。提交说明列出验证过的环境和仍未覆盖的情况。遇到包含公式、交互与代码的跨页修改，最后还要从头走一次搜索、阅读、打开练习、失败、改正、导出和恢复的流程。
 
 审阅稿、测试程序通过、独立同行复核和学习者亲自试做分开记录。没有读者反馈的章节保持审阅稿状态。提交前请核对第三方材料的授权。原创代码和图文分别遵循[本项目的两份许可](COPYING.md)。
+
+<a name="mac-pytorch"></a>
+
+## 在 Mac 上运行 PyTorch
+
+本机版使用 macOS 自带的 WebKit 显示离线手册，在独立进程里执行选定的 Python。需要 macOS 13 或更高版本、Xcode 命令行工具和一个能导入 PyTorch 的 Python 环境。先按上面的构建说明准备前端依赖。在仓库根目录用这个 Python 环境运行下面的命令。
+
+```bash
+pnpm run build
+python -I -B scripts/mac/build.py --check
+python -I -B scripts/mac/build.py
+```
+
+第一行生成离线手册和练习包。第二行在不显示窗口的临时应用里核对广播、矩阵乘法、Softmax 梯度和自由输入。它会执行本仓库的测试代码，请先审阅来源。`-I` 让 Python 忽略用户级包和环境变量里的额外搜索路径，`-B` 关闭字节码文件写入。最后一行在个人应用程序目录 `~/Applications` 构建“从零学机器学习 · PyTorch.app”，同名旧构建会被替换。应用记录这个解释器的位置，换环境后需重新构建。应用只供本机使用，请勿把它上传到仓库。
+
+首次打开定位到 1.1 的广播例子。点“运行 PyTorch”执行原例，点“编辑”可以改代码。每次打开应用后，首次执行本机代码需确认。这里只加载应用自带的手册，外部网页用浏览器打开。运行器没有网络监听端口。每次执行单独启动 Python，使用临时工作目录，最多 30 秒，输出上限为 64 KiB。**Python 仍拥有当前用户的文件和网络权限。** 只执行自己理解且信任的代码。普通示例与在线判题继续用 MicroPython。

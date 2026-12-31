@@ -5,6 +5,7 @@ import {book,download,labs,copyText,tell,unavailable} from '../notebook'
 import {exercises,freeStarter,validate,difference,parameters,ruleText} from '../exercises'
 import {run,explain} from '../run'
 import Icon from './Icon.vue'
+import {nativeTorch,runTorch,notebook} from '../torch'
 const props=defineProps({id:String,topic:String})
 const emit=defineEmits(['navigate'])
 const task=exercises[props.topic].find(t=>t.id===props.id)
@@ -78,11 +79,12 @@ function execute(kind='run'){
   const code=kind==='ref'?task.ref:source.value
   if(!code.trim()){error.value='请先输入 Python 代码。';return}
   busy.value=true
-  dispose=run({code,inputs,free:free.value,ref:!free.value&&!fixed?task.ref:null},res=>{
+  const runner=free.value&&nativeTorch?runTorch:run
+  dispose=runner({code,inputs,free:free.value,ref:!free.value&&!fixed?task.ref:null},res=>{
     busy.value=false
     results.value=res.map((r,i)=>{
       const expected=fixed?task.cases[i][2]:r.expected
-      const msg=r.error?explain(r.error):free.value?'':difference(r.actual,expected,props.id)
+      const msg=r.error?explain(r.error,runner===runTorch):free.value?'':difference(r.actual,expected,props.id)
       return {ok:!msg,msg,expected,actual:r.actual,log:r.log,args:inputs[i],label:fixed?task.cases[i][0]:'当前输入',hint:fixed?task.cases[i][3]:''}
     })
     selected.value=Math.max(0,results.value.findIndex(t=>!t.ok))
@@ -90,7 +92,7 @@ function execute(kind='run'){
       book.checks[props.id]=true
       tell('本题全部样例通过，已记录。')
     }
-  },msg=>{busy.value=false;error.value=explain(msg)})
+  },msg=>{busy.value=false;error.value=explain(msg,runner===runTorch)})
 }
 function handleKey(e){
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.defaultPrevented){e.preventDefault();execute()}
@@ -167,10 +169,14 @@ onUnmounted(()=>{dead=true;dispose?.();observer?.disconnect();editor?.toTextArea
         <button class="text-link" @click="labs"><Icon name="download" :size="16"/>下载完整 PyTorch 练习包</button>
       </div>
       <div v-else class="spec-inner">
-        <div class="kicker">MICROPYTHON</div><h1>自由输入与输出</h1>
+        <div class="kicker">{{nativeTorch?'PYTHON · PYTORCH':'MICROPYTHON'}}</div><h1>自由输入与输出</h1>
         <p>写一小段 Python，试算一个矩阵或打印中间值。用 <code>input()</code> 按行读取输入框，用 <code>print()</code> 输出结果。</p>
         <h2>试一次两数相加</h2><div class="sample"><small>代码</small><pre>{{freeStarter}}</pre><small>输入</small><pre>3 7</pre><small>输出</small><pre>10.0</pre></div>
-        <p>每次运行都会创建新的解释器。这里支持列表、基本语法和 <code>math</code>，不提供 PyTorch、NumPy 或在线安装。自由运行不计入判题进度。</p>
+        <p v-if="nativeTorch">每次运行都会启动新的本机 Python。可以直接写 <code>import torch</code>。代码拥有本机文件和网络访问权限，只运行你信任的内容。自由运行不计入判题进度。</p>
+        <template v-else>
+          <p>浏览器支持列表、基本语法和 <code>math</code>。要运行 PyTorch，可以把当前代码下载为笔记本，在 <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Colab</a> 里上传。自由运行不计入判题进度。</p>
+          <button class="text-link" @click="download(notebook(text),'scratch.ipynb','application/x-ipynb+json')"><Icon name="download" :size="16"/>下载当前代码 .ipynb</button>
+        </template>
         <button class="text-link" @click="changeMode(false)"><Icon name="back" :size="16"/>回到题目</button>
       </div>
     </aside>
@@ -182,7 +188,7 @@ onUnmounted(()=>{dead=true;dispose?.();observer?.disconnect();editor?.toTextArea
       </div>
       <div class="code-area"><textarea ref="area" aria-label="输入 Python 代码" spellcheck="false" @input="text=$event.target.value" :readonly="busy" maxlength="99000"></textarea></div>
       <div class="control-line">
-        <small><i></i>MicroPython · 本地运行</small>
+        <small><i></i>{{free&&nativeTorch?'PyTorch · 本机 Python':'MicroPython · 本地运行'}}</small>
         <button v-if="busy" class="btn stop" @click="stop()"><Icon name="stop" :size="16"/>停止</button>
         <template v-else>
           <button :class="['btn', {primary:free}]" @click="execute()" title="Ctrl / ⌘ + Enter"><Icon name="play" :size="15"/>运行</button>

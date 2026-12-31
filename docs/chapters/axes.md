@@ -307,7 +307,10 @@ print(5 + b[0], -1 + b[1])
 
 假如再来 100 套房，能不能只写一次“售价加 1，月租减 2”？可以。下面把月租偏置恢复为 −2。
 
-先把算好的小计填入 `subtotal`。`import torch` 让程序能使用 PyTorch，`torch.tensor` 把列表里的数字存成张量。这段需要装有 PyTorch 的 Python 环境，第一次读可以直接对照下面的结果。
+先把算好的小计填入 `subtotal`。`import torch` 让程序能使用 PyTorch，`torch.tensor` 把列表里的数字存成张量。在 Mac 的 PyTorch 版手册里，点“运行”就能看到结果。用浏览器阅读时，可以点“在 Colab 运行原例”，在打开的笔记本里点代码左侧的三角形。两种方式都可以改数字再运行。
+
+<!-- run-torch -->
+[在互动版查看代码](https://iur33.github.io/machine-learning-from-scratch/#axes/broadcast/tensor) · [在 Colab 运行原例](https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/axes.ipynb#scrollTo=axes-broadcast)
 
 ```python
 import torch
@@ -480,9 +483,12 @@ G=Z-Y=
 
 ## 把纸上的右上角翻译成代码
 
-前面用 Python 列表算了一项预测。现在用 PyTorch 一次算出四项。下面的代码要在装有 PyTorch 的环境里运行。前面的三个列表示例可以直接在书里改动、运行。
+前面用 Python 列表算了一项预测。现在用 PyTorch 一次算出四项。运行后，先看前两行的小计和加过偏置的结果，再看最后一行以元为单位的月租。
 
 这里把 1 写成 `1.`，是 `1.0` 的简写，方便后面用小数计算。`@` 做行乘列，`+ b` 把两项偏置加到每一行。本节纸上的下标从 1 开始，Python 从 0 开始，所以 $`z_{12}`$ 要写成 `Z[0, 1]`。
+
+<!-- run-torch -->
+[在互动版查看代码](https://iur33.github.io/machine-learning-from-scratch/#axes/code/tensor) · [在 Colab 运行原例](https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/axes.ipynb#scrollTo=axes-code)
 
 ```python
 import torch

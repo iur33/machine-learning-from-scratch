@@ -67,13 +67,19 @@ export function toGitHubMath(text){
     })
 }
 // Static readers keep the exact source, with a link to the corresponding live block.
+export function torchNotebook(id,section){
+  return 'https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/'+id+'.ipynb#scrollTo='+id+'-'+section
+}
 export function withExampleLinks(id,body){
   let section
-  return body.replace(/^## .+? \{#([\w-]+)\}$|^<!-- run-python(?::.*?)? -->$/gm,(line,key)=>{
+  const seen=new Set()
+  return body.replace(/^## .+? \{#([\w-]+)\}$|^<!-- run-(python(?::.*?)?|torch) -->$/gm,(line,key,kind)=>{
     if(key){section=key;return line}
-    assert(section,id+' needs a separate section for each runnable example')
-    const url=pageRoot+'#'+id+'/'+section+'/example'
-    section=null
+    const torch=kind==='torch'
+    const url=pageRoot+'#'+id+'/'+section+(torch?'/tensor':'/example')
+    assert(section&&!seen.has(url),id+' needs a unique section link for each example of this kind')
+    seen.add(url)
+    if(torch)return line+'\n[在互动版查看代码]('+url+') · [在 Colab 运行原例]('+torchNotebook(id,section)+')\n'
     return line+'\n[在互动版运行本例]('+url+')\n'
   })
 }
@@ -87,6 +93,7 @@ export function chapterText(file,source){
       (_,kind,key)=>'<!-- '+kind+':'+key+' -->')
   assert(!/<!-- (?:book:|\/book)/.test(raw),file+' malformed generated region')
   raw=raw.replace(/^(<!-- run-python(?::.*?)? -->)\n\[在互动版运行本例\]\(https:\/\/[^\n]+\)\n\n/gm,'$1\n')
+  raw=raw.replace(/^(<!-- run-torch -->)\n\[在互动版查看代码\]\(https:\/\/[^)\n]+\) · \[在 Colab 运行原例\]\(https:\/\/[^)\n]+\)\n\n/gm,'$1\n')
   const prefix='# '+c.no+'　'
   if(c.no!=='00'&&raw.startsWith(prefix))raw='# '+raw.slice(prefix.length)
   raw=raw.replace(/^```math\n([\s\S]*?)\n```$/gm,

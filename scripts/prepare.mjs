@@ -8,7 +8,7 @@ import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js/lib/core'
 import python from 'highlight.js/lib/languages/python'
 import bash from 'highlight.js/lib/languages/bash'
-import {readChapter} from './chapters.mjs'
+import {readChapter,torchNotebook} from './chapters.mjs'
 import {catalog,guidePages} from '../src/catalog.js'
 import {exercises,validate} from '../src/exercises.js'
 hljs.registerLanguage('python',python)
@@ -70,14 +70,14 @@ function listing(code,language,name){
   return '<div class="listing'+(wrap?' wrapping':'')+'"><div class="code-header"><span>'+escape((name||lang)+environment)+'</span>'+control+copyButton('复制代码')+'</div><pre tabindex="0"><code class="hljs">'+hljs.highlight(code.trimEnd(),{language:lang}).value+'</code></pre></div>'
 }
 md.renderer.rules.fence=(tokens,i)=>listing(tokens[i].content,tokens[i].info.trim())
-function parts(body){
+function parts(body,id,key){
   const result=[]
   // Only self-contained examples explicitly marked in the manuscript can run.
-  const exp=/^\$\$\n([\s\S]*?)\n\$\$\s*$|^<!-- (widget|code):([\w-]+) -->$|^<!-- run-python(?::(.*?))? -->\n```python\n([\s\S]*?)^```[ \t]*$/gm
+  const exp=/^\$\$\n([\s\S]*?)\n\$\$\s*$|^<!-- (widget|code):([\w-]+) -->$|^<!-- run-(python(?::(.*?))?|torch) -->\n```python\n([\s\S]*?)^```[ \t]*$/gm
   let pos=0
   function html(value){
     const last=result.at(-1)
-    if(last?.html)last.html+=value
+    if(last?.html&&!last.module)last.html+=value
     else if(value)result.push({html:value})
   }
   for(const m of body.matchAll(exp)){
@@ -89,20 +89,25 @@ function parts(body){
       html('<div class="equation"><div class="formula" tabindex="0">'+display(tex)+'</div>'+
         '<details class="tex"><summary title="展开 LaTeX 公式源码">TeX</summary><div>'+copyButton('复制公式')+
         '<pre><code>'+escape(tex)+'</code></pre></div></details></div>')
-    }else if(m[5]!==undefined){
-      const code=m[5].trimEnd()
-      assert(code&&!/^(?:import|from)\s+(torch|numpy|labs)\b/m.test(code),'Inline example needs a standalone Python program')
-      result.push({example:{code,input:m[4]??'',highlighted:hljs.highlight(code,{language:'python'}).value}})
+    }else if(m[6]!==undefined){
+      const code=m[6].trimEnd(),torch=m[4]==='torch'
+      assert(code&&id&&key&&!/^(?:import|from)\s+(numpy|labs)\b/m.test(code),'Inline examples must be self-contained')
+      assert.equal(/^import torch\b/m.test(code),torch,'Match the run marker to the Python environment')
+      const example={code,input:m[5]??'',highlighted:hljs.highlight(code,{language:'python'}).value}
+      if(torch)example.colab=torchNotebook(id,key)
+      result.push({example})
     }else if(m[2]==='widget'){
       assert(widgets.has(m[3]),m[3])
       result.push({widget:m[3]})
     }else{
       assert(/^[a-z0-9_]+$/.test(m[3]),m[3])
-      html(listing(read('labs/solutions/'+m[3]+'.py'),'python',m[3]+'.py'))
+      const code=read('labs/solutions/'+m[3]+'.py').trimEnd()
+      const module={module:m[3],code,input:'',highlighted:hljs.highlight(code,{language:'python'}).value}
+      result.push({module,html:listing(code,'python',m[3]+'.py')})
     }
   }
   html(md.render(body.slice(pos).trim()))
-  assert(!result.some(p=>p.html?.includes('&lt;!-- run-python')),'Place the run-python marker immediately before a Python block')
+  assert(!result.some(p=>p.html?.includes('&lt;!-- run-')),'Place the run marker immediately before a Python block')
   return result
 }
 export function prepare(){
@@ -132,7 +137,7 @@ export function prepare(){
       assert(m,heading)
       const body=rest.join('\n')
       const plain=body.replace(/<!--.*?-->/g,'').replace(/\$\$[\s\S]+?\$\$/g,' ').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[\x60*$#]/g,'').replace(/\s+/g,' ').trim()
-      return {title:m[1],id:m[2],parts:parts(body),text:plain}
+      return {title:m[1],id:m[2],parts:parts(body,id,m[2]),text:plain}
     })
     assert(new Set(sections.map(x=>x.id)).size===sections.length)
     const minutes=Math.max(4,Math.round((raw.match(/[一-龥]/g)||[]).length/195+(raw.match(/^\$\$$/gm)||[]).length*.16))

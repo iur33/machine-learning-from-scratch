@@ -9,6 +9,7 @@ const repo='https://github.com/iur33/machine-learning-from-scratch'
 import Figure from './components/Figure.vue'
 import Workspace from './components/Workspace.vue'
 import InlinePython from './components/InlinePython.vue'
+import {nativeTorch} from './torch'
 
 const props=defineProps({initial:{type:String,default:'guide'}})
 const chapter=ref(props.initial), selected=ref(''), taskId=ref(''), modal=ref('')
@@ -171,7 +172,8 @@ async function follow(){
     if(box.top<98||box.bottom>innerHeight-80)nav.value.scrollTop+=box.top-innerHeight*.45
   }
   const target=current.sections.some(v=>v.id===key)&&!ide.value?document.getElementById(current.id+'-'+key):null
-  const example=sub==='example'&&target?.querySelector('.listing.example')
+  const example=sub==='tensor'?target?.querySelector('[data-runtime="torch"]'):
+    sub==='example'&&target?.querySelector('[data-runtime="python"]')
   if(target)(example||target).scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
   update()
@@ -301,7 +303,8 @@ onUnmounted(()=>{
           <section class="chapter-block" v-for="(s,i) in course.sections" :key="s.id" :id="chapter+'-'+s.id" :data-section="s.id">
             <h2><span>{{String(i+1).padStart(2,'0')}}</span><a :href="url(chapter,s.id)">{{s.title}}</a></h2>
             <template v-for="(part,j) in s.parts" :key="j">
-              <div class="prose" v-if="part.html" v-html="part.html"></div>
+              <InlinePython v-if="nativeTorch&&part.module" :example="part.module" @resize="schedule"/>
+              <div class="prose" v-else-if="part.html" v-html="part.html"></div>
               <InlinePython v-else-if="part.example" :example="part.example" @resize="schedule"/>
               <div class="chapter-actions" v-else-if="part.widget==='actions'">
                 <a v-if="taskOf(chapter).length" :href="url(chapter,'ide')" class="btn primary"><Icon name="code"/>进入编程练习<Icon name="arrow" :size="16"/></a>

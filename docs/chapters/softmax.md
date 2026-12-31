@@ -225,6 +225,9 @@ def jacobian(p):
 
 `max(..., keepdim=True)` 留下 $`[N,1]`$ 便于按行相减。`sum(1).mean()` 先把类别贡献相加，再对样本平均。直接对 $`N\times C`$ 个元素取平均会额外除以 $`C`$。训练时把 logits 直接交给 `F.cross_entropy`，它在内部完成对数归一化。对它传一次 Softmax 的结果会再次归一化。
 
+<!-- run-torch -->
+[在互动版查看代码](https://iur33.github.io/machine-learning-from-scratch/#softmax/code/tensor) · [在 Colab 运行原例](https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/softmax.ipynb#scrollTo=softmax-code)
+
 ```python
 import math
 import torch

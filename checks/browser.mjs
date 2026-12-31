@@ -91,12 +91,12 @@ async function inlineExamples(){
  await page.setViewportSize({width:390,height:844})
  async function open(id,part){
    await follow(id+'/'+part+'/example')
-   const box=loc('#'+id+'-'+part+' .listing.example')
+   const box=loc('#'+id+'-'+part+' .listing.example[data-runtime="python"]')
    await box.waitFor()
    await page.waitForFunction(sel=>{
      const y=document.querySelector(sel)?.getBoundingClientRect().top
      return y>=document.querySelector('header').getBoundingClientRect().bottom-1&&y<150
-   },'#'+id+'-'+part+' .listing.example')
+   },'#'+id+'-'+part+' .listing.example[data-runtime="python"]')
    assert.equal(await box.locator('[data-output]').count(),0)
    return box
  }
@@ -134,6 +134,22 @@ async function inlineExamples(){
  await runBox(await open('axes','broadcast'),'6 1\n6 -3')
  await runBox(await open('axes','matrix'),'3 1 4100')
  assert.equal(await rows.locator('[data-output]').textContent(),first)
+ for(const [topic,part] of [['axes','broadcast'],['axes','code'],['softmax','code']]){
+   await follow(topic+'/'+part+'/tensor')
+   const sel='#'+topic+'-'+part+' [data-runtime="torch"]'
+   await page.waitForFunction(s=>{
+     const y=document.querySelector(s)?.getBoundingClientRect().top
+     return y>=document.querySelector('header').getBoundingClientRect().bottom-1&&y<150
+   },sel)
+   const target=loc(sel)
+   assert.equal(await target.locator('[data-run]').count(),0)
+   assert.equal(await target.locator('.colab').getAttribute('href'),'https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/'+topic+'.ipynb#scrollTo='+topic+'-'+part)
+   assert((await target.locator('code').textContent()).includes('import torch'))
+   await target.locator('[data-edit]').click()
+   await target.locator('[data-code]').fill('import torch\nprint(torch.__version__)')
+   assert((await target.innerText()).includes('下载后上传'))
+   await target.locator('[data-reset]').click()
+ }
  const sum=await open('setup','judge')
  await runBox(sum,'10')
  await sum.locator('[data-stdin]').fill('4 8')

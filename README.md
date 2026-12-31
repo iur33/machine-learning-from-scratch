@@ -146,6 +146,8 @@
 
 [环境与练习包](docs/guide/setup.md)说明怎样检查 Python 环境、读懂判题结果和保存进度。浏览器里的 50 道小题使用 MicroPython，可以输入、运行和提交代码。完整张量运算与梯度检查使用 [PyTorch 练习包](labs/README.md)，普通练习只需 CPU。
 
+想直接试 PyTorch，可以打开 [1.1 广播与矩阵乘法](https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/axes.ipynb)或 [1.3 Softmax 与梯度](https://colab.research.google.com/github/iur33/machine-learning-from-scratch/blob/main/docs/notebooks/softmax.ipynb)。在 Colab 里选中代码，按 `Shift + Enter` 运行。Mac 用户也可以[构建本机版](CONTRIBUTING.md#mac-pytorch)，直接在手册的代码框和“自由运行”里使用本机的 PyTorch。
+
 | 练习路线 | 怎样检查自己的实现 |
 |---|---|
 | [自注意力](docs/chapters/attention.md) → [低秩适配](docs/chapters/lora.md) → [组合两层](labs/mini_projects/connect.py) | 只训练查询和值投影的适配器，比较合并权重前后的输出 |

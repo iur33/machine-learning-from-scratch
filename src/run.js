@@ -27,7 +27,9 @@ export function run(data,onResults,onError){
   }catch(e){fail(e.message)}
   return dispose
 }
-export function explain(text){
+export function explain(text,native=false){
+  if(native&&/ImportError|ModuleNotFoundError/.test(text))
+    return '本机 Python 无法导入这个包。请核对包名和构建手册时所选的环境。\n'+text
   const issues=[
     ['IndentationError','请检查缩进。每层向右缩进四个空格。'],
     ['SyntaxError','检查报错行及上一行的括号、冒号和全角标点。'],
