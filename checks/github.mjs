@@ -25,8 +25,24 @@ assert(read('pyproject.toml').includes(pageRoot))
 const title=root.match(/<img src="docs\/images\/cover\.svg"[^>]+alt="([^"]+)"/)?.[1]
 assert.equal(title,'从零学机器学习 · Machine Learning from Scratch','Check the cover title and its alternative text')
 const opening=root.split('<a name="contents">')[0]
-assert.equal((opening.match(/<img\b|!\[/g)||[]).length,1,'Keep only the cover above the table of contents')
-assert(!/<(?:button|a)\b[^>]*>\s*<img\b|shields\.io/i.test(opening),'No badge links on the cover')
+// README actions are image links. Keep the local artwork, accessible labels and destinations in sync.
+const actions=[
+  ['read','在线互动阅读版',pageRoot],
+  ['practice','手写判题',pageRoot+'#'+catalog[0].id+'/ide'],
+  ['offline','下载离线版',pageRoot+'downloads/handbook-offline.zip']
+]
+const bar=opening.split('</h1>')[1]?.split(/^## /m)[0]??''
+const linked=[...bar.matchAll(/<a href="([^"]+)"[^>]*>\s*<img src="docs\/images\/actions\/([\w-]+)\.svg" width="(\d+)%" alt="([^"]+)">\s*<\/a>/g)]
+assert.deepEqual(linked.map(([,url,id,,label])=>[id,label,url]),actions,'Check the README links below the cover')
+const widths=linked.map(m=>Number(m[3]))
+assert(widths.every(w=>w>0)&&widths.reduce((a,b)=>a+b)<=95,'Leave room for spaces between links on small screens')
+assert.equal((opening.match(/<img\b|!\[/g)||[]).length,1+actions.length,'Only the cover and the three reader actions belong above the contents')
+assert(!/<button\b|shields\.io/i.test(opening),'No embedded controls or external badges in the README')
+for(const [id,label] of actions){
+  const svg=read('docs/images/actions/'+id+'.svg')
+  assert(svg.includes('<title id="title">'+label+'</title>')&&svg.includes('>'+label+'</text>'),id+' label')
+  assert(!/<(?:script|foreignObject|image)\b|\b(?:on\w+|href)\s*=|@import|url\(/i.test(svg),id+' must stand alone')
+}
 for(const name of ['handbook-offline.zip','pytorch-labs.zip']){
   assert(root.includes(']('+pageRoot+'downloads/'+name+')'),'Missing current download '+name)
 }

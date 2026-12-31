@@ -5,6 +5,12 @@
   </picture>
 </h1>
 
+<p align="center">
+  <a href="https://iur33.github.io/machine-learning-from-scratch/" title="阅读全书、操作交互图、保存学习进度"><img src="docs/images/actions/read.svg" width="42%" alt="在线互动阅读版"></a>
+  <a href="https://iur33.github.io/machine-learning-from-scratch/#axes/ide" title="从第 1.1 节开始，在浏览器中编写和提交代码"><img src="docs/images/actions/practice.svg" width="25%" alt="手写判题"></a>
+  <a href="https://iur33.github.io/machine-learning-from-scratch/downloads/handbook-offline.zip" title="下载 ZIP，解压后双击 HTML 即可阅读与判题"><img src="docs/images/actions/offline.svg" width="28%" alt="下载离线版"></a>
+</p>
+
 ## 写在前面
 
 《从零学机器学习》共 9 章 48 节。从[第 1.1 节](docs/chapters/axes.md)开始，用两套房的数据手算一次预测。沿着[全书目录](#contents)往下读，你会遇到三个问题。
@@ -13,7 +19,7 @@
 - **深度学习（DL）**　“小猫钻进纸箱，它睡着了。”读到“它”时，模型怎样从前文找到“小猫”？在[第 4.1 节](docs/chapters/attention.md)手算一张注意力表，用 PyTorch 写出一个注意力头，再到[第 6.2 节](docs/chapters/lora.md)试着只训练两个小矩阵。
 - **强化学习（RL）**　答完题后，直接交卷的回报为 1，检查再交的期望回报为 1.3。模型该怎样调整检查的概率？[第 7.4 节](docs/chapters/pg.md)带你推导策略梯度。[第 9.3 节](docs/chapters/alignment.md)再对照实验记录，看看训练后哪些题改对了，哪些又改错了。
 
-点目录中的节名，在 GitHub 里读推导、插图、代码和练习。每节开头的“手写练习”可跳到题目，提示和答案默认折叠。点右侧的“判题”直接打开对应的编程练习。也可以打开[在线版](https://iur33.github.io/machine-learning-from-scratch/)或[下载离线版](https://iur33.github.io/machine-learning-from-scratch/downloads/handbook-offline.zip)。
+在目录中点节名，可以直接在 GitHub 阅读推导、插图和代码。每节开头的“手写练习”可跳到题目，提示和答案默认折叠。想直接写代码，点目录右侧的“判题”。
 
 [学习指南](docs/guide/index.md)　·　[数学符号表](docs/guide/notation.md)　·　[练习环境](docs/guide/setup.md)　·　[参考资料](SOURCES.md)
 
