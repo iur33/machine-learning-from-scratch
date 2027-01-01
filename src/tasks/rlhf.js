@@ -10,7 +10,7 @@ export default {
   "output": "每对胜负偏好的负对数似然均值。",
   "hints": [
     "胜率的 logit 等于优选分减拒选分。",
-    "先改写为对分差取稳定的 softplus，避免大正数直接取指数。"
+    "对负分差 x = bad - good 求 softplus，即 max(x,0) + log(1 + exp(-abs(x)))。"
   ],
   "starter": "import math\n\ndef solve(good, bad):\n    # 胜率的 logit 等于优选分减拒选分。\n    raise NotImplementedError()",
   "ref": "import math\n\ndef solve(good, bad):\n    total = 0\n    for g,b in zip(good,bad):\n        x = b-g\n        total += max(0,x) + math.log(1+math.exp(-abs(x)))\n    return total/len(good)",
@@ -39,7 +39,7 @@ export default {
         ]
       ],
       1000,
-      "先改写为对分差取稳定的 softplus，避免大正数直接取指数。"
+      "对负分差 x = bad - good 求 softplus，即 max(x,0) + log(1 + exp(-abs(x)))。"
     ],
     [
       "配对再平均",
@@ -54,7 +54,7 @@ export default {
         ]
       ],
       0.4904146265,
-      "先改写为对分差取稳定的 softplus，避免大正数直接取指数。"
+      "对负分差 x = bad - good 求 softplus，即 max(x,0) + log(1 + exp(-abs(x)))。"
     ],
     [
       "平移不影响胜率",

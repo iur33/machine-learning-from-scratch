@@ -13,7 +13,7 @@ export default {
     "固定特征 j 和任务 k，把所有样本 i 的 x[i][j] * g[i][k] 加起来，不要再除以样本数。"
   ],
   "starter": "def solve(x, g):\n    # 按特征和任务排成表。每一格要汇总所有样本的贡献。\n    raise NotImplementedError()",
-  "ref": "def solve(x, g):\n    return [[sum(a[j]*b[k] for a,b in zip(x,g))\n             for k in range(len(g[0]))] for j in range(len(x[0]))]",
+  "ref": "def solve(x, g):\n    result = []\n    for j in range(len(x[0])):\n        row = []\n        for k in range(len(g[0])):\n            total = 0\n            for i in range(len(x)):\n                total += x[i][j] * g[i][k]\n            row.append(total)\n        result.append(row)\n    return result",
   "cases": [
     [
       "两行三特征",

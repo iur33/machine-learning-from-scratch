@@ -11,7 +11,7 @@ export default {
   "output": "稳定计算的单对 DPO 损失。",
   "hints": [
     "先各自比较优选和拒选的对数概率差。",
-    "减掉参考的差，乘 beta，再求负对数胜率。"
+    "减掉参考的差，乘 beta 得 m。令 x = -m，返回 max(x,0) + log(1 + exp(-abs(x)))。"
   ],
   "starter": "import math\n\ndef solve(p, ref, beta):\n    # 先各自比较优选和拒选的对数概率差。\n    raise NotImplementedError()",
   "ref": "import math\n\ndef solve(p, ref, beta):\n    gain = [math.log(a)-math.log(b) for a,b in zip(p,ref)]\n    x = -beta*(gain[0]-gain[1])\n    return max(x,0)+math.log(1+math.exp(-abs(x)))",
@@ -46,7 +46,7 @@ export default {
         0.25
       ],
       0.693147181,
-      "减掉参考的差，乘 beta，再求负对数胜率。"
+      "减掉参考的差，乘 beta 得 m。令 x = -m，返回 max(x,0) + log(1 + exp(-abs(x)))。"
     ],
     [
       "反向偏好",
@@ -62,7 +62,7 @@ export default {
         0.5
       ],
       1.098612289,
-      "减掉参考的差，乘 beta，再求负对数胜率。"
+      "减掉参考的差，乘 beta 得 m。令 x = -m，返回 max(x,0) + log(1 + exp(-abs(x)))。"
     ],
     [
       "两项都下降",
